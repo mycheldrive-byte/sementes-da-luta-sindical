@@ -533,7 +533,14 @@
     // Conexão Supabase
     const SUPABASE_URL = "https://bnpepzqufgtyhrelcalb.supabase.co";
     const SUPABASE_KEY = "sb_publishable_AzUAV2RNkutgQoKWVd8iEw_6Fq4GbvW";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let db = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    } catch (e) {
+      console.error("Erro ao iniciar Supabase:", e);
+    }
 
     const RADAR_KEY = "sementes_radar_v3";
 
@@ -611,7 +618,7 @@
       radarSubtab: "aprovaveis",
       search: "",
       formatFilter: "Todos os formatos",
-      posts: [],
+      posts: DEFAULT_POSTS,
       radar: JSON.parse(localStorage.getItem(RADAR_KEY) || "null") || DEFAULT_RADAR,
       user: null,
       isEditor: false
@@ -624,38 +631,46 @@
     }
 
     async function checkAuth() {
-      const { data: { session } } = await db.auth.getSession();
-      state.user = session ? session.user : null;
-      state.isEditor = false;
+      if (!db) return;
+      try {
+        const { data: { session } } = await db.auth.getSession();
+        state.user = session ? session.user : null;
+        state.isEditor = false;
 
-      if (state.user) {
-        const { data } = await db
-          .from("editores")
-          .select("email")
-          .ilike("email", state.user.email)
-          .maybeSingle();
-        state.isEditor = !!data;
-      }
+        if (state.user) {
+          const { data } = await db
+            .from("editores")
+            .select("email")
+            .ilike("email", state.user.email)
+            .maybeSingle();
+          state.isEditor = !!data;
+        }
 
-      if (!state.isEditor && state.tab === "Curadoria / Radar") {
-        state.tab = "Início";
+        if (!state.isEditor && state.tab === "Curadoria / Radar") {
+          state.tab = "Início";
+        }
+        render();
+      } catch (e) {
+        console.error("Erro em checkAuth:", e);
       }
-      render();
     }
 
     async function loadPostsFromSupabase() {
-      const { data, error } = await db
-        .from("publicacoes")
-        .select("*")
-        .order("featured", { ascending: false })
-        .order("date", { ascending: false });
+      if (!db) return;
+      try {
+        const { data, error } = await db
+          .from("publicacoes")
+          .select("*")
+          .order("featured", { ascending: false })
+          .order("date", { ascending: false });
 
-      if (!error && Array.isArray(data) && data.length > 0) {
-        state.posts = data;
-      } else {
-        state.posts = DEFAULT_POSTS;
+        if (!error && Array.isArray(data) && data.length > 0) {
+          state.posts = data;
+          render();
+        }
+      } catch (e) {
+        console.error("Erro ao carregar publicações:", e);
       }
-      render();
     }
 
     async function loadRadarJson(showAlert = false) {
@@ -683,6 +698,10 @@
 
     async function sendMagicLink(ev) {
       ev.preventDefault();
+      if (!db) {
+        document.getElementById("loginFeedback").textContent = "Supabase não conectado.";
+        return;
+      }
       const email = document.getElementById("loginEmail").value.trim();
       const btn = document.getElementById("loginSubmitBtn");
       const fb = document.getElementById("loginFeedback");
@@ -709,7 +728,7 @@
     }
 
     async function logout() {
-      await db.auth.signOut();
+      if (db) await db.auth.signOut();
       state.user = null;
       state.isEditor = false;
       if (state.tab === "Curadoria / Radar") state.tab = "Início";
@@ -950,7 +969,7 @@
     }
 
     async function setAsFeatured(id) {
-      if (!state.isEditor) return;
+      if (!state.isEditor || !db) return;
       await db.from("publicacoes").update({ featured: false }).neq("id", id);
       const { error } = await db.from("publicacoes").update({ featured: true }).eq("id", id);
       if (error) {
@@ -962,7 +981,7 @@
 
     async function savePost(ev) {
       ev.preventDefault();
-      if (!state.isEditor) return;
+      if (!state.isEditor || !db) return;
       const id = document.getElementById("postId").value || ("post-" + Date.now());
       const featured = document.getElementById("postFeatured").checked;
       const obj = {
@@ -992,7 +1011,7 @@
     }
 
     async function deletePost(id) {
-      if (!state.isEditor) return;
+      if (!state.isEditor || !db) return;
       if (!confirm("Deseja excluir esta publicação para todos os visitantes?")) return;
       const { error } = await db.from("publicacoes").delete().eq("id", id);
       if (error) {
@@ -1003,7 +1022,7 @@
     }
 
     async function approveRadarItem(bucket, idx) {
-      if (!state.isEditor) return;
+      if (!state.isEditor || !db) return;
       const item = state.radar[bucket][idx];
       if (!item) return;
       const obj = {
@@ -1038,20 +1057,18 @@
       document.getElementById(id).classList.remove("open");
     }
 
- 
-state.posts = DEFAULT_POSTS;
-render();
+    // Renderiza imediatamente na abertura
+    render();
 
-try {
-  db.auth.onAuthStateChange(() => {
-    checkAuth();
-  });
-  checkAuth();
-  loadPostsFromSupabase();
-  loadRadarJson(false);
-} catch (err) {
-  console.error("Erro ao conectar no Supabase:", err);
-}
+    // Sincroniza com Supabase e Radar em segundo plano
+    if (db) {
+      db.auth.onAuthStateChange(() => {
+        checkAuth();
+      });
+      checkAuth();
+      loadPostsFromSupabase();
+    }
+    loadRadarJson(false);
   </script>
 </body>
 </html>
