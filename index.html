@@ -966,7 +966,41 @@
         </div>
       `;
     }
+  function getPostShareUrl(p) {
+      if (p.format === "Link externo" && p.url) return p.url;
+      return `${window.location.origin}${window.location.pathname}?artigo=${encodeURIComponent(p.id)}`;
+    }
 
+    function buildShareBar(p) {
+      const shareUrl = getPostShareUrl(p);
+      const text = encodeURIComponent(`${p.title} — Sementes da luta sindical`);
+      const urlEnc = encodeURIComponent(shareUrl);
+      const safeId = String(p.id).replace(/'/g, "\\'");
+
+      return `
+        <div class="share-bar">
+          <span class="share-label">Compartilhar:</span>
+          <a class="btn-share wa" href="https://api.whatsapp.com/send?text=${text}%20${urlEnc}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-share" href="https://t.me/share/url?url=${urlEnc}&text=${text}" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn-share" href="https://twitter.com/intent/tweet?text=${text}&url=${urlEnc}" target="_blank" rel="noopener">X</a>
+          <a class="btn-share" href="https://www.facebook.com/sharer/sharer.php?u=${urlEnc}" target="_blank" rel="noopener">Facebook</a>
+          <button type="button" class="btn-share" onclick="copyShareLink('${safeId}', this)">Copiar link</button>
+        </div>
+      `;
+    }
+
+    function copyShareLink(id, btn) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      const shareUrl = getPostShareUrl(p);
+      const original = btn.textContent;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        btn.textContent = "Link copiado!";
+        setTimeout(() => { btn.textContent = original; }, 2000);
+      }).catch(() => {
+        prompt("Copie o link da matéria:", shareUrl);
+      });
+    }
     function openReader(id) {
       const p = state.posts.find(x => x.id === id);
       if (!p) return;
@@ -979,6 +1013,7 @@
         <h2 style="font-family:Georgia,serif;font-size:1.7rem;line-height:1.25;">${p.title}</h2>
         <p style="color:var(--muted);margin-top:8px;">${p.summary}</p>
         <div class="article-content">${p.content || "<p>Sem conteúdo adicional.</p>"}</div>
+        ${buildShareBar(p)}
       `;
       document.getElementById("readerModal").classList.add("open");
     }
