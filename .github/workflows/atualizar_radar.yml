@@ -1,0 +1,24 @@
+name: Atualizar Radar Sindical
+
+on:
+  schedule:
+    - cron: "0 */4 * * *" # Executa a cada 4 horas
+  workflow_dispatch:       # Permite rodar manualmente com 1 clique
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install feedparser
+      - run: python coletor_radar.py
+      - name: Salvar radar.json atualizado
+        run: |
+          git config --global user.name "Radar Sindical Bot"
+          git config --global user.email "bot@sementesdalutasindical.org"
+          git add radar.json
+          git commit -m "Atualização automática do radar" || exit 0
+          git push
