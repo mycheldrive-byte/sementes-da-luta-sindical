@@ -492,10 +492,7 @@
           </div>
         </div>
         <div class="form-row">
-          <div>
-            <label>Autor / Fonte</label>
-            <input type="text" id="postAuthor" placeholder="Ex.: Conselho Editorial" />
-          </div>
+          
           <div>
             <label>Data</label>
             <input type="date" id="postDate" />
@@ -536,7 +533,7 @@
         format: "Texto completo",
         author: "Conselho Editorial / Trabalhador da Caixa",
         date: "2026-12-21",
-        image: "./capa-brb.jpeg",
+        image: "",
         url: "",
         featured: true,
         content: `
@@ -840,7 +837,7 @@
         ${hero ? `
           <section class="hero">
             <div class="hero-media">
-              ${hero.image ? `<img src="${hero.image}" alt="${hero.title}" />` : ""}
+              
               <div class="overlay">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span class="tag">Destaque de capa</span>
@@ -905,7 +902,7 @@
         </div>
         <h2 style="font-family:Georgia,serif;font-size:1.7rem;line-height:1.25;">${p.title}</h2>
         <p style="color:var(--muted);margin-top:8px;">${p.summary}</p>
-        ${p.image ? `<img class="article-cover" src="${p.image}" alt="${p.title}" />` : ""}
+        
         <div class="article-content">${p.content || "<p>Sem conteúdo adicional.</p>"}</div>
       `;
       document.getElementById("readerModal").classList.add("open");
