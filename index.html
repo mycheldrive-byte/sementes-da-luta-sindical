@@ -916,7 +916,7 @@
         </div>
 
         ${hero ? `
-          <section class="hero">
+          <section class="hero" ${buildShareBar(hero)}>
             <div class="hero-top">
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
                 <span class="tag">Destaque de capa</span>
@@ -1126,16 +1126,26 @@
 
     // Renderiza imediatamente na abertura
     render();
+    // Renderiza imediatamente na abertura
+ render();
 
-    // Sincroniza com Supabase e Radar em segundo plano
-    if (db) {
-      db.auth.onAuthStateChange(() => {
-        checkAuth();
-      });
-      checkAuth();
-      loadPostsFromSupabase();
-    }
-    loadRadarJson(false);
+ // Se alguém abrir um link compartilhado (?artigo=ID), abre a matéria direto
+ const params = new URLSearchParams(window.location.search);
+ const sharedId = params.get("artigo");
+ if (sharedId) {
+   openReader(sharedId);
+ }
+
+ // Sincroniza com Supabase e Radar em segundo plano
+ if (db) {
+   db.auth.onAuthStateChange(() => {
+     checkAuth();
+   });
+   checkAuth();
+   loadPostsFromSupabase();
+ }
+ loadRadarJson(false);
+   
   </script>
 </body>
 </html>
