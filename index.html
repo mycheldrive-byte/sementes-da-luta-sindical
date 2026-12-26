@@ -437,10 +437,13 @@
   <!-- LÓGICA DA APLICAÇÃO -->
   <script>
     const STORAGE_KEY = 'sementes_luta_sindical_posts_v1';
-    const RADAR_KEY = 'sementes_luta_sindical_radar_v1';
+    const RADAR_KEY = 'sementes_luta_sindical_radar_v2';
 
     let currentTab = 'inicio';
+    let currentRadarSubTab = 'aprovaveis';
     let postToDeleteId = null;
+    let radarLastUpdated = null;
+    let radarSourceStatus = 'exemplo'; // 'json' | 'exemplo'
 
     // Dados iniciais neutros e informativos em português
     const DEFAULT_POSTS = [
@@ -501,36 +504,84 @@
       }
     ];
 
-    // Itens simulados no Radar de Curadoria (RSS/APIs públicas)
-    const DEFAULT_RADAR = [
-      {
-        id: 'radar-1',
-        title: 'Relatório anual sobre negociações coletivas e reajustes reais no primeiro semestre',
-        summary: 'Levantamento público reúne dados consolidados de convenções coletivas registradas no sistema mediador.',
-        source: 'Feed Público • DIEESE RSS',
-        category: 'Notícias e Reportagens',
-        url: 'https://www.dieese.org.br/',
-        date: '2026-12-24'
-      },
-      {
-        id: 'radar-2',
-        title: 'Seminário aberto debate regulação do trabalho em plataformas digitais e proteção previdenciária',
-        summary: 'Especialistas em direito do trabalho e representantes de categorias discutem parâmetros mínimos de remuneração e transparência.',
-        source: 'API Pública • Agência Senado',
-        category: 'Artigos e Análises',
-        url: 'https://www12.senado.leg.br/noticias',
-        date: '2026-12-23'
-      },
-      {
-        id: 'radar-3',
-        title: 'Acervo digital disponibiliza periódicos históricos de trabalhadores do século XX',
-        summary: 'Coleção pública de consulta gratuita reúne edições digitalizadas para pesquisadores, estudantes e entidades sindicais.',
-        source: 'Feed Público • Hemeroteca Digital',
-        category: 'Memória e Formação',
-        url: 'https://bndigital.bn.gov.br/',
-        date: '2026-12-21'
-      }
-    ];
+    // Dados de exemplo no formato compatível com o coletor_radar.py (aprovaveis / pendentes)
+    const DEFAULT_RADAR_DATA = {
+      atualizado_em: new Date().toISOString(),
+      aprovaveis: [
+        {
+          id: 'radar-ap-1',
+          titulo: 'Campanha Nacional dos Bancários cobra fim do assédio moral e proteção às mulheres no ambiente de trabalho',
+          resumo: 'Entidades sindicais e a Contraf-CUT reforçam pauta de negociação coletiva com foco em saúde mental, combate ao machismo e igualdade salarial.',
+          fonte: 'Contraf-CUT',
+          categoria_sugerida: 'Notícias e Reportagens',
+          url: 'https://contrafcut.com.br/',
+          data: '2026-12-26',
+          palavras_chave: ['bancários', 'contraf', 'assédio moral', 'mulheres', 'machismo'],
+          score: 5
+        },
+        {
+          id: 'radar-ap-2',
+          titulo: 'Ato internacional em defesa da autodeterminação dos povos e solidariedade à Palestina, Cuba e Venezuela',
+          resumo: 'Organizações da classe trabalhadora e movimentos sociais latino-americanos convocam mobilização anticolonial e contra o neoliberalismo.',
+          fonte: 'CSP-Conlutas',
+          categoria_sugerida: 'Artigos e Análises',
+          url: 'https://cspconlutas.org.br/',
+          data: '2026-12-25',
+          palavras_chave: ['autodeterminação', 'palestina', 'cuba', 'venezuela', 'anticolonial', 'neoliberalismo'],
+          score: 6
+        },
+        {
+          id: 'radar-ap-3',
+          titulo: 'Estudo debate greve geral, combate ao racismo estrutural e organização de base contra o fascismo',
+          resumo: 'Artigo destaca a necessidade de unidade da classe trabalhadora, defesa das pessoas LGBTQIA+ e superação do capitalismo.',
+          fonte: 'PSTU / PCB (Exemplo)',
+          categoria_sugerida: 'Artigos e Análises',
+          url: 'https://www.pstu.org.br/',
+          data: '2026-12-24',
+          palavras_chave: ['greve', 'racismo', 'antifascismo', 'lgbtqia+', 'classe trabalhadora', 'anticapitalismo'],
+          score: 6
+        }
+      ],
+      pendentes: [
+        {
+          id: 'radar-pe-1',
+          titulo: 'Calendário cultural e programação de debates regionais para o próximo trimestre',
+          resumo: 'Nota informativa divulga datas de encontros, cineclubes e lançamentos de livros abertos ao público geral.',
+          fonte: 'MST (Exemplo)',
+          categoria_sugerida: 'Memória e Formação',
+          url: 'https://mst.org.br/',
+          data: '2026-12-23',
+          palavras_chave: [],
+          score: 0
+        },
+        {
+          id: 'radar-pe-2',
+          titulo: 'Comunicado sobre horário de funcionamento das sedes regionais no fim de ano',
+          resumo: 'Aviso administrativo com informações de atendimento jurídico e plantões para associados.',
+          fonte: 'Bancários Bauru (Exemplo)',
+          categoria_sugerida: 'Notícias e Reportagens',
+          url: 'https://www.bancariosbauru.com.br/',
+          data: '2026-12-22',
+          palavras_chave: [],
+          score: 0
+        }
+      ]
+    };
+
+    // Normaliza um item vindo do radar.json (Python) ou do formato interno
+    function normalizeRadarItem(item, index, prefix) {
+      return {
+        id: item.id || `${prefix}-${Date.now()}-${index}`,
+        titulo: item.titulo || item.title || 'Sem título',
+        resumo: item.resumo || item.summary || 'Sem resumo disponível.',
+        fonte: item.fonte || item.source || 'Fonte Pública',
+        categoria_sugerida: item.categoria_sugerida || item.category || 'Notícias e Reportagens',
+        url: item.url || '#',
+        data: item.data || item.date || new Date().toISOString().split('T')[0],
+        palavras_chave: Array.isArray(item.palavras_chave) ? item.palavras_chave : [],
+        score: typeof item.score === 'number' ? item.score : (Array.isArray(item.palavras_chave) ? item.palavras_chave.length : 0)
+      };
+    }
 
     // Inicialização de dados no localStorage
     function loadPosts() {
@@ -550,34 +601,141 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
     }
 
-    function loadRadar() {
+    function loadRadarState() {
       try {
         const raw = localStorage.getItem(RADAR_KEY);
         if (!raw) {
-          localStorage.setItem(RADAR_KEY, JSON.stringify(DEFAULT_RADAR));
-          return [...DEFAULT_RADAR];
+          localStorage.setItem(RADAR_KEY, JSON.stringify(DEFAULT_RADAR_DATA));
+          radarLastUpdated = DEFAULT_RADAR_DATA.atualizado_em;
+          return {
+            atualizado_em: DEFAULT_RADAR_DATA.atualizado_em,
+            aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
+            pendentes: [...DEFAULT_RADAR_DATA.pendentes]
+          };
         }
-        return JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        const state = {
+          atualizado_em: parsed.atualizado_em || null,
+          aprovaveis: Array.isArray(parsed.aprovaveis) ? parsed.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap')) : [],
+          pendentes: Array.isArray(parsed.pendentes) ? parsed.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe')) : []
+        };
+        radarLastUpdated = state.atualizado_em;
+        return state;
       } catch (e) {
-        return [...DEFAULT_RADAR];
+        return {
+          atualizado_em: DEFAULT_RADAR_DATA.atualizado_em,
+          aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
+          pendentes: [...DEFAULT_RADAR_DATA.pendentes]
+        };
       }
     }
 
-    function saveRadar(items) {
-      localStorage.setItem(RADAR_KEY, JSON.stringify(items));
+    function saveRadarState(state) {
+      localStorage.setItem(RADAR_KEY, JSON.stringify(state));
+      radarLastUpdated = state.atualizado_em;
       updateRadarBadge();
     }
 
     function updateRadarBadge() {
       const badge = document.getElementById('radar-badge');
       if (badge) {
-        badge.textContent = loadRadar().length;
+        const state = loadRadarState();
+        badge.textContent = state.aprovaveis.length + state.pendentes.length;
       }
+    }
+
+    // Busca automática do arquivo radar.json gerado pelo robô no GitHub Actions
+    async function fetchRadarJSON(showFeedback = false) {
+      try {
+        const res = await fetch(`./radar.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('radar.json não encontrado');
+        const data = await res.json();
+
+        const newState = {
+          atualizado_em: data.atualizado_em || new Date().toISOString(),
+          aprovaveis: Array.isArray(data.aprovaveis)
+            ? data.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap'))
+            : [],
+          pendentes: Array.isArray(data.pendentes)
+            ? data.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe'))
+            : []
+        };
+
+        radarSourceStatus = 'json';
+        saveRadarState(newState);
+
+        if (currentTab === 'curadoria') {
+          renderCurrentView();
+        }
+        if (showFeedback) {
+          showToast(
+            `Radar atualizado! ${newState.aprovaveis.length} aprovável(is) e ${newState.pendentes.length} pendente(s).`,
+            'success'
+          );
+        }
+      } catch (err) {
+        radarSourceStatus = 'exemplo';
+        if (showFeedback) {
+          showToast(
+            'Arquivo radar.json ainda não encontrado no servidor. Exibindo dados locais/exemplo.',
+            'info'
+          );
+        }
+      }
+    }
+
+    // Upload manual de radar.json pelo navegador
+    function importRadarFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          const newState = {
+            atualizado_em: data.atualizado_em || new Date().toISOString(),
+            aprovaveis: Array.isArray(data.aprovaveis)
+              ? data.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap'))
+              : [],
+            pendentes: Array.isArray(data.pendentes)
+              ? data.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe'))
+              : []
+          };
+          radarSourceStatus = 'json';
+          saveRadarState(newState);
+          renderCurrentView();
+          showToast(
+            `radar.json importado: ${newState.aprovaveis.length} aprováveis e ${newState.pendentes.length} pendentes.`,
+            'success'
+          );
+        } catch (err) {
+          showToast('Arquivo radar.json inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function formatDateTimeBR(isoStr) {
+      if (!isoStr) return 'Ainda não atualizado';
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleString('pt-BR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
     }
 
     // Formatação de data em português
     function formatDateBR(dateStr) {
       if (!dateStr) return '';
+      if (dateStr.includes('T')) {
+        const d = new Date(dateStr);
+        if (!isNaN(d.getTime())) return d.toLocaleDateString('pt-BR');
+      }
       const parts = dateStr.split('-');
       if (parts.length !== 3) return dateStr;
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
@@ -724,153 +882,153 @@
                 </span>
                 <span class="text-xs text-chumbo-200">${formatDateBR(featured.date)}</span>
               </div>
-              <div class="mt-8">
-                <span class="text-xs uppercase tracking-widest text-oliva-100 font-medium">${escapeHTML(featured.category)}</span>
-                <p class="text-sm text-chumbo-200 mt-1 flex items-center gap-1.5">
-                  <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                  ${escapeHTML(featured.author)}
-                </p>
-              </div>
-            </div>
-            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center gap-2 mb-3">
-                  <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(featured.category)}">
-                    ${escapeHTML(featured.category)}
-                  </span>
-                  <span class="text-xs text-chumbo-600 flex items-center gap-1">
-                    <i data-lucide="${featured.type === 'link' ? 'external-link' : 'file-text'}" class="w-3.5 h-3.5"></i>
-                    ${featured.type === 'link' ? 'Reportagem externa' : 'Texto completo'}
-                  </span>
-                </div>
-                <h2 onclick="openReaderModal('${featured.id}')" class="font-serif text-2xl sm:text-3xl font-bold text-chumbo-900 hover:text-vermelho-700 transition cursor-pointer leading-tight mb-3">
-                  ${escapeHTML(featured.title)}
-                </h2>
-                <p class="text-chumbo-600 text-sm sm:text-base leading-relaxed mb-6">
-                  ${escapeHTML(featured.summary)}
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-chumbo-100">
-                <button onclick="openReaderModal('${featured.id}')" class="text-sm font-semibold text-vermelho-700 hover:text-vermelho-800 flex items-center gap-1.5 cursor-pointer">
-                  <span>Ler publicação</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-                <div class="flex items-center gap-2">
-                  <button onclick="openEditorModal('${featured.id}')" class="text-xs text-chumbo-600 hover:text-chumbo-900 px-2.5 py-1.5 rounded border border-chumbo-200 hover:bg-chumbo-50 transition flex items-center gap-1 cursor-pointer">
-                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
-                  </button>
-                  <button onclick="requestDelete('${featured.id}')" class="text-xs text-vermelho-700 hover:text-vermelho-800 px-2.5 py-1.5 rounded border border-vermelho-700/20 hover:bg-vermelho-50 transition flex items-center gap-1 cursor-pointer">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir
-                  </button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
-      const gridHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          ${listPosts.map((post) => `
-            <article class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(post.category)}">
-                    ${escapeHTML(post.category)}
-                  </span>
-                  <span class="text-xs text-chumbo-600">${formatDateBR(post.date)}</span>
-                </div>
-                <h3 onclick="openReaderModal('${post.id}')" class="font-serif font-bold text-lg text-chumbo-900 hover:text-vermelho-700 transition cursor-pointer leading-snug mb-2 line-clamp-3">
-                  ${escapeHTML(post.title)}
-                </h3>
-                <p class="text-sm text-chumbo-600 leading-relaxed line-clamp-3 mb-4">
-                  ${escapeHTML(post.summary)}
-                </p>
-              </div>
-              <div class="pt-4 border-t border-chumbo-100 space-y-3">
-                <div class="flex items-center justify-between text-xs text-chumbo-600">
-                  <span class="truncate font-medium max-w-[65%]" title="${escapeHTML(post.author)}">
-                    ${escapeHTML(post.author)}
-                  </span>
-                  <span class="flex items-center gap-1 shrink-0">
-                    <i data-lucide="${post.type === 'link' ? 'external-link' : 'file-text'}" class="w-3.5 h-3.5"></i>
-                    ${post.type === 'link' ? 'Link' : 'Texto'}
-                  </span>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <button onclick="openReaderModal('${post.id}')" class="text-xs font-semibold text-vermelho-700 hover:text-vermelho-800 flex items-center gap-1 cursor-pointer">
-                    ${post.type === 'link' ? 'Ver resumo e link' : 'Ler texto'}
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <div class="flex items-center gap-1">
-                    <button onclick="openEditorModal('${post.id}')" class="p-1.5 text-chumbo-600 hover:text-chumbo-900 hover:bg-chumbo-100 rounded transition cursor-pointer" title="Editar">
-                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <button onclick="requestDelete('${post.id}')" class="p-1.5 text-vermelho-700 hover:bg-vermelho-50 rounded transition cursor-pointer" title="Excluir">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `).join('')}
-        </div>
-      `;
-
-      container.innerHTML = sectionHeader + heroHTML + gridHTML;
-      lucide.createIcons();
+    // Aba: Curadoria / Radar (Integrada com radar.json e sub-abas Aprováveis / Pendentes)
+    function setRadarSubTab(subTab) {
+      currentRadarSubTab = subTab;
+      renderCurrentView();
     }
 
-    // Aba: Curadoria / Radar
     function renderCuradoria() {
-      const items = loadRadar();
+      const state = loadRadarState();
+      const aprovaveis = state.aprovaveis || [];
+      const pendentes = state.pendentes || [];
+      const activeList = currentRadarSubTab === 'aprovaveis' ? aprovaveis : pendentes;
+
       return `
         <div class="space-y-6">
-          <div class="bg-oliva-50 border border-oliva-700/20 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2 text-oliva-800 font-semibold text-sm">
+          <!-- Cabeçalho do Radar -->
+          <div class="bg-oliva-50 border border-oliva-700/20 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-oliva-800 font-semibold text-sm">
                 <i data-lucide="radar" class="w-4 h-4"></i>
                 <span>Triagem e Curadoria de Fontes Públicas</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-oliva-700/20 text-oliva-800">
+                  Última atualização: ${escapeHTML(formatDateTimeBR(state.atualizado_em))}
+                </span>
               </div>
               <h2 class="font-serif text-2xl font-bold text-chumbo-900">Radar Sindical</h2>
               <p class="text-sm text-chumbo-700 max-w-2xl">
-                Espaço reservado para revisar pautas, relatórios e reportagens coletadas de forma legal e aberta via feeds RSS ou APIs públicas. Nada é publicado automaticamente sem sua revisão editorial.
+                Matérias coletadas de fontes elegíveis via RSS/APIs públicas e classificadas pelas suas regras negociais. Nada é publicado automaticamente sem a sua validação editorial.
               </p>
             </div>
-            <button onclick="restoreSampleRadar()" class="shrink-0 bg-white border border-oliva-700/30 text-oliva-800 hover:bg-oliva-100 text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
-              Recarregar exemplos RSS
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                onclick="fetchRadarJSON(true)"
+                class="bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                Atualizar do radar.json
+              </button>
+              <label
+                class="bg-white border border-oliva-700/30 text-oliva-800 hover:bg-oliva-100 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                Importar radar.json
+                <input type="file" accept=".json" class="hidden" onchange="importRadarFile(event)" />
+              </label>
+              <button
+                onclick="restoreSampleRadar()"
+                class="bg-white border border-chumbo-200 text-chumbo-700 hover:bg-chumbo-100 text-xs font-medium px-3 py-2.5 rounded-lg transition cursor-pointer"
+                title="Restaurar exemplos locais"
+              >
+                Exemplos
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-abas: Aprováveis | Pendentes -->
+          <div class="flex flex-wrap items-center gap-2 border-b border-chumbo-200 pb-3">
+            <button
+              onclick="setRadarSubTab('aprovaveis')"
+              class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
+                currentRadarSubTab === 'aprovaveis'
+                  ? 'bg-oliva-800 text-white shadow-sm'
+                  : 'bg-white text-chumbo-700 border border-chumbo-200 hover:bg-chumbo-50'
+              }"
+            >
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Aprováveis
+              <span class="text-xs px-2 py-0.5 rounded-full ${
+                currentRadarSubTab === 'aprovaveis' ? 'bg-white/20 text-white' : 'bg-oliva-100 text-oliva-800'
+              }">${aprovaveis.length}</span>
+            </button>
+            <button
+              onclick="setRadarSubTab('pendentes')"
+              class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
+                currentRadarSubTab === 'pendentes'
+                  ? 'bg-chumbo-900 text-white shadow-sm'
+                  : 'bg-white text-chumbo-700 border border-chumbo-200 hover:bg-chumbo-50'
+              }"
+            >
+              <i data-lucide="clock" class="w-4 h-4"></i>
+              Pendentes
+              <span class="text-xs px-2 py-0.5 rounded-full ${
+                currentRadarSubTab === 'pendentes' ? 'bg-white/20 text-white' : 'bg-chumbo-100 text-chumbo-700'
+              }">${pendentes.length}</span>
             </button>
           </div>
 
-          ${items.length === 0 ? `
+          <!-- Lista de Itens da Sub-aba Ativa -->
+          ${activeList.length === 0 ? `
             <div class="bg-white border border-chumbo-200 rounded-xl p-10 text-center">
               <i data-lucide="check-circle-2" class="w-10 h-10 text-oliva-700 mx-auto mb-2"></i>
-              <h3 class="font-semibold text-chumbo-900">Fila de triagem limpa</h3>
-              <p class="text-sm text-chumbo-600 mt-1">Todos os itens coletados já foram revisados.</p>
+              <h3 class="font-semibold text-chumbo-900">Nenhum item nesta fila (${currentRadarSubTab === 'aprovaveis' ? 'Aprováveis' : 'Pendentes'})</h3>
+              <p class="text-sm text-chumbo-600 mt-1">
+                Clique em "Atualizar do radar.json" ou importe um arquivo atualizado gerado pelo robô Python.
+              </p>
             </div>
           ` : `
             <div class="space-y-4">
-              ${items.map((item) => `
-                <div class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
-                  <div class="space-y-1.5 flex-1">
+              ${activeList.map((item) => `
+                <div class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4 shadow-sm hover:shadow-md transition">
+                  <div class="space-y-2 flex-1">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
-                      <span class="bg-oliva-100 text-oliva-800 font-semibold px-2 py-0.5 rounded">${escapeHTML(item.source)}</span>
-                      <span class="text-chumbo-600">${formatDateBR(item.date)}</span>
-                      <span class="border px-2 py-0.5 rounded-full ${getCategoryBadgeClasses(item.category)}">${escapeHTML(item.category)}</span>
+                      <span class="bg-oliva-100 text-oliva-800 font-semibold px-2.5 py-0.5 rounded">${escapeHTML(item.fonte)}</span>
+                      <span class="text-chumbo-600">${formatDateBR(item.data)}</span>
+                      <span class="border px-2.5 py-0.5 rounded-full ${getCategoryBadgeClasses(item.categoria_sugerida)}">${escapeHTML(item.categoria_sugerida)}</span>
+                      ${currentRadarSubTab === 'aprovaveis' ? `
+                        <span class="bg-vermelho-50 text-vermelho-800 border border-vermelho-700/20 font-semibold px-2 py-0.5 rounded-full">
+                          Score: ${item.score}
+                        </span>
+                      ` : ''}
                     </div>
-                    <h3 class="font-serif font-bold text-lg text-chumbo-900">${escapeHTML(item.title)}</h3>
-                    <p class="text-sm text-chumbo-600">${escapeHTML(item.summary)}</p>
-                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-chumbo-700 hover:text-vermelho-700 underline pt-1">
+                    <h3 class="font-serif font-bold text-lg text-chumbo-900 leading-snug">${escapeHTML(item.titulo)}</h3>
+                    <p class="text-sm text-chumbo-600 leading-relaxed">${escapeHTML(item.resumo)}</p>
+                    ${item.palavras_chave && item.palavras_chave.length > 0 ? `
+                      <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                        ${item.palavras_chave.map((tag) => `
+                          <span class="text-[11px] bg-chumbo-100 text-chumbo-700 px-2 py-0.5 rounded-md border border-chumbo-200">
+                            #${escapeHTML(tag)}
+                          </span>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-chumbo-700 hover:text-vermelho-700 underline pt-1">
                       <span>Conferir link original</span>
                       <i data-lucide="external-link" class="w-3 h-3"></i>
                     </a>
                   </div>
-                  <div class="flex md:flex-col gap-2 shrink-0">
-                    <button onclick="approveRadarItem('${item.id}')" class="bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+                  <div class="flex flex-wrap lg:flex-col gap-2 shrink-0 lg:w-48">
+                    <button
+                      onclick="approveRadarItem('${currentRadarSubTab}', '${escapeHTML(item.id)}')"
+                      class="flex-1 lg:flex-none bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
                       <i data-lucide="check" class="w-3.5 h-3.5"></i>
                       Aprovar e Publicar
                     </button>
-                    <button onclick="discardRadarItem('${item.id}')" class="bg-chumbo-100 hover:bg-vermelho-50 hover:text-vermelho-700 text-chumbo-700 text-xs font-medium px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    ${currentRadarSubTab === 'pendentes' ? `
+                      <button
+                        onclick="movePendingToApprovable('${escapeHTML(item.id)}')"
+                        class="flex-1 lg:flex-none bg-white border border-oliva-700/40 text-oliva-800 hover:bg-oliva-50 text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        Mover para Aprováveis
+                      </button>
+                    ` : ''}
+                    <button
+                      onclick="discardRadarItem('${currentRadarSubTab}', '${escapeHTML(item.id)}')"
+                      class="flex-1 lg:flex-none bg-chumbo-100 hover:bg-vermelho-50 hover:text-vermelho-700 text-chumbo-700 text-xs font-medium px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
                       <i data-lucide="x" class="w-3.5 h-3.5"></i>
                       Descartar
                     </button>
@@ -884,23 +1042,23 @@
           <div class="bg-white border border-chumbo-200 rounded-xl p-6 mt-8">
             <h3 class="font-semibold text-chumbo-900 text-base mb-2 flex items-center gap-2">
               <i data-lucide="shield-check" class="w-5 h-5 text-oliva-700"></i>
-              Modelo ético e legal para automação futura (RSS e APIs Públicas)
+              Modelo ético e legal de coleta (RSS e APIs Públicas)
             </h3>
             <p class="text-sm text-chumbo-600 leading-relaxed mb-3">
-              Para reunir textos públicos em defesa da classe trabalhadora sem violar direitos autorais ou termos de uso, recomenda-se sempre priorizar:
+              O robô coleta apenas <strong>título, resumo curto, fonte e link original</strong> de feeds RSS e APIs públicas oficiais, respeitando direitos autorais e direcionando o leitor para a fonte original.
             </p>
             <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-chumbo-700">
               <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
-                <strong class="block text-chumbo-900 mb-1">1. Feeds RSS oficiais</strong>
-                Usar leitores RSS (ex.: <code>rss-parser</code> ou <code>feedparser</code>) para coletar apenas título, data, resumo e link original de agências públicas e sindicatos.
+                <strong class="block text-chumbo-900 mb-1">1. Fila Aprováveis</strong>
+                Itens que dialogam com os eixos temáticos (luta sindical, bancários, greve, racismo, machismo, LGBTQIA+, Palestina, Cuba, Venezuela, anticolonialismo, socialismo/comunismo).
               </li>
               <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
-                <strong class="block text-chumbo-900 mb-1">2. APIs Abertas</strong>
-                Integrar dados públicos oficiais (Câmara, Senado, IBGE, Diário Oficial) com respeito a limites de requisição e citação obrigatória da fonte.
+                <strong class="block text-chumbo-900 mb-1">2. Fila Pendentes</strong>
+                Demais publicações das fontes elegíveis que não bateram nos termos prioritários, mas ficam disponíveis para revisão estratégica.
               </li>
               <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
                 <strong class="block text-chumbo-900 mb-1">3. Curadoria Humana</strong>
-                Manter esta aba de triagem como filtro obrigatório antes da publicação pública, garantindo contexto, checagem e responsabilidade editorial.
+                Nenhuma matéria entra no portal sem aprovação editorial explícita nesta aba.
               </li>
             </ul>
           </div>
@@ -970,38 +1128,61 @@
     }
 
     // Ações do Radar
-    function approveRadarItem(id) {
-      const radar = loadRadar();
-      const item = radar.find((r) => r.id === id);
+    function approveRadarItem(listName, id) {
+      const state = loadRadarState();
+      const list = state[listName] || [];
+      const item = list.find((r) => r.id === id);
       if (!item) return;
 
       const posts = loadPosts();
+      const tagsText = item.palavras_chave && item.palavras_chave.length > 0
+        ? `\n\nEixos identificados: ${item.palavras_chave.join(', ')}.`
+        : '';
+
       posts.unshift({
         id: 'post-' + Date.now(),
-        title: item.title,
-        summary: item.summary,
-        category: item.category,
+        title: item.titulo,
+        summary: item.resumo,
+        category: item.categoria_sugerida || 'Notícias e Reportagens',
         type: 'link',
-        author: item.source.replace('Feed Público • ', '').replace('API Pública • ', ''),
+        author: item.fonte,
         url: item.url,
-        date: item.date || new Date().toISOString().split('T')[0],
-        content: `Publicação aprovada via Radar de Curadoria (${item.source}). Acesse o link original para leitura integral.`
+        date: item.data && !item.data.includes('T') ? item.data : new Date().toISOString().split('T')[0],
+        content: `Publicação aprovada via Radar de Curadoria (${item.fonte}). Acesse o link original para leitura integral.${tagsText}`
       });
+
       savePosts(posts);
-      saveRadar(radar.filter((r) => r.id !== id));
+      state[listName] = list.filter((r) => r.id !== id);
+      saveRadarState(state);
       renderCurrentView();
-      showToast('Publicação aprovada e movida para o feed principal!', 'success');
+      showToast('Publicação aprovada e movida para o portal principal!', 'success');
     }
 
-    function discardRadarItem(id) {
-      const radar = loadRadar();
-      saveRadar(radar.filter((r) => r.id !== id));
+    function movePendingToApprovable(id) {
+      const state = loadRadarState();
+      const item = state.pendentes.find((r) => r.id === id);
+      if (!item) return;
+      state.pendentes = state.pendentes.filter((r) => r.id !== id);
+      state.aprovaveis.unshift({ ...item, score: Math.max(item.score || 0, 1) });
+      saveRadarState(state);
+      renderCurrentView();
+      showToast('Item movido para a fila de Aprováveis!', 'success');
+    }
+
+    function discardRadarItem(listName, id) {
+      const state = loadRadarState();
+      state[listName] = (state[listName] || []).filter((r) => r.id !== id);
+      saveRadarState(state);
       renderCurrentView();
       showToast('Item descartado da fila de curadoria.', 'info');
     }
 
     function restoreSampleRadar() {
-      saveRadar([...DEFAULT_RADAR]);
+      saveRadarState({
+        atualizado_em: new Date().toISOString(),
+        aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
+        pendentes: [...DEFAULT_RADAR_DATA.pendentes]
+      });
       renderCurrentView();
       showToast('Exemplos de feeds públicos recarregados.', 'info');
     }
@@ -1150,7 +1331,7 @@
         portal: 'Sementes da luta sindical',
         exportedAt: new Date().toISOString(),
         posts: loadPosts(),
-        radar: loadRadar(),
+        radar: loadRadarState(),
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1172,8 +1353,12 @@
           if (Array.isArray(data.posts)) {
             savePosts(data.posts);
           }
-          if (Array.isArray(data.radar)) {
-            saveRadar(data.radar);
+          if (data.radar && (Array.isArray(data.radar.aprovaveis) || Array.isArray(data.radar.pendentes))) {
+            saveRadarState({
+              atualizado_em: data.radar.atualizado_em || new Date().toISOString(),
+              aprovaveis: data.radar.aprovaveis || [],
+              pendentes: data.radar.pendentes || []
+            });
           }
           renderCurrentView();
           showToast('Backup importado com sucesso!', 'success');
@@ -1215,6 +1400,7 @@
       }
       updateRadarBadge();
       navigateTo('inicio');
+      fetchRadarJSON(false);
       lucide.createIcons();
     });
   </script>
