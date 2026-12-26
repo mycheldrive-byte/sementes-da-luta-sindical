@@ -1038,10 +1038,7 @@
       document.getElementById(id).classList.remove("open");
     }
 
-    db.auth.onAuthStateChange(() => {
-      checkAuth();
-    });
-
+ 
 state.posts = DEFAULT_POSTS;
 render();
 
