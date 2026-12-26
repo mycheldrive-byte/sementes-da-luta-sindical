@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sementes da luta sindical</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather para contraste editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          },
+          colors: {
+            chumbo: {
+              900: '#1C1F23',
+              800: '#2A2F35',
+              700: '#3D444D',
+              600: '#555E6B',
+              200: '#E2E6EA',
+              100: '#F1F3F5',
+              50: '#F8F9FA',
+            },
+            vermelho: {
+              800: '#7B1E26',
+              700: '#9B2630',
+              600: '#B5303C',
+              50: '#FCF3F4',
+            },
+            oliva: {
+              800: '#3A4A2E',
+              700: '#4A5D3B',
+              600: '#5D754A',
+              100: '#EEF2EA',
+              50: '#F6F8F4',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8F9FA;
+      color: #1C1F23;
+      -webkit-font-smoothing: antialiased;
+    }
+    .nav-active {
+      color: #9B2630;
+      border-bottom: 2px solid #9B2630;
+      font-weight: 600;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Toast animation */
+    @keyframes slideIn {
+      from { transform: translateY(1rem); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+  <!-- FAIXA SUPERIOR INSTITUCIONAL -->
+  <div class="bg-chumbo-900 text-chumbo-200 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-block w-2 h-2 rounded-full bg-oliva-600"></span>
+        <span>Portal Independente de Memória e Informação Trabalhista</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="current-date" class="hidden sm:inline text-chumbo-200/80"></span>
+        <button
+          onclick="exportDataJSON()"
+          class="hover:text-white transition flex items-center gap-1 cursor-pointer"
+          title="Baixar backup das publicações em JSON"
+        >
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Backup JSON</span>
+        </button>
+        <label
+          class="hover:text-white transition flex items-center gap-1 cursor-pointer"
+          title="Restaurar backup JSON"
+        >
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Importar</span>
+          <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO PRINCIPAL -->
+  <header class="bg-white border-b border-chumbo-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Linha do Título + Botão Painel -->
+      <div class="flex items-center justify-between py-4 gap-4">
+        <div class="cursor-pointer" onclick="navigateTo('inicio')">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-oliva-800 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h1 class="font-serif font-bold text-xl sm:text-2xl text-chumbo-900 tracking-tight leading-tight">
+                Sementes da luta sindical
+              </h1>
+              <p class="text-xs sm:text-sm text-chumbo-600 leading-snug">
+                Memória, organização e informação em defesa da classe trabalhadora
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openEditorModal()"
+            class="bg-vermelho-700 hover:bg-vermelho-800 text-white text-sm font-medium px-3.5 sm:px-4 py-2 rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Nova Publicação</span>
+            <span class="sm:hidden">Publicar</span>
+          </button>
+          <button
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2 rounded-lg text-chumbo-700 hover:bg-chumbo-100 border border-chumbo-200"
+            aria-label="Abrir menu"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Navegação Segmentada (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-6 border-t border-chumbo-100 pt-1" id="desktop-nav">
+        <button data-tab="inicio" onclick="navigateTo('inicio')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
+          Início
+        </button>
+        <button data-tab="artigos" onclick="navigateTo('artigos')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
+          Artigos e Análises
+        </button>
+        <button data-tab="noticias" onclick="navigateTo('noticias')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
+          Notícias e Reportagens
+        </button>
+        <button data-tab="memoria" onclick="navigateTo('memoria')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
+          Memória e Formação
+        </button>
+        <button data-tab="curadoria" onclick="navigateTo('curadoria')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="radar" class="w-4 h-4 text-oliva-700"></i>
+          Curadoria / Radar
+          <span id="radar-badge" class="ml-1 text-[11px] bg-oliva-100 text-oliva-800 px-1.5 py-0.5 rounded-full font-semibold">0</span>
+        </button>
+        <button data-tab="quem-somos" onclick="navigateTo('quem-somos')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
+          Quem Somos
+        </button>
+      </nav>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-chumbo-200 px-4 py-3 space-y-1 shadow-inner">
+      <button onclick="navigateTo('inicio'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Início</button>
+      <button onclick="navigateTo('artigos'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Artigos e Análises</button>
+      <button onclick="navigateTo('noticias'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Notícias e Reportagens</button>
+      <button onclick="navigateTo('memoria'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Memória e Formação</button>
+      <button onclick="navigateTo('curadoria'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-oliva-800 bg-oliva-50 hover:bg-oliva-100">Curadoria / Radar</button>
+      <button onclick="navigateTo('quem-somos'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Quem Somos</button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- BARRA DE BUSCA E FILTRO (Visível em Início e Categorias) -->
+    <section id="search-toolbar" class="mb-8 bg-white p-4 rounded-xl border border-chumbo-200 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+      <div class="relative flex-1">
+        <i data-lucide="search" class="w-4 h-4 text-chumbo-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="search-input"
+          oninput="renderCurrentView()"
+          placeholder="Buscar por título, tema, autor ou fonte..."
+          class="w-full pl-10 pr-4 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30 focus:border-vermelho-700"
+        />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="type-filter"
+          onchange="renderCurrentView()"
+          class="text-sm border border-chumbo-200 rounded-lg px-3 py-2 bg-chumbo-50 text-chumbo-800 focus:outline-none focus:ring-2 focus:ring-oliva-700/30"
+        >
+          <option value="todos">Todos os formatos</option>
+          <option value="texto">Texto completo</option>
+          <option value="link">Link externo curado</option>
+        </select>
+        <span id="results-count" class="text-xs text-chumbo-600 font-medium px-2"></span>
+      </div>
+    </section>
+
+    <!-- ÁREA DINÂMICA DAS ABAS -->
+    <div id="view-container"></div>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="bg-chumbo-900 text-chumbo-200 mt-16 border-t border-chumbo-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <div class="w-7 h-7 rounded bg-oliva-700 text-white flex items-center justify-center">
+            <i data-lucide="sprout" class="w-4 h-4"></i>
+          </div>
+          <span class="font-serif font-bold text-lg text-white">Sementes da luta sindical</span>
+        </div>
+        <p class="text-sm text-chumbo-200/80 leading-relaxed">
+          Memória, organização e informação em defesa da classe trabalhadora. Espaço editorial independente dedicado à difusão de análises, notícias curadas e formação sindical.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Navegação</h4>
+        <ul class="space-y-2 text-sm text-chumbo-200/80">
+          <li><button onclick="navigateTo('inicio')" class="hover:text-white transition">Início</button></li>
+          <li><button onclick="navigateTo('artigos')" class="hover:text-white transition">Artigos e Análises</button></li>
+          <li><button onclick="navigateTo('noticias')" class="hover:text-white transition">Notícias e Reportagens</button></li>
+          <li><button onclick="navigateTo('memoria')" class="hover:text-white transition">Memória e Formação</button></li>
+          <li><button onclick="navigateTo('curadoria')" class="hover:text-white transition">Curadoria / Radar</button></li>
+          <li><button onclick="navigateTo('quem-somos')" class="hover:text-white transition">Quem Somos</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Independência & Dados</h4>
+        <p class="text-sm text-chumbo-200/80 leading-relaxed mb-3">
+          As publicações e links curados são armazenados localmente no seu navegador para gestão rápida e sem burocracia. Utilize a função de backup JSON para salvar cópias de segurança.
+        </p>
+        <p class="text-xs text-chumbo-200/60">© 2026 Sementes da luta sindical • Acesso público e gratuito.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: LEITOR DE PUBLICAÇÃO COMPLETA -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-chumbo-200 flex items-center justify-between bg-chumbo-50">
+        <div id="reader-meta-top" class="flex items-center gap-2 text-xs"></div>
+        <button onclick="closeReaderModal()" class="p-1.5 rounded-lg hover:bg-chumbo-200 text-chumbo-700 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <h2 id="reader-title" class="font-serif text-2xl sm:text-3xl font-bold text-chumbo-900 leading-tight"></h2>
+        <div id="reader-author-date" class="text-sm text-chumbo-600 border-b border-chumbo-100 pb-4 flex flex-wrap items-center gap-x-4 gap-y-1"></div>
+        <p id="reader-summary" class="text-base sm:text-lg text-chumbo-700 font-medium leading-relaxed bg-oliva-50 border-l-4 border-oliva-700 p-4 rounded-r-lg"></p>
+        <div id="reader-content" class="text-chumbo-800 leading-relaxed space-y-4 font-serif text-[15px] sm:text-base whitespace-pre-line"></div>
+        <div id="reader-external-box" class="hidden pt-4 border-t border-chumbo-200">
+          <a id="reader-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-chumbo-900 hover:bg-vermelho-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition">
+            <span>Acessar reportagem original na íntegra</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAINEL DE PUBLICAÇÃO (CRIAR / EDITAR) -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-chumbo-200 flex items-center justify-between bg-chumbo-900 text-white">
+        <div class="flex items-center gap-2">
+          <i data-lucide="pen-square" class="w-5 h-5 text-oliva-100"></i>
+          <h3 id="editor-modal-title" class="font-semibold text-base">Nova Publicação</h3>
+        </div>
+        <button onclick="closeEditorModal()" class="p-1 rounded-lg hover:bg-chumbo-700 text-chumbo-200 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="post-form" onsubmit="handleSavePost(event)" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="post-id" />
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Título *</label>
+          <input
+            type="text"
+            id="post-title"
+            required
+            placeholder="Ex.: Os desafios da negociação coletiva frente às novas tecnologias"
+            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30 focus:border-vermelho-700"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Categoria *</label>
+            <select
+              id="post-category"
+              required
+              class="w-full px-3 py-2 text-sm border border-chumbo-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+            >
+              <option value="Artigos e Análises">Artigos e Análises</option>
+              <option value="Notícias e Reportagens">Notícias e Reportagens</option>
+              <option value="Memória e Formação">Memória e Formação</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Tipo de Publicação *</label>
+            <select
+              id="post-type"
+              onchange="toggleUrlRequirement()"
+              required
+              class="w-full px-3 py-2 text-sm border border-chumbo-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+            >
+              <option value="texto">Texto completo</option>
+              <option value="link">Link de reportagem externa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Fonte / Autor *</label>
+            <input
+              type="text"
+              id="post-author"
+              required
+              placeholder="Ex.: Redação / DIEESE / Agência Brasil"
+              class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">
+              URL externa <span id="url-hint" class="text-chumbo-500 font-normal">(opcional)</span>
+            </label>
+            <input
+              type="url"
+              id="post-url"
+              placeholder="https://..."
+              class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Resumo / Linha fina *</label>
+          <textarea
+            id="post-summary"
+            rows="2"
+            required
+            placeholder="Síntese objetiva em 1 ou 2 frases para exibição na capa e nas listagens."
+            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+          ></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Conteúdo completo / Notas de leitura</label>
+          <textarea
+            id="post-content"
+            rows="6"
+            placeholder="Escreva o texto completo do artigo ou adicione um comentário editorial contextualizando o link externo..."
+            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-chumbo-200">
+          <button
+            type="button"
+            onclick="closeEditorModal()"
+            class="px-4 py-2 text-sm font-medium text-chumbo-700 bg-chumbo-100 hover:bg-chumbo-200 rounded-lg transition cursor-pointer"
+          >
+            Cancelar
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 text-sm font-medium text-white bg-vermelho-700 hover:bg-vermelho-800 rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Salvar Publicação</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (Substitui confirm()) -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-vermelho-50 text-vermelho-700 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-chumbo-900 text-base">Excluir publicação?</h3>
+          <p class="text-sm text-chumbo-600 mt-1">
+            Esta ação removerá o item permanentemente do portal neste navegador. Deseja continuar?
+          </p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 mt-6">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-medium text-chumbo-700 bg-chumbo-100 hover:bg-chumbo-200 rounded-lg transition">
+          Cancelar
+        </button>
+        <button id="confirm-delete-btn" class="px-4 py-2 text-sm font-medium text-white bg-vermelho-700 hover:bg-vermelho-800 rounded-lg transition">
+          Sim, excluir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE TOASTS -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- LÓGICA DA APLICAÇÃO -->
+  <script>
+    const STORAGE_KEY = 'sementes_luta_sindical_posts_v1';
+    const RADAR_KEY = 'sementes_luta_sindical_radar_v1';
+
+    let currentTab = 'inicio';
+    let postToDeleteId = null;
+
+    // Dados iniciais neutros e informativos em português
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-1',
+        title: 'Negociação coletiva no século XXI: limites e caminhos para a proteção do emprego',
+        summary: 'Uma análise sobre como convenções e acordos coletivos podem responder às mudanças tecnológicas, à automação e às novas formas de contratação.',
+        category: 'Artigos e Análises',
+        type: 'texto',
+        author: 'Conselho Editorial',
+        url: '',
+        date: '2026-12-20',
+        content: `A negociação coletiva historicamente constitui um dos principais instrumentos de equilíbrio nas relações de trabalho. Em um cenário marcado pela digitalização de processos produtivos e pela expansão do trabalho remoto e sob demanda, o desafio das entidades sindicais está em atualizar as pautas sem perder de vista direitos fundamentais.\n\nEntre os pontos mais recorrentes nas mesas de negociação recentes destacam-se:\n1. Transparência no uso de algoritmos de gestão e avaliação de desempenho;\n2. Direito à desconexão e limitação efetiva da jornada fora do expediente;\n3. Qualificação profissional contínua custeada no âmbito da transição tecnológica;\n4. Garantia de isonomia salarial e de benefícios para trabalhadores terceirizados ou em regimes híbridos.\n\nFortalecer a organização de base e a informação técnica acessível às categorias permanece sendo o alicerce para acordos mais justos e duradouros.`
+      },
+      {
+        id: 'post-2',
+        title: 'Nota técnica aponta importância do salário mínimo na recomposição da renda do trabalho',
+        summary: 'Estudo destaca o efeito multiplicador da valorização do piso nacional sobre a economia local, o consumo das famílias e a previdência social.',
+        category: 'Notícias e Reportagens',
+        type: 'link',
+        author: 'DIEESE (Curadoria Pública)',
+        url: 'https://www.dieese.org.br/',
+        date: '2026-12-18',
+        content: 'Reportagem e nota técnica de referência sobre o impacto da política de valorização do salário mínimo na renda média dos trabalhadores brasileiros e na sustentabilidade dos serviços públicos. Recomenda-se a leitura integral no portal oficial da instituição.'
+      },
+      {
+        id: 'post-3',
+        title: 'Memória operária no Brasil: das primeiras ligas ao novo sindicalismo',
+        summary: 'Resumo histórico introdutório sobre a trajetória de organização da classe trabalhadora brasileira, suas conquistas trabalhistas e o papel da imprensa sindical.',
+        category: 'Memória e Formação',
+        type: 'texto',
+        author: 'Acervo Sementes da Luta',
+        url: '',
+        date: '2026-12-15',
+        content: `Conhecer a história das organizações de trabalhadores é essencial para compreender os direitos consolidados na legislação brasileira. Desde as primeiras sociedades de socorro mútuo e ligas operárias no início do século XX, a imprensa própria e as assembleias de fábrica cumpriram papel decisivo na formação de uma cultura de solidariedade.\n\nNas décadas de 1930 e 1940, a regulamentação trabalhista consolidou direitos importantes como a jornada de 8 horas, férias remuneradas e o salário mínimo, ao mesmo tempo em que estabeleceu uma estrutura sindical vinculada ao Estado. Já no final da década de 1970 e início dos anos 1980, o chamado "novo sindicalismo" trouxe o debate da autonomia sindical, da organização por local de trabalho e da ampliação da participação democrática.\n\nPreservar essa memória não é um exercício nostálgico, mas uma ferramenta prática para enfrentar os dilemas contemporâneos.`
+      },
+      {
+        id: 'post-4',
+        title: 'Saúde mental e organização do trabalho: avanços na atualização das normas de prevenção',
+        summary: 'Pesquisadores e técnicos em segurança do trabalho debatem a inclusão de fatores psicossociais nas avaliações de risco no ambiente laboral.',
+        category: 'Notícias e Reportagens',
+        type: 'link',
+        author: 'Agência Brasil (Curadoria)',
+        url: 'https://agenciabrasil.ebc.com.br/',
+        date: '2026-12-12',
+        content: 'Matéria informativa sobre o crescimento dos afastamentos por estresse ocupacional e esgotamento profissional, e como as CIPAs e entidades sindicais vêm atuando na prevenção e na cobrança de ambientes saudáveis.'
+      },
+      {
+        id: 'post-5',
+        title: 'Guia básico para leitura de contracheques, holerites e acordos de banco de horas',
+        summary: 'Cartilha introdutória com explicações objetivas sobre descontos legais, adicionais noturno e de insalubridade, e regras para compensação de jornada.',
+        category: 'Memória e Formação',
+        type: 'texto',
+        author: 'Núcleo de Formação',
+        url: '',
+        date: '2026-12-08',
+        content: `O acesso claro à informação trabalhista começa no entendimento dos documentos do cotidiano. Este guia rápido resume os principais pontos de atenção:\n\n• Salário-base e adicionais: Verifique se adicionais de insalubridade, periculosidade ou noturno constam discriminados separadamente.\n• FGTS: O depósito mensal de 8% (ou 2% para aprendizes) não é descontado do salário do trabalhador; é obrigação do empregador.\n• Banco de horas: Deve respeitar os limites definidos em convenção coletiva ou acordo individual escrito, com prazo claro para compensação ou pagamento como hora extra.`
+      }
+    ];
+
+    // Itens simulados no Radar de Curadoria (RSS/APIs públicas)
+    const DEFAULT_RADAR = [
+      {
+        id: 'radar-1',
+        title: 'Relatório anual sobre negociações coletivas e reajustes reais no primeiro semestre',
+        summary: 'Levantamento público reúne dados consolidados de convenções coletivas registradas no sistema mediador.',
+        source: 'Feed Público • DIEESE RSS',
+        category: 'Notícias e Reportagens',
+        url: 'https://www.dieese.org.br/',
+        date: '2026-12-24'
+      },
+      {
+        id: 'radar-2',
+        title: 'Seminário aberto debate regulação do trabalho em plataformas digitais e proteção previdenciária',
+        summary: 'Especialistas em direito do trabalho e representantes de categorias discutem parâmetros mínimos de remuneração e transparência.',
+        source: 'API Pública • Agência Senado',
+        category: 'Artigos e Análises',
+        url: 'https://www12.senado.leg.br/noticias',
+        date: '2026-12-23'
+      },
+      {
+        id: 'radar-3',
+        title: 'Acervo digital disponibiliza periódicos históricos de trabalhadores do século XX',
+        summary: 'Coleção pública de consulta gratuita reúne edições digitalizadas para pesquisadores, estudantes e entidades sindicais.',
+        source: 'Feed Público • Hemeroteca Digital',
+        category: 'Memória e Formação',
+        url: 'https://bndigital.bn.gov.br/',
+        date: '2026-12-21'
+      }
+    ];
+
+    // Inicialização de dados no localStorage
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
+          return [...DEFAULT_POSTS];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_POSTS];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function loadRadar() {
+      try {
+        const raw = localStorage.getItem(RADAR_KEY);
+        if (!raw) {
+          localStorage.setItem(RADAR_KEY, JSON.stringify(DEFAULT_RADAR));
+          return [...DEFAULT_RADAR];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_RADAR];
+      }
+    }
+
+    function saveRadar(items) {
+      localStorage.setItem(RADAR_KEY, JSON.stringify(items));
+      updateRadarBadge();
+    }
+
+    function updateRadarBadge() {
+      const badge = document.getElementById('radar-badge');
+      if (badge) {
+        badge.textContent = loadRadar().length;
+      }
+    }
+
+    // Formatação de data em português
+    function formatDateBR(dateStr) {
+      if (!dateStr) return '';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getCategoryBadgeClasses(category) {
+      if (category === 'Artigos e Análises') {
+        return 'bg-vermelho-50 text-vermelho-800 border-vermelho-700/20';
+      }
+      if (category === 'Memória e Formação') {
+        return 'bg-oliva-50 text-oliva-800 border-oliva-700/20';
+      }
+      return 'bg-chumbo-100 text-chumbo-800 border-chumbo-200';
+    }
+
+    // Escapar HTML para evitar XSS
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Navegação entre abas
+    function navigateTo(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('nav-active');
+        } else {
+          btn.classList.remove('nav-active');
+        }
+      });
+
+      const toolbar = document.getElementById('search-toolbar');
+      if (tab === 'quem-somos' || tab === 'curadoria') {
+        toolbar.classList.add('hidden');
+      } else {
+        toolbar.classList.remove('hidden');
+      }
+
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Filtragem de posts
+    function getFilteredPosts() {
+      const posts = loadPosts();
+      const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+      const typeFilter = document.getElementById('type-filter')?.value || 'todos';
+
+      return posts.filter((post) => {
+        if (currentTab === 'artigos' && post.category !== 'Artigos e Análises') return false;
+        if (currentTab === 'noticias' && post.category !== 'Notícias e Reportagens') return false;
+        if (currentTab === 'memoria' && post.category !== 'Memória e Formação') return false;
+        if (typeFilter !== 'todos' && post.type !== typeFilter) return false;
+
+        if (query) {
+          const hay = `${post.title} ${post.summary} ${post.author} ${post.category}`.toLowerCase();
+          return hay.includes(query);
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    // Renderização principal
+    function renderCurrentView() {
+      const container = document.getElementById('view-container');
+      const countEl = document.getElementById('results-count');
+
+      if (currentTab === 'quem-somos') {
+        container.innerHTML = renderQuemSomos();
+        lucide.createIcons();
+        return;
+      }
+
+      if (currentTab === 'curadoria') {
+        container.innerHTML = renderCuradoria();
+        lucide.createIcons();
+        return;
+      }
+
+      const filtered = getFilteredPosts();
+      if (countEl) {
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'publicação' : 'publicações'}`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-chumbo-200 rounded-xl p-12 text-center">
+            <i data-lucide="file-search" class="w-10 h-10 text-chumbo-600 mx-auto mb-3 opacity-60"></i>
+            <h3 class="font-semibold text-chumbo-900 text-lg">Nenhuma publicação encontrada</h3>
+            <p class="text-sm text-chumbo-600 mt-1 mb-5">Tente ajustar os termos de busca ou crie uma nova publicação para esta seção.</p>
+            <button onclick="openEditorModal()" class="bg-vermelho-700 hover:bg-vermelho-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition cursor-pointer">
+              + Nova Publicação
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      // Cabeçalho de seção quando não for a aba Início
+      let sectionHeader = '';
+      if (currentTab === 'artigos') {
+        sectionHeader = `
+          <div class="mb-6 border-l-4 border-vermelho-700 pl-4">
+            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Artigos e Análises</h2>
+            <p class="text-sm text-chumbo-600">Textos opinativos, estudos de conjuntura e reflexões sobre o movimento sindical.</p>
+          </div>`;
+      } else if (currentTab === 'noticias') {
+        sectionHeader = `
+          <div class="mb-6 border-l-4 border-chumbo-800 pl-4">
+            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Notícias e Reportagens</h2>
+            <p class="text-sm text-chumbo-600">Links externos curados com resumo contextualizado e identificação de fonte.</p>
+          </div>`;
+      } else if (currentTab === 'memoria') {
+        sectionHeader = `
+          <div class="mb-6 border-l-4 border-oliva-700 pl-4">
+            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Memória e Formação</h2>
+            <p class="text-sm text-chumbo-600">Documentos históricos, cartilhas introdutórias e textos base para estudo e formação.</p>
+          </div>`;
+      }
+
+      // Destaque de capa apenas na aba Início sem busca ativa
+      let heroHTML = '';
+      let listPosts = filtered;
+      const isSearching = (document.getElementById('search-input')?.value || '').trim().length > 0;
+      if (currentTab === 'inicio' && !isSearching && filtered.length > 0) {
+        const featured = filtered[0];
+        listPosts = filtered.slice(1);
+        heroHTML = `
+          <article class="bg-white border border-chumbo-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition mb-8 grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-5 bg-gradient-to-br from-chumbo-900 via-chumbo-800 to-oliva-800 p-8 flex flex-col justify-between text-white min-h-[220px]">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider bg-vermelho-700 px-2.5 py-1 rounded">
+                  Destaque de Capa
+                </span>
+                <span class="text-xs text-chumbo-200">${formatDateBR(featured.date)}</span>
+              </div>
+              <div class="mt-8">
+                <span class="text-xs uppercase tracking-widest text-oliva-100 font-medium">${escapeHTML(featured.category)}</span>
+                <p class="text-sm text-chumbo-200 mt-1 flex items-center gap-1.5">
+                  <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                  ${escapeHTML(featured.author)}
+                </p>
+              </div>
+            </div>
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(featured.category)}">
+                    ${escapeHTML(featured.category)}
+                  </span>
+                  <span class="text-xs text-chumbo-600 flex items-center gap-1">
+                    <i data-lucide="${featured.type === 'link' ? 'external-link' : 'file-text'}" class="w-3.5 h-3.5"></i>
+                    ${featured.type === 'link' ? 'Reportagem externa' : 'Texto completo'}
+                  </span>
+                </div>
+                <h2 onclick="openReaderModal('${featured.id}')" class="font-serif text-2xl sm:text-3xl font-bold text-chumbo-900 hover:text-vermelho-700 transition cursor-pointer leading-tight mb-3">
+                  ${escapeHTML(featured.title)}
+                </h2>
+                <p class="text-chumbo-600 text-sm sm:text-base leading-relaxed mb-6">
+                  ${escapeHTML(featured.summary)}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-chumbo-100">
+                <button onclick="openReaderModal('${featured.id}')" class="text-sm font-semibold text-vermelho-700 hover:text-vermelho-800 flex items-center gap-1.5 cursor-pointer">
+                  <span>Ler publicação</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-2">
+                  <button onclick="openEditorModal('${featured.id}')" class="text-xs text-chumbo-600 hover:text-chumbo-900 px-2.5 py-1.5 rounded border border-chumbo-200 hover:bg-chumbo-50 transition flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Editar
+                  </button>
+                  <button onclick="requestDelete('${featured.id}')" class="text-xs text-vermelho-700 hover:text-vermelho-800 px-2.5 py-1.5 rounded border border-vermelho-700/20 hover:bg-vermelho-50 transition flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      const gridHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${listPosts.map((post) => `
+            <article class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(post.category)}">
+                    ${escapeHTML(post.category)}
+                  </span>
+                  <span class="text-xs text-chumbo-600">${formatDateBR(post.date)}</span>
+                </div>
+                <h3 onclick="openReaderModal('${post.id}')" class="font-serif font-bold text-lg text-chumbo-900 hover:text-vermelho-700 transition cursor-pointer leading-snug mb-2 line-clamp-3">
+                  ${escapeHTML(post.title)}
+                </h3>
+                <p class="text-sm text-chumbo-600 leading-relaxed line-clamp-3 mb-4">
+                  ${escapeHTML(post.summary)}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-chumbo-100 space-y-3">
+                <div class="flex items-center justify-between text-xs text-chumbo-600">
+                  <span class="truncate font-medium max-w-[65%]" title="${escapeHTML(post.author)}">
+                    ${escapeHTML(post.author)}
+                  </span>
+                  <span class="flex items-center gap-1 shrink-0">
+                    <i data-lucide="${post.type === 'link' ? 'external-link' : 'file-text'}" class="w-3.5 h-3.5"></i>
+                    ${post.type === 'link' ? 'Link' : 'Texto'}
+                  </span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button onclick="openReaderModal('${post.id}')" class="text-xs font-semibold text-vermelho-700 hover:text-vermelho-800 flex items-center gap-1 cursor-pointer">
+                    ${post.type === 'link' ? 'Ver resumo e link' : 'Ler texto'}
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <div class="flex items-center gap-1">
+                    <button onclick="openEditorModal('${post.id}')" class="p-1.5 text-chumbo-600 hover:text-chumbo-900 hover:bg-chumbo-100 rounded transition cursor-pointer" title="Editar">
+                      <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button onclick="requestDelete('${post.id}')" class="p-1.5 text-vermelho-700 hover:bg-vermelho-50 rounded transition cursor-pointer" title="Excluir">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+
+      container.innerHTML = sectionHeader + heroHTML + gridHTML;
+      lucide.createIcons();
+    }
+
+    // Aba: Curadoria / Radar
+    function renderCuradoria() {
+      const items = loadRadar();
+      return `
+        <div class="space-y-6">
+          <div class="bg-oliva-50 border border-oliva-700/20 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 text-oliva-800 font-semibold text-sm">
+                <i data-lucide="radar" class="w-4 h-4"></i>
+                <span>Triagem e Curadoria de Fontes Públicas</span>
+              </div>
+              <h2 class="font-serif text-2xl font-bold text-chumbo-900">Radar Sindical</h2>
+              <p class="text-sm text-chumbo-700 max-w-2xl">
+                Espaço reservado para revisar pautas, relatórios e reportagens coletadas de forma legal e aberta via feeds RSS ou APIs públicas. Nada é publicado automaticamente sem sua revisão editorial.
+              </p>
+            </div>
+            <button onclick="restoreSampleRadar()" class="shrink-0 bg-white border border-oliva-700/30 text-oliva-800 hover:bg-oliva-100 text-xs font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer">
+              Recarregar exemplos RSS
+            </button>
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="bg-white border border-chumbo-200 rounded-xl p-10 text-center">
+              <i data-lucide="check-circle-2" class="w-10 h-10 text-oliva-700 mx-auto mb-2"></i>
+              <h3 class="font-semibold text-chumbo-900">Fila de triagem limpa</h3>
+              <p class="text-sm text-chumbo-600 mt-1">Todos os itens coletados já foram revisados.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${items.map((item) => `
+                <div class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+                  <div class="space-y-1.5 flex-1">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <span class="bg-oliva-100 text-oliva-800 font-semibold px-2 py-0.5 rounded">${escapeHTML(item.source)}</span>
+                      <span class="text-chumbo-600">${formatDateBR(item.date)}</span>
+                      <span class="border px-2 py-0.5 rounded-full ${getCategoryBadgeClasses(item.category)}">${escapeHTML(item.category)}</span>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-chumbo-900">${escapeHTML(item.title)}</h3>
+                    <p class="text-sm text-chumbo-600">${escapeHTML(item.summary)}</p>
+                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-chumbo-700 hover:text-vermelho-700 underline pt-1">
+                      <span>Conferir link original</span>
+                      <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                  </div>
+                  <div class="flex md:flex-col gap-2 shrink-0">
+                    <button onclick="approveRadarItem('${item.id}')" class="bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                      Aprovar e Publicar
+                    </button>
+                    <button onclick="discardRadarItem('${item.id}')" class="bg-chumbo-100 hover:bg-vermelho-50 hover:text-vermelho-700 text-chumbo-700 text-xs font-medium px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer">
+                      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                      Descartar
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+
+          <!-- Guia de Arquitetura Legal de Coleta -->
+          <div class="bg-white border border-chumbo-200 rounded-xl p-6 mt-8">
+            <h3 class="font-semibold text-chumbo-900 text-base mb-2 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-oliva-700"></i>
+              Modelo ético e legal para automação futura (RSS e APIs Públicas)
+            </h3>
+            <p class="text-sm text-chumbo-600 leading-relaxed mb-3">
+              Para reunir textos públicos em defesa da classe trabalhadora sem violar direitos autorais ou termos de uso, recomenda-se sempre priorizar:
+            </p>
+            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-chumbo-700">
+              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
+                <strong class="block text-chumbo-900 mb-1">1. Feeds RSS oficiais</strong>
+                Usar leitores RSS (ex.: <code>rss-parser</code> ou <code>feedparser</code>) para coletar apenas título, data, resumo e link original de agências públicas e sindicatos.
+              </li>
+              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
+                <strong class="block text-chumbo-900 mb-1">2. APIs Abertas</strong>
+                Integrar dados públicos oficiais (Câmara, Senado, IBGE, Diário Oficial) com respeito a limites de requisição e citação obrigatória da fonte.
+              </li>
+              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
+                <strong class="block text-chumbo-900 mb-1">3. Curadoria Humana</strong>
+                Manter esta aba de triagem como filtro obrigatório antes da publicação pública, garantindo contexto, checagem e responsabilidade editorial.
+              </li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // Aba: Quem Somos
+    function renderQuemSomos() {
+      return `
+        <div class="max-w-4xl mx-auto space-y-8">
+          <div class="bg-white border border-chumbo-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+            <span class="text-xs font-semibold uppercase tracking-widest text-vermelho-700">Institucional</span>
+            <h2 class="font-serif text-3xl font-bold text-chumbo-900 mt-2 mb-4">Quem Somos</h2>
+            <p class="text-base text-chumbo-700 leading-relaxed mb-4">
+              O portal <strong>Sementes da luta sindical</strong> nasce como um espaço simples, objetivo e acessível ao público geral, dedicado à organização de informações, análises e documentos históricos voltados à defesa da classe trabalhadora e ao fortalecimento da cultura sindical democrática.
+            </p>
+            <p class="text-base text-chumbo-700 leading-relaxed">
+              Nosso propósito é semear memória, formação crítica e acesso qualificado à informação, aproximando trabalhadoras, trabalhadores, estudantes e pesquisadores de temas fundamentais como direitos trabalhistas, negociação coletiva, saúde no trabalho e história do movimento sindical.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
+              <div class="w-9 h-9 rounded-lg bg-oliva-100 text-oliva-800 flex items-center justify-center mb-3">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-chumbo-900 mb-2">Nossa Missão</h3>
+              <p class="text-sm text-chumbo-600 leading-relaxed">
+                Democratizar o acesso a artigos, reportagens curadas e materiais de formação sindical com linguagem clara, direta e comprometida com o interesse coletivo.
+              </p>
+            </div>
+            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
+              <div class="w-9 h-9 rounded-lg bg-vermelho-50 text-vermelho-800 flex items-center justify-center mb-3">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-chumbo-900 mb-2">Independência Editorial</h3>
+              <p class="text-sm text-chumbo-600 leading-relaxed">
+                Prezamos pela citação transparente de todas as fontes, pelo respeito ao direito autoral em links externos e pela separação clara entre notícia, análise e memória histórica.
+              </p>
+            </div>
+            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
+              <div class="w-9 h-9 rounded-lg bg-chumbo-100 text-chumbo-800 flex items-center justify-center mb-3">
+                <i data-lucide="book-open" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-bold text-chumbo-900 mb-2">Princípios</h3>
+              <p class="text-sm text-chumbo-600 leading-relaxed">
+                Solidariedade de classe, pluralidade de ideias no campo trabalhista, valorização da memória operária e acesso livre e gratuito à informação.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-chumbo-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold mb-1">Contato e Colaborações</h3>
+              <p class="text-sm text-chumbo-200">
+                Deseja sugerir uma pauta, enviar um artigo ou indicar um documento histórico para o acervo?
+              </p>
+            </div>
+            <div class="text-sm bg-chumbo-800 px-4 py-3 rounded-lg border border-chumbo-700 shrink-0">
+              <span class="block text-xs text-chumbo-200/80 mb-0.5">E-mail editorial (exemplo)</span>
+              <span class="font-medium text-white">contato@sementesdalutasindical.org.br</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Ações do Radar
+    function approveRadarItem(id) {
+      const radar = loadRadar();
+      const item = radar.find((r) => r.id === id);
+      if (!item) return;
+
+      const posts = loadPosts();
+      posts.unshift({
+        id: 'post-' + Date.now(),
+        title: item.title,
+        summary: item.summary,
+        category: item.category,
+        type: 'link',
+        author: item.source.replace('Feed Público • ', '').replace('API Pública • ', ''),
+        url: item.url,
+        date: item.date || new Date().toISOString().split('T')[0],
+        content: `Publicação aprovada via Radar de Curadoria (${item.source}). Acesse o link original para leitura integral.`
+      });
+      savePosts(posts);
+      saveRadar(radar.filter((r) => r.id !== id));
+      renderCurrentView();
+      showToast('Publicação aprovada e movida para o feed principal!', 'success');
+    }
+
+    function discardRadarItem(id) {
+      const radar = loadRadar();
+      saveRadar(radar.filter((r) => r.id !== id));
+      renderCurrentView();
+      showToast('Item descartado da fila de curadoria.', 'info');
+    }
+
+    function restoreSampleRadar() {
+      saveRadar([...DEFAULT_RADAR]);
+      renderCurrentView();
+      showToast('Exemplos de feeds públicos recarregados.', 'info');
+    }
+
+    // Leitor modal
+    function openReaderModal(id) {
+      const post = loadPosts().find((p) => p.id === id);
+      if (!post) return;
+
+      document.getElementById('reader-meta-top').innerHTML = `
+        <span class="font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(post.category)}">${escapeHTML(post.category)}</span>
+        <span class="text-chumbo-600">${post.type === 'link' ? 'Link externo curado' : 'Texto completo'}</span>
+      `;
+      document.getElementById('reader-title').textContent = post.title;
+      document.getElementById('reader-author-date').innerHTML = `
+        <span><strong>Fonte / Autor:</strong> ${escapeHTML(post.author)}</span>
+        <span><strong>Data:</strong> ${formatDateBR(post.date)}</span>
+      `;
+      document.getElementById('reader-summary').textContent = post.summary;
+      document.getElementById('reader-content').textContent = post.content || 'Sem texto complementar.';
+
+      const extBox = document.getElementById('reader-external-box');
+      const extLink = document.getElementById('reader-external-link');
+      if (post.url) {
+        extBox.classList.remove('hidden');
+        extLink.href = post.url;
+      } else {
+        extBox.classList.add('hidden');
+      }
+
+      document.getElementById('reader-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeReaderModal() {
+      document.getElementById('reader-modal').classList.add('hidden');
+    }
+
+    // Painel de Publicação (Criar/Editar)
+    function toggleUrlRequirement() {
+      const type = document.getElementById('post-type').value;
+      const hint = document.getElementById('url-hint');
+      const urlInput = document.getElementById('post-url');
+      if (type === 'link') {
+        hint.textContent = '(recomendado)';
+        urlInput.required = false;
+      } else {
+        hint.textContent = '(opcional)';
+        urlInput.required = false;
+      }
+    }
+
+    function openEditorModal(id = null) {
+      const form = document.getElementById('post-form');
+      form.reset();
+      document.getElementById('post-id').value = '';
+
+      if (id) {
+        const post = loadPosts().find((p) => p.id === id);
+        if (!post) return;
+        document.getElementById('editor-modal-title').textContent = 'Editar Publicação';
+        document.getElementById('post-id').value = post.id;
+        document.getElementById('post-title').value = post.title;
+        document.getElementById('post-category').value = post.category;
+        document.getElementById('post-type').value = post.type;
+        document.getElementById('post-author').value = post.author;
+        document.getElementById('post-url').value = post.url || '';
+        document.getElementById('post-summary').value = post.summary;
+        document.getElementById('post-content').value = post.content || '';
+      } else {
+        document.getElementById('editor-modal-title').textContent = 'Nova Publicação';
+      }
+
+      toggleUrlRequirement();
+      document.getElementById('editor-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditorModal() {
+      document.getElementById('editor-modal').classList.add('hidden');
+    }
+
+    function handleSavePost(event) {
+      event.preventDefault();
+      const id = document.getElementById('post-id').value;
+      const title = document.getElementById('post-title').value.trim();
+      const category = document.getElementById('post-category').value;
+      const type = document.getElementById('post-type').value;
+      const author = document.getElementById('post-author').value.trim();
+      const url = document.getElementById('post-url').value.trim();
+      const summary = document.getElementById('post-summary').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+
+      const posts = loadPosts();
+      if (id) {
+        const idx = posts.findIndex((p) => p.id === id);
+        if (idx !== -1) {
+          posts[idx] = { ...posts[idx], title, category, type, author, url, summary, content };
+          savePosts(posts);
+          showToast('Publicação atualizada com sucesso!', 'success');
+        }
+      } else {
+        posts.unshift({
+          id: 'post-' + Date.now(),
+          title,
+          category,
+          type,
+          author,
+          url,
+          summary,
+          content,
+          date: new Date().toISOString().split('T')[0],
+        });
+        savePosts(posts);
+        showToast('Nova publicação salva no portal!', 'success');
+      }
+
+      closeEditorModal();
+      renderCurrentView();
+    }
+
+    // Exclusão com modal customizado
+    function requestDelete(id) {
+      postToDeleteId = id;
+      document.getElementById('delete-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeDeleteModal() {
+      postToDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
+      if (!postToDeleteId) return;
+      const posts = loadPosts().filter((p) => p.id !== postToDeleteId);
+      savePosts(posts);
+      closeDeleteModal();
+      renderCurrentView();
+      showToast('Publicação excluída.', 'info');
+    });
+
+    // Exportar / Importar Backup JSON
+    function exportDataJSON() {
+      const payload = {
+        portal: 'Sementes da luta sindical',
+        exportedAt: new Date().toISOString(),
+        posts: loadPosts(),
+        radar: loadRadar(),
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sementes-luta-sindical-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON baixado com sucesso!', 'success');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.posts)) {
+            savePosts(data.posts);
+          }
+          if (Array.isArray(data.radar)) {
+            saveRadar(data.radar);
+          }
+          renderCurrentView();
+          showToast('Backup importado com sucesso!', 'success');
+        } catch (err) {
+          showToast('Arquivo JSON inválido. Verifique o backup selecionado.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Toasts de confirmação
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-oliva-800 text-white border-oliva-700',
+        error: 'bg-vermelho-800 text-white border-vermelho-700',
+        info: 'bg-chumbo-900 text-white border-chumbo-700',
+      };
+      toast.className = `toast-enter px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center gap-2 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+
+    // Inicialização ao carregar a página
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateEl = document.getElementById('current-date');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('pt-BR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      }
+      updateRadarBadge();
+      navigateTo('inicio');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
