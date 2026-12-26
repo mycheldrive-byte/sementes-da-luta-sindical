@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sementes da luta sindical</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #f6f5f2;
@@ -41,7 +42,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .topbar button, .topbar label {
       background: transparent;
       color: #f6f5f2;
@@ -106,6 +107,18 @@
       cursor: pointer;
     }
     .btn-secondary:hover { background: #efede7; }
+
+    .btn-star {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid #e3d2ab;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-star:hover { background: #efe3c6; }
 
     .btn-danger {
       background: transparent;
@@ -184,46 +197,44 @@
     .toolbar input { flex: 1; min-width: 220px; }
     .toolbar .count { font-size: 0.85rem; color: var(--muted); }
 
-    /* Destaque de capa */
+    /* Destaque de capa (editorial sem imagem) */
     .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 6px solid var(--red);
       border-radius: var(--radius);
-      overflow: hidden;
+      padding: 32px;
       margin-bottom: 26px;
       box-shadow: var(--shadow);
-    }
-    .hero-media {
-      position: relative;
-      min-height: 290px;
-      background: #232825;
-      overflow: hidden;
-    }
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-media .overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.12));
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 18px;
-      color: #fff;
-    }
-    .hero-body {
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       gap: 16px;
     }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero h2 {
+      font-family: Georgia, serif;
+      font-size: 1.9rem;
+      line-height: 1.22;
+      color: var(--text);
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 860px; }
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 4px;
+    }
+
     .tag {
       display: inline-block;
       font-size: 0.74rem;
@@ -237,22 +248,6 @@
     }
     .tag.soft { background: var(--green-light); color: var(--green); }
     .tag.amber { background: var(--amber-bg); color: var(--amber-text); }
-    .hero-body h2 {
-      font-family: Georgia, serif;
-      font-size: 1.65rem;
-      line-height: 1.25;
-      margin-top: 10px;
-    }
-    .hero-body p { color: var(--muted); font-size: 0.96rem; margin-top: 10px; }
-    .hero-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-    }
 
     /* Grade de cards */
     .grid {
@@ -351,6 +346,7 @@
       position: relative;
       box-shadow: 0 18px 40px rgba(0,0,0,0.22);
     }
+    .modal.small { max-width: 440px; }
     .modal-close {
       position: absolute;
       top: 16px;
@@ -363,17 +359,11 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
-    .article-cover {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin: 14px 0 18px;
-    }
     .article-content {
       font-size: 1rem;
       line-height: 1.75;
       color: var(--text);
+      margin-top: 18px;
     }
     .article-content h4 {
       font-family: Georgia, serif;
@@ -415,7 +405,8 @@
     }
 
     @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+      .hero h2 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -424,10 +415,8 @@
 
   <div class="topbar">
     <span>Portal Independente de Memória e Informação Trabalhista</span>
-    <div class="topbar-actions">
+    <div class="topbar-actions" id="topbarAuth">
       <span id="todayLabel"></span>
-      <button onclick="exportBackup()">Backup JSON</button>
-      <label>Importar JSON <input type="file" accept=".json" hidden onchange="importBackup(event)" /></label>
     </div>
   </div>
 
@@ -440,7 +429,7 @@
           <p>Memória, organização e informação em defesa da classe trabalhadora</p>
         </div>
       </div>
-      <button class="btn-primary" onclick="openEditor()">+ Nova Publicação</button>
+      <div id="headerEditorBtn"></div>
     </div>
     <nav id="mainNav"></nav>
   </header>
@@ -456,6 +445,25 @@
     <div class="modal">
       <button class="modal-close" onclick="closeModal('readerModal')">&times;</button>
       <div id="readerBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Login Editorial -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
+    <div class="modal small">
+      <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+      <h2 style="font-family:Georgia,serif;">Área Editorial</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">
+        Acesso restrito a e-mails autorizados. Digite seu e-mail para receber um link de acesso seguro (sem precisar de senha).
+      </p>
+      <form class="form-grid" onsubmit="sendMagicLink(event)">
+        <div>
+          <label>Seu e-mail autorizado</label>
+          <input type="email" id="loginEmail" required placeholder="seu-email@exemplo.com" />
+        </div>
+        <button type="submit" class="btn-primary" id="loginSubmitBtn">Enviar link de acesso</button>
+        <p id="loginFeedback" style="font-size:0.85rem;color:var(--green);"></p>
+      </form>
     </div>
   </div>
 
@@ -492,21 +500,22 @@
           </div>
         </div>
         <div class="form-row">
-          
+          <div>
+            <label>Autor / Fonte</label>
+            <input type="text" id="postAuthor" placeholder="Ex.: Conselho Editorial" />
+          </div>
           <div>
             <label>Data</label>
             <input type="date" id="postDate" />
           </div>
         </div>
-        <div class="form-row">
-          <div>
-            <label>Imagem de capa (caminho ou URL)</label>
-            <input type="text" id="postImage" placeholder="" />
-          </div>
-          <div>
-            <label>URL externa (se for link)</label>
-            <input type="url" id="postUrl" placeholder="https://..." />
-          </div>
+        <div>
+          <label>URL externa (se for link)</label>
+          <input type="url" id="postUrl" placeholder="https://..." />
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="postFeatured" style="width:auto;" />
+          <label for="postFeatured" style="margin:0;cursor:pointer;">★ Definir como matéria de capa (destaque principal)</label>
         </div>
         <div>
           <label>Conteúdo completo (aceita HTML básico como &lt;p&gt; e &lt;h4&gt;)</label>
@@ -514,15 +523,19 @@
         </div>
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
           <button type="button" class="btn-secondary" onclick="closeModal('editorModal')">Cancelar</button>
-          <button type="submit" class="btn-primary">Salvar no navegador</button>
+          <button type="submit" class="btn-primary">Publicar para todos</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "sementes_posts_v2";
-    const RADAR_KEY = "sementes_radar_v2";
+    // Conexão Supabase
+    const SUPABASE_URL = "https://bnpepzqufgtyhrelcalb.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_AzUAV2RNkutgQoKWVd8iEw_6Fq4GbvW";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const RADAR_KEY = "sementes_radar_v3";
 
     const DEFAULT_POSTS = [
       {
@@ -533,497 +546,20 @@
         format: "Texto completo",
         author: "Conselho Editorial / Trabalhador da Caixa",
         date: "2026-12-21",
-        image: "",
         url: "",
         featured: true,
         content: `
 <p><strong>OPINIÃO — Considerações de um trabalhador da Caixa com apenas um singelo ponto de vista</strong></p>
-
 <p>Eu respeito e muito a escolha do sindicato na luta para salvar o BRB como banco público. É preciso separar a instituição de quem a colocou nessa situação: defender o banco significa defender empregos, os trabalhadores do Distrito Federal e o papel estratégico dos bancos regionais — inclusive na execução de programas sociais do GDF, operacionalizados via BRB Social e gdfsocial.brb.com.br, que sustentam a maior rede proporcional de proteção social do Brasil [3].</p>
-
 <p>Em que pesem minhas diferenças metodológicas com a diretoria, o Sindicato dos Bancários de Brasília (SEEB-DF) demonstra a lucidez sindical e política que uma direção coerente precisa ter. O histórico fala por si: embora a Auditoria Cidadã da Dívida [16] venha denunciando há muitos anos o mecanismo perverso dos juros absurdos no Brasil, dentro da categoria bancária foi o SEEB-DF quem assumiu o pioneirismo dessa bandeira, inclusive organizando atos e mobilizações diretamente na porta do Banco Central (BACEN) [17], além de ter sido pioneiro na definição e no combate ao assédio moral, entre tantas outras lutas fundamentais da categoria.</p>
-
 <p>Não à toa, o sindicato vem agindo desde antes de a crise explodir [1]. Desde o fim de 2024 (novembro e dezembro), a entidade já levava alertas à CVM e ao Banco Central sobre a gestão do banco; em 2025, foi a primeira a denunciar nacionalmente e a atuar contra a compra do Banco Master; e, em 2026, garantiu proteção de empregos no Acordo Coletivo de Trabalho (ACT) e entregou um plano técnico ao governo federal e à própria presidência da Caixa para segregar os ativos problemáticos. Manteve coerência em meio a escolhas muito difíceis, ainda mais em um cenário em que o caso GDF-Master virou pivô da polarização política e impactou diretamente as eleições.</p>
-
 <h4>A correlação de forças, as contradições internas e o papel do sindicato</h4>
 <p>É preciso também olhar para dentro com honestidade. Não faltam contradições estruturais na definição política da luta da categoria: a falta de um horizonte claro de reestruturação salarial — em um setor em que a evolução dos salários está longe de acompanhar os lucros exorbitantes dos bancos —, a dificuldade em recompor perdas intergeracionais que achatam os novos entrantes e a ausência de comitês de base efetivos para mobilizar os trabalhadores nas campanhas salariais. Tudo isso motiva críticas legítimas, que não podem ser varridas para debaixo do tapete.</p>
-
 <p>Ainda assim, não dá para fazer essa análise fora da realidade concreta: a correlação de forças nas últimas duas décadas mudou profundamente, e as organizações da classe trabalhadora entraram em uma posição defensiva diante da ofensiva do grande capital. Reconhecer esse recuo histórico não significa capitular nem aceitar tudo sem questionar — significa entender o terreno em que a luta acontece.</p>
-
 <p>É exatamente aí que o caso do BRB ganha uma dimensão maior. Quando um sindicato segura a linha na defesa de um banco público regional, mesmo em um ambiente adverso e sob fogo cruzado, ele não está apenas negociando a sobrevivência imediata de postos de trabalho: está defendendo o único freio real à concentração financeira no Brasil. Sem bancos públicos fortes, o crédito fica inteiramente refém do cartel dos grandes bancos privados — responsáveis por colocar o país na 1ª posição mundial no ranking de spread bancário do Fundo Monetário Internacional (FMI) [7], com 32,5 pontos percentuais em 2024 (quase o dobro do segundo colocado, o Quirguistão, com 18,1 p.p.). Mesmo na comparação histórica com pares emergentes feita pelo IBRE/FGV [8], o Brasil se isola no topo: nos últimos 25 anos, o spread oscilou entre 20 e 45 p.p., contra 3 a 5 p.p. na África do Sul e 3 a 9 p.p. no México. E, no recorte mensal do Banco Central compilado pelo Observatório BR [9], o spread bancário médio nas concessões atingiu 22,15 p.p. em outubro de 2026 (com taxa média para pessoas físicas em 32,9% ao ano), sugando renda da população, sufocando pequenos produtores e transformando o juro em um mecanismo permanente de transferência de riqueza da base para o topo. Manter posição nessa trincheira é vital.</p>
-
 <h4>A lição da história: do crash americano de 1929 ao Banespa</h4>
 <p>Bancos regionais têm papel decisivo na distribuição de renda e no fomento a pequenos produtores, servindo de contrapeso aos grandes grupos privados. Quando o sistema financeiro concentra risco e perde lastro, o tombo é sistêmico — o crash de 1929 e a Grande Depressão nos EUA [15], com desemprego em massa chegando à casa dos 27% no país e queda de cerca de 15% do PIB mundial entre 1929 e 1932, mostram o tamanho da conta.</p>
-
 <p>Sei do peso dessa defesa por história própria: meu pai foi bancário do Banespa nos anos 1980 e 1990. O que se viu naquele período não foi obra do acaso nem consequência isolada de um único programa técnico: foi uma política neoliberal irresponsável de desmonte das empresas estatais, conduzida em sintonia por dois governos do PSDB — o governo federal da época, de Fernando Henrique Cardoso (FHC), e o governo de São Paulo, então comandado por Mário Covas. Após o choque do Plano Real e a intervenção federal (RAET) de dezembro de 1994, a reestruturação dos bancos privados via PROER [10] e o saneamento e a federalização de bancos estaduais via PROES [11] abriram caminho para o leilão do próprio Banespa em 20 de novembro de 2000 [12].</p>
-
 <p>Aquele ciclo não derrubou apenas o Banespa — promoveu uma devastação sem precedentes nos bancos públicos regionais em todo o país, custando milhares de demissões em massa e destruindo carreiras inteiras no setor bancário. Ao todo, mais de 20 bancos estaduais foram privatizados, federalizados, liquidados ou transformados em agências de fomento, restando hoje apenas cinco bancos comerciais estaduais sob controle público (Banrisul, BRB, Banpará, Banese e Banestes):</p>
 <ul>
-  <li><strong>Privatizados ou incorporados (12):</strong> Banerj (RJ, 1997), Credireal (MG, 1997), Bemge (MG, 1998), Bandepe (PE, 1998), Baneb (BA, 1999), Banestado (PR, 2000), Banespa (SP, 2000), Paraiban (PB, 2001) e BEG (GO, 2001), além dos federalizados e depois incorporados/vendidos BEA (AM, 2002), BEC (CE, 2005) e Besc (SC, 2008).</li>
-  <li><strong>Liquidados ou extintos:</strong> Bemat (MT), Banacre (AC), Banap (AP), Baneron (RO), Produban (AL), Beron (RO) e o Banco do Estado do Rio Grande do Norte (Bandern), além da liquidação ou incorporação de dezenas de instituições privadas no período.</li>
-</ul>
-
-<p>Como denunciam há décadas as entidades representativas dos trabalhadores — entre elas a Afubesp [13], o Sindicato dos Bancários de São Paulo [6] e o Sindicato dos Bancários do Rio [14] —, a crise dos bancos estaduais e a entrega do Banespa ao Santander vieram acompanhadas de milhares de demissões, da perda de garantias históricas, de um corte brutal no quadro do próprio Banespa (que caiu de mais de 37 mil bancários para cerca de 5 mil após a venda) e de ataques diretos ao plano de saúde (Cabesp) e ao fundo de previdência (Banesprev), com alto custo social e perda de capilaridade local.</p>
-
-<h4>O tamanho do rombo do caso Master</h4>
-<p>E é justamente por defender o patrimônio público que não se pode apagar a responsabilidade de quem causou o estrago. Segundo investigações da Polícia Federal e do Ministério Público Federal, o BRB injetou cerca de R$ 16,7 bilhões no Banco Master — sendo R$ 12,2 bilhões em operações sob suspeita de fraude envolvendo carteiras de crédito sem lastro — em um arranjo que tinha apoio político do GDF.</p>
-<p>O colapso do Master vai muito além de Brasília: estima-se uma conta na casa dos R$ 50 bilhões para o FGC e cerca de R$ 1,8 bilhão aplicado em Letras Financeiras sem garantia por 18 fundos de previdência de estados e municípios, ameaçando as aposentadorias de servidores públicos locais.</p>
-
-<h4>O respiro no BRB, o papel histórico da Caixa e a contradição no Saúde Caixa</h4>
-<p>A solução anunciada agora [2] — reorganizando o patrimônio do banco, segregando cerca de R$ 24 bilhões em depósitos judiciais e os passivos ligados ao Master para administração do GDF, e mantendo o BRB público e distrital, com a Caixa atuando na estruturação sem assumir o controle — é um respiro necessário para os trabalhadores.</p>
-
-<p>E não se trata de qualquer instituição entrando nessa operação: estamos falando da Caixa Econômica Federal, o maior banco público da América Latina — instituição com papel histórico insubstituível no desenvolvimento do país, na habitação popular, no FGTS, no pagamento do Bolsa Família, na operação do FIES e de outros programas estruturantes de inclusão financeira. Durante a pandemia global de Covid-19, foi a Caixa e o suor de seus empregados que construiu e operacionalizou o Auxílio Emergencial em tempo recorde, garantindo alguma sobrevida financeira para milhões de famílias desempregadas diante do impacto brutal da crise.</p>
-
-<p>É justamente pelo tamanho dessa responsabilidade histórica que um ponto sensível escancara a contradição: do meu ponto de vista, a Caixa negligencia a gestão financeira do Saúde Caixa, deixando de demonstrar a preocupação necessária com os seus próprios empregados — justamente quem sustenta no dia a dia o papel social e de inclusão financeira do banco para o povo brasileiro. O plano fechou 2025 com R$ 4,39 bilhões em despesas e déficit operacional de R$ 627,8 milhões, com projeções de R$ 644 milhões para 2026 e de até R$ 1,1 bilhão para 2027 [5]. No julgamento do dissídio coletivo no TST, em 29 de setembro de 2026 [4], a direção do banco se recusou a ampliar sua participação financeira além do teto patronal de 6,5% da folha de pagamento. O resultado? Sem obrigação legal de aporte extra e com a negociação adiada para janeiro de 2027, a mesma Caixa que se recusa a assumir mais custos no plano de saúde de quem mantém o banco de pé é quem entra para ajudar a estruturar e dar fôlego à operação do BRB — enquanto os empregados ficam sob a ameaça de ratear o rombo integralmente.</p>
-
-<h4>Por um levante da classe trabalhadora e um grande CONCLAT</h4>
-<p>Dá para reconhecer a vitória da luta sindical sem fechar os olhos para essa incoerência. Porque, no fim das contas, a soma dessas contradições não pode apagar o essencial: a extravagante e irresponsável luxúria de uma elite financeira que lucra no topo, socializa o prejuízo quando a bolha estoura e, mais uma vez, deixa a conta no colo da classe trabalhadora.</p>
-
-<p>Por isso, mais do que nunca, precisamos de um levante da classe trabalhadora capaz de construir um grande CONCLAT (Conferência Nacional da Classe Trabalhadora) — um espaço amplo, democrático e unitário que lance pontes entre as diferentes forças sindicais da categoria e de todo o conjunto dos trabalhadores. Só assim será possível forjar uma pauta comum que enfrente diretamente os interesses do grande capital: aquele mesmo capital que suga a capacidade do Estado de investir em programas sociais, uberiza e divide a classe trabalhadora e converte suor e dívida pública em lucros vultosos para especuladores.</p>
-
-<h4>Fontes e referências</h4>
-<ol>
-  <li>Sindicato dos Bancários de Brasília — BRB: uma luta que começou antes de a crise explodir (17/12/2026).</li>
-  <li>Sindicato dos Bancários de Brasília — Entenda a solução anunciada para recuperar o BRB e mantê-lo público (17/12/2026).</li>
-  <li>Banco BRB — Programas Sociais.</li>
-  <li>Poder360 — TST julga greve da Caixa legítima e barra desconto dos dias parados (29/09/2026).</li>
-  <li>Contraf-CUT — Saúde Caixa: tire suas dúvidas (17/12/2026).</li>
-  <li>Sindicato dos Bancários de São Paulo — Plenária esclarece dúvidas dos empregados sobre déficit do Saúde Caixa (21/12/2026) e Privatização de bancos públicos leva a demissões e desmonte de planos de saúde e previdência (16/09/2022).</li>
-  <li>FMI / My Data Jungle — Interest rate spread - Ranking 2024.</li>
-  <li>IBRE/FGV — Brasil, África do Sul e México: o que separa o juro real brasileiro dos pares (17/11/2026).</li>
-  <li>Observatório BR — Spread bancário sobe a 22,15 p.p. em outubro de 2026 (16/12/2026).</li>
-  <li>Banco Central do Brasil — Reestruturação Bancária no Brasil: O Caso do Proer (Nota Técnica nº 38/2003) e Resolução nº 2.365/1997 (PROES).</li>
-  <li>ANPUH — O PROES e a Privatização dos Bancos Estaduais.</li>
-  <li>Folha Online — Após três anos, Santander compra Banespa (26/12/2000).</li>
-  <li>Afubesp — Sete anos de privatização do Banespa (21/11/2007) e 26 anos da privatização do Banespa (20/11/2026).</li>
-  <li>Sindicato dos Bancários do Rio — Privatizações causaram demissões em massa e destruíram bancos estaduais (19/10/2026).</li>
-  <li>Brasil Escola (UOL) — Crise de 1929: Tudo sobre a Grande Depressão.</li>
-  <li>Auditoria Cidadã da Dívida — Portal institucional e histórico de denúncias contra o sistema da dívida e juros altos.</li>
-  <li>Sindicato dos Bancários de Brasília — Contra juros altos, bancários fazem ato no Banco Central.</li>
-</ol>
-<p class="disclaimer">O texto acima expressa a opinião do autor e não representa necessariamente o posicionamento editorial deste portal.</p>`
-      },
-      {
-        id: "negociacao-coletiva-xxi",
-        title: "Negociação coletiva no século XXI: limites e caminhos para a proteção do emprego",
-        summary: "Uma análise sobre como convenções e acordos coletivos podem responder às mudanças tecnológicas, à automação e às novas formas de contratação.",
-        category: "Artigos e Análises",
-        format: "Texto completo",
-        author: "Conselho Editorial",
-        date: "2026-12-20",
-        image: "",
-        url: "",
-        content: "<p>As convenções e acordos coletivos permanecem como instrumentos centrais de resistência e organização da classe trabalhadora diante da automação e da precarização.</p>"
-      }
-    ];
-
-    const DEFAULT_RADAR = {
-      atualizado_em: null,
-      aprovaveis: [
-        {
-          titulo: "Exemplo: Contraf-CUT debate defesa dos bancos públicos e Saúde Caixa",
-          resumo: "Item de demonstração exibido enquanto o arquivo radar.json ainda não foi gerado pelo robô no GitHub.",
-          fonte: "Contraf-CUT",
-          url: "https://contrafcut.com.br/",
-          data: "2026-12-26",
-          categoria_sugerida: "Notícias e Reportagens",
-          palavras_chave: ["contraf", "bancários", "classe trabalhadora"],
-          score: 3
-        }
-      ],
-      pendentes: [
-        {
-          titulo: "Exemplo: Nota geral de agenda cultural e formação",
-          resumo: "Publicação de fonte elegível sem pontuação direta nos termos prioritários — fica guardada para revisão manual.",
-          fonte: "Portal Sindical",
-          url: "#",
-          data: "2026-12-26",
-          categoria_sugerida: "Memória e Formação",
-          palavras_chave: [],
-          score: 0
-        }
-      ]
-    };
-
-    const TABS = [
-      "Início",
-      "Artigos e Análises",
-      "Notícias e Reportagens",
-      "Memória e Formação",
-      "Curadoria / Radar",
-      "Quem Somos"
-    ];
-
-    let state = {
-      tab: "Início",
-      radarSubtab: "aprovaveis",
-      search: "",
-      formatFilter: "Todos os formatos",
-      posts: JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_POSTS,
-      radar: JSON.parse(localStorage.getItem(RADAR_KEY) || "null") || DEFAULT_RADAR
-    };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts));
-      localStorage.setItem(RADAR_KEY, JSON.stringify(state.radar));
-    }
-
-    function formatDateBR(iso) {
-      if (!iso) return "";
-      const p = iso.slice(0, 10).split("-");
-      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
-    }
-
-    async function loadRadarJson(showAlert = false) {
-      try {
-        const res = await fetch("./radar.json?t=" + Date.now());
-        if (!res.ok) throw new Error("radar.json não encontrado");
-        const data = await res.json();
-        state.radar = {
-          atualizado_em: data.atualizado_em || new Date().toISOString(),
-          aprovaveis: data.aprovaveis || [],
-          pendentes: data.pendentes || []
-        };
-        saveState();
-        render();
-        if (showAlert) alert("Radar atualizado a partir do radar.json!");
-      } catch (e) {
-        if (showAlert) alert("Arquivo radar.json ainda não encontrado na raiz do repositório. Assim que o robô rodar, clique novamente.");
-      }
-    }
-
-    function importRadarFile(ev) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          state.radar = {
-            atualizado_em: data.atualizado_em || new Date().toISOString(),
-            aprovaveis: data.aprovaveis || [],
-            pendentes: data.pendentes || []
-          };
-          saveState();
-          render();
-          alert("radar.json importado com sucesso!");
-        } catch {
-          alert("Arquivo JSON inválido.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function renderNav() {
-      const radarCount = (state.radar.aprovaveis?.length || 0) + (state.radar.pendentes?.length || 0);
-      document.getElementById("mainNav").innerHTML = TABS.map(t => `
-        <button class="${state.tab === t ? "active" : ""}" onclick="setTab('${t}')">
-          ${t}
-          ${t === "Curadoria / Radar" ? `<span class="badge">${radarCount}</span>` : ""}
-        </button>
-      `).join("");
-    }
-
-    function setTab(t) {
-      state.tab = t;
-      render();
-    }
-
-    function filteredPosts() {
-      return state.posts.filter(p => {
-        const matchTab = state.tab === "Início" || p.category === state.tab;
-        const matchFormat = state.formatFilter === "Todos os formatos" || p.format === state.formatFilter;
-        const q = state.search.toLowerCase().trim();
-        const matchQuery = !q ||
-          (p.title || "").toLowerCase().includes(q) ||
-          (p.summary || "").toLowerCase().includes(q) ||
-          (p.author || "").toLowerCase().includes(q);
-        return matchTab && matchFormat && matchQuery;
-      });
-    }
-
-    function render() {
-      renderNav();
-      const app = document.getElementById("app");
-
-      if (state.tab === "Quem Somos") {
-        app.innerHTML = `
-          <div class="about-card">
-            <h2>Quem Somos</h2>
-            <p><strong>Sementes da luta sindical</strong> é um espaço independente de memória, formação política, crítica editorial e informação voltado à defesa irrestrita da classe trabalhadora.</p>
-            <h3>Nossos princípios</h3>
-            <ul>
-              <li>Defesa do movimento sindical, dos direitos dos trabalhadores e dos bancos e serviços públicos.</li>
-              <li>Combate ao racismo, ao machismo, à LGBTfobia, ao assédio moral e ao neoliberalismo.</li>
-              <li>Solidariedade internacional e autodeterminação dos povos.</li>
-              <li>Curadoria humana e transparente, sempre preservando links e créditos das fontes originais.</li>
-            </ul>
-          </div>`;
-        return;
-      }
-
-      if (state.tab === "Curadoria / Radar") {
-        const list = state.radar[state.radarSubtab] || [];
-        const updated = state.radar.atualizado_em
-          ? `Última atualização: ${new Date(state.radar.atualizado_em).toLocaleString("pt-BR")}`
-          : "Aguardando primeira execução do robô (radar.json)";
-
-        app.innerHTML = `
-          <div class="info-box">
-            <strong>Sala de Triagem Editorial (Curadoria / Radar)</strong><br />
-            Nenhum texto é publicado automaticamente. As fontes elegíveis são filtradas pelas regras negociais em duas filas: <strong>Aprováveis</strong> (diálogo direto com os eixos temáticos) e <strong>Pendentes</strong> (demais conteúdos para revisão).<br />
-            <small style="color:var(--muted);">${updated}</small>
-          </div>
-          <div class="subtabs">
-            <div class="subtab-group">
-              <button class="subtab ${state.radarSubtab === "aprovaveis" ? "active" : ""}" onclick="state.radarSubtab='aprovaveis'; render();">
-                Aprováveis (${state.radar.aprovaveis.length})
-              </button>
-              <button class="subtab ${state.radarSubtab === "pendentes" ? "active" : ""}" onclick="state.radarSubtab='pendentes'; render();">
-                Pendentes (${state.radar.pendentes.length})
-              </button>
-            </div>
-            <div class="subtab-group">
-              <button class="btn-secondary" onclick="loadRadarJson(true)">Atualizar do radar.json</button>
-              <label class="btn-secondary" style="display:inline-flex;align-items:center;">Importar radar.json <input type="file" accept=".json" hidden onchange="importRadarFile(event)" /></label>
-            </div>
-          </div>
-          <div class="grid">
-            ${list.map((item, idx) => `
-              <article class="card">
-                <div>
-                  <div class="meta">
-                    <span class="tag ${state.radarSubtab === "aprovaveis" ? "soft" : "amber"}">
-                      ${state.radarSubtab === "aprovaveis" ? `Score ${item.score || 1}` : "Pendente"}
-                    </span>
-                    <span>${item.fonte || "Fonte"}</span>
-                    <span>${formatDateBR(item.data)}</span>
-                  </div>
-                  <h3>${item.titulo}</h3>
-                  <p>${item.resumo || ""}</p>
-                  ${(item.palavras_chave && item.palavras_chave.length)
-                    ? `<div class="chips">${item.palavras_chave.map(k => `<span class="chip">${k}</span>`).join("")}</div>`
-                    : ""}
-                </div>
-                <div class="card-actions">
-                  <button class="btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="approveRadarItem('${state.radarSubtab}', ${idx})">Aprovar e Publicar</button>
-                  ${state.radarSubtab === "pendentes"
-                    ? `<button class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;" onclick="moveToAprovaveis(${idx})">Mover para Aprováveis</button>`
-                    : ""}
-                  <a class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;text-decoration:none;" href="${item.url}" target="_blank" rel="noopener">Abrir fonte ↗</a>
-                  <button class="btn-danger" onclick="discardRadarItem('${state.radarSubtab}', ${idx})">Descartar</button>
-                </div>
-              </article>
-            `).join("") || `<p style="color:var(--muted);">Nenhum item nesta fila.</p>`}
-          </div>`;
-        return;
-      }
-
-      const posts = filteredPosts();
-      const hero = state.tab === "Início" && !state.search && state.formatFilter === "Todos os formatos" ? posts[0] : null;
-      const list = hero ? posts.slice(1) : posts;
-
-      app.innerHTML = `
-        <div class="toolbar">
-          <input type="text" placeholder="Buscar por título, tema, autor ou fonte..." value="${state.search}" oninput="state.search=this.value; render();" />
-          <select onchange="state.formatFilter=this.value; render();">
-            <option ${state.formatFilter === "Todos os formatos" ? "selected" : ""}>Todos os formatos</option>
-            <option ${state.formatFilter === "Texto completo" ? "selected" : ""}>Texto completo</option>
-            <option ${state.formatFilter === "Link externo" ? "selected" : ""}>Link externo</option>
-          </select>
-          <span class="count">${posts.length} publicação(ões)</span>
-        </div>
-
-        ${hero ? `
-          <section class="hero">
-            <div class="hero-media">
-              
-              <div class="overlay">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="tag">Destaque de capa</span>
-                  <span style="font-size:0.82rem;">${formatDateBR(hero.date)}</span>
-                </div>
-                <div>
-                  <div style="font-size:0.75rem;letter-spacing:0.6px;text-transform:uppercase;opacity:0.9;">${hero.category}</div>
-                  <div style="font-size:0.88rem;opacity:0.95;">${hero.author || ""}</div>
-                </div>
-              </div>
-            </div>
-            <div class="hero-body">
-              <div>
-                <span class="tag soft">${hero.category}</span>
-                <h2>${hero.title}</h2>
-                <p>${hero.summary}</p>
-              </div>
-              <div class="hero-footer">
-                <button class="btn-primary" onclick="openReader('${hero.id}')">Ler publicação →</button>
-                <div style="display:flex;gap:8px;">
-                  <button class="btn-secondary" onclick="openEditor('${hero.id}')">Editar</button>
-                  <button class="btn-danger" onclick="deletePost('${hero.id}')">Excluir</button>
-                </div>
-              </div>
-            </div>
-          </section>
-        ` : ""}
-
-        <div class="grid">
-          ${list.map(p => `
-            <article class="card">
-              <div>
-                <div class="meta">
-                  <span class="tag soft">${p.category}</span>
-                  <span>${p.format}</span>
-                  <span>${formatDateBR(p.date)}</span>
-                </div>
-                <h3>${p.title}</h3>
-                <p>${p.summary}</p>
-              </div>
-              <div class="card-actions">
-                ${p.format === "Link externo" && p.url
-                  ? `<a class="btn-primary" style="padding:6px 12px;font-size:0.82rem;text-decoration:none;" href="${p.url}" target="_blank" rel="noopener">Abrir reportagem ↗</a>`
-                  : `<button class="btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="openReader('${p.id}')">Ler texto</button>`}
-                <button class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;" onclick="openEditor('${p.id}')">Editar</button>
-                <button class="btn-danger" onclick="deletePost('${p.id}')">Excluir</button>
-              </div>
-            </article>
-          `).join("") || (!hero ? `<p style="color:var(--muted);">Nenhuma publicação encontrada.</p>` : "")}
-        </div>
-      `;
-    }
-
-    function openReader(id) {
-      const p = state.posts.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("readerBody").innerHTML = `
-        <div class="meta" style="margin-bottom:10px;">
-          <span class="tag soft">${p.category}</span>
-          <span>${p.author || ""}</span>
-          <span>${formatDateBR(p.date)}</span>
-        </div>
-        <h2 style="font-family:Georgia,serif;font-size:1.7rem;line-height:1.25;">${p.title}</h2>
-        <p style="color:var(--muted);margin-top:8px;">${p.summary}</p>
-        
-        <div class="article-content">${p.content || "<p>Sem conteúdo adicional.</p>"}</div>
-      `;
-      document.getElementById("readerModal").classList.add("open");
-    }
-
-    function openEditor(id = "") {
-      const p = state.posts.find(x => x.id === id);
-      document.getElementById("editorTitle").textContent = p ? "Editar Publicação" : "Nova Publicação";
-      document.getElementById("postId").value = p ? p.id : "";
-      document.getElementById("postTitle").value = p ? p.title : "";
-      document.getElementById("postSummary").value = p ? p.summary : "";
-      document.getElementById("postCategory").value = p ? p.category : "Artigos e Análises";
-      document.getElementById("postFormat").value = p ? p.format : "Texto completo";
-      document.getElementById("postAuthor").value = p ? (p.author || "") : "Conselho Editorial";
-      document.getElementById("postDate").value = p ? (p.date || "").slice(0, 10) : new Date().toISOString().slice(0, 10);
-      document.getElementById("postImage").value = p ? (p.image || "") : "";
-      document.getElementById("postUrl").value = p ? (p.url || "") : "";
-      document.getElementById("postContent").value = p ? (p.content || "") : "";
-      document.getElementById("editorModal").classList.add("open");
-    }
-
-    function savePost(ev) {
-      ev.preventDefault();
-      const id = document.getElementById("postId").value || ("post-" + Date.now());
-      const obj = {
-        id,
-        title: document.getElementById("postTitle").value.trim(),
-        summary: document.getElementById("postSummary").value.trim(),
-        category: document.getElementById("postCategory").value,
-        format: document.getElementById("postFormat").value,
-        author: document.getElementById("postAuthor").value.trim(),
-        date: document.getElementById("postDate").value,
-        image: document.getElementById("postImage").value.trim(),
-        url: document.getElementById("postUrl").value.trim(),
-        content: document.getElementById("postContent").value
-      };
-      const idx = state.posts.findIndex(x => x.id === id);
-      if (idx >= 0) state.posts[idx] = obj;
-      else state.posts.unshift(obj);
-      saveState();
-      closeModal("editorModal");
-      render();
-    }
-
-    function deletePost(id) {
-      if (!confirm("Deseja excluir esta publicação?")) return;
-      state.posts = state.posts.filter(x => x.id !== id);
-      saveState();
-      render();
-    }
-
-    function approveRadarItem(bucket, idx) {
-      const item = state.radar[bucket][idx];
-      if (!item) return;
-      state.posts.unshift({
-        id: "radar-" + Date.now(),
-        title: item.titulo,
-        summary: item.resumo || "",
-        category: item.categoria_sugerida || "Notícias e Reportagens",
-        format: "Link externo",
-        author: item.fonte || "Fonte externa",
-        date: (item.data || new Date().toISOString()).slice(0, 10),
-        image: "",
-        url: item.url || "",
-        content: ""
-      });
-      state.radar[bucket].splice(idx, 1);
-      saveState();
-      render();
-    }
-
-    function moveToAprovaveis(idx) {
-      const [item] = state.radar.pendentes.splice(idx, 1);
-      if (item) state.radar.aprovaveis.unshift(item);
-      saveState();
-      render();
-    }
-
-    function discardRadarItem(bucket, idx) {
-      state.radar[bucket].splice(idx, 1);
-      saveState();
-      render();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ posts: state.posts, radar: state.radar }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "sementes-backup.json";
-      a.click();
-    }
-
-    function importBackup(ev) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (Array.isArray(data.posts)) state.posts = data.posts;
-          if (data.radar) state.radar = data.radar;
-          saveState();
-          render();
-          alert("Backup restaurado com sucesso!");
-        } catch {
-          alert("Erro ao ler o arquivo JSON.");
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("pt-BR", {
-      weekday: "long", day: "numeric", month: "long", year: "numeric"
-    });
-
-    render();
-    loadRadarJson(false);
-  </script>
-</body>
-</html>
+  <li><strong>Privatizados ou incorporados (12):</strong> Banerj (RJ, 1997), Credireal (MG
