@@ -4,1405 +4,1029 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sementes da luta sindical</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Merriweather para contraste editorial -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet"
-  />
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Merriweather', 'serif'],
-          },
-          colors: {
-            chumbo: {
-              900: '#1C1F23',
-              800: '#2A2F35',
-              700: '#3D444D',
-              600: '#555E6B',
-              200: '#E2E6EA',
-              100: '#F1F3F5',
-              50: '#F8F9FA',
-            },
-            vermelho: {
-              800: '#7B1E26',
-              700: '#9B2630',
-              600: '#B5303C',
-              50: '#FCF3F4',
-            },
-            oliva: {
-              800: '#3A4A2E',
-              700: '#4A5D3B',
-              600: '#5D754A',
-              100: '#EEF2EA',
-              50: '#F6F8F4',
-            },
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    html {
-      scroll-behavior: smooth;
+    :root {
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --text: #1f2421;
+      --muted: #5c635f;
+      --border: #e1dfd9;
+      --red: #8c2323;
+      --red-dark: #6b1a1a;
+      --green: #3f5a3c;
+      --green-light: #e8efe7;
+      --amber-bg: #f7f1e3;
+      --amber-text: #7a5812;
+      --radius: 10px;
+      --shadow: 0 2px 10px rgba(0,0,0,0.04);
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: #F8F9FA;
-      color: #1C1F23;
-      -webkit-font-smoothing: antialiased;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .nav-active {
-      color: #9B2630;
-      border-bottom: 2px solid #9B2630;
+
+    /* Barra superior */
+    .topbar {
+      background: #1f2421;
+      color: #f6f5f2;
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topbar button, .topbar label {
+      background: transparent;
+      color: #f6f5f2;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 5px;
+      padding: 3px 10px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .topbar button:hover, .topbar label:hover { background: rgba(255,255,255,0.12); }
+
+    /* Cabeçalho */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: var(--green);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+    .brand h1 { font-size: 1.65rem; font-family: Georgia, serif; letter-spacing: -0.3px; }
+    .brand p { font-size: 0.88rem; color: var(--muted); }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
       font-weight: 600;
+      cursor: pointer;
     }
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+    .btn-primary:hover { background: var(--red-dark); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #efede7; }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid #e0b4b4;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #fbeeee; }
+
+    /* Menu */
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    nav button {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    nav button.active {
+      color: var(--red);
+      border-bottom-color: var(--red);
+    }
+    .badge {
+      background: #e5e2dc;
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    nav button.active .badge { background: var(--red); color: #fff; }
+
+    /* Container principal */
+    main {
+      max-width: 1120px;
+      margin: 26px auto 60px;
+      padding: 0 20px;
+    }
+
+    /* Barra de busca */
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 22px;
+      background: var(--surface);
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .toolbar input, .toolbar select {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      background: #faf9f6;
+      color: var(--text);
+    }
+    .toolbar input { flex: 1; min-width: 220px; }
+    .toolbar .count { font-size: 0.85rem; color: var(--muted); }
+
+    /* Destaque de capa */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-media {
+      position: relative;
+      min-height: 290px;
+      background: #232825;
       overflow: hidden;
     }
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    /* Toast animation */
-    @keyframes slideIn {
-      from { transform: translateY(1rem); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+    .hero-media .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.68), rgba(0,0,0,0.12));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      color: #fff;
     }
-    .toast-enter {
-      animation: slideIn 0.25s ease-out forwards;
+    .hero-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--red);
+      color: #fff;
+    }
+    .tag.soft { background: var(--green-light); color: var(--green); }
+    .tag.amber { background: var(--amber-bg); color: var(--amber-text); }
+    .hero-body h2 {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-top: 10px;
+    }
+    .hero-body p { color: var(--muted); font-size: 0.96rem; margin-top: 10px; }
+    .hero-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* Grade de cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.3; margin-top: 8px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-top: 6px; }
+    .meta { font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      align-items: center;
+    }
+
+    /* Radar */
+    .subtabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .subtab-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .subtab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .subtab.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .info-box {
+      background: var(--green-light);
+      border: 1px solid #c9d8c7;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      font-size: 0.73rem;
+      background: #efede7;
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: var(--text);
+    }
+
+    /* Quem somos */
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 820px;
+      box-shadow: var(--shadow);
+    }
+    .about-card h2 { font-family: Georgia, serif; font-size: 1.6rem; margin-bottom: 12px; }
+    .about-card h3 { font-family: Georgia, serif; font-size: 1.15rem; margin: 20px 0 8px; color: var(--red); }
+    .about-card ul { padding-left: 20px; color: var(--muted); }
+    .about-card li { margin-bottom: 6px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #efede7;
+      border: none;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .article-cover {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 14px 0 18px;
+    }
+    .article-content {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+    .article-content h4 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      margin: 22px 0 8px;
+      color: var(--red-dark);
+    }
+    .article-content p { margin-bottom: 14px; }
+    .article-content ul, .article-content ol { padding-left: 22px; margin-bottom: 14px; }
+    .article-content li { margin-bottom: 6px; }
+    .disclaimer {
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .form-grid label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 4px; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 22px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans">
+<body>
 
-  <!-- FAIXA SUPERIOR INSTITUCIONAL -->
-  <div class="bg-chumbo-900 text-chumbo-200 text-xs py-2 px-4">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <span class="inline-block w-2 h-2 rounded-full bg-oliva-600"></span>
-        <span>Portal Independente de Memória e Informação Trabalhista</span>
-      </div>
-      <div class="flex items-center gap-4">
-        <span id="current-date" class="hidden sm:inline text-chumbo-200/80"></span>
-        <button
-          onclick="exportDataJSON()"
-          class="hover:text-white transition flex items-center gap-1 cursor-pointer"
-          title="Baixar backup das publicações em JSON"
-        >
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Backup JSON</span>
-        </button>
-        <label
-          class="hover:text-white transition flex items-center gap-1 cursor-pointer"
-          title="Restaurar backup JSON"
-        >
-          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Importar</span>
-          <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)" />
-        </label>
-      </div>
+  <div class="topbar">
+    <span>Portal Independente de Memória e Informação Trabalhista</span>
+    <div class="topbar-actions">
+      <span id="todayLabel"></span>
+      <button onclick="exportBackup()">Backup JSON</button>
+      <label>Importar JSON <input type="file" accept=".json" hidden onchange="importBackup(event)" /></label>
     </div>
   </div>
 
-  <!-- CABEÇALHO PRINCIPAL -->
-  <header class="bg-white border-b border-chumbo-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Linha do Título + Botão Painel -->
-      <div class="flex items-center justify-between py-4 gap-4">
-        <div class="cursor-pointer" onclick="navigateTo('inicio')">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-lg bg-oliva-800 text-white flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="sprout" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h1 class="font-serif font-bold text-xl sm:text-2xl text-chumbo-900 tracking-tight leading-tight">
-                Sementes da luta sindical
-              </h1>
-              <p class="text-xs sm:text-sm text-chumbo-600 leading-snug">
-                Memória, organização e informação em defesa da classe trabalhadora
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button
-            onclick="openEditorModal()"
-            class="bg-vermelho-700 hover:bg-vermelho-800 text-white text-sm font-medium px-3.5 sm:px-4 py-2 rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
-          >
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Nova Publicação</span>
-            <span class="sm:hidden">Publicar</span>
-          </button>
-          <button
-            onclick="toggleMobileMenu()"
-            class="lg:hidden p-2 rounded-lg text-chumbo-700 hover:bg-chumbo-100 border border-chumbo-200"
-            aria-label="Abrir menu"
-          >
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">SL</div>
+        <div>
+          <h1>Sementes da luta sindical</h1>
+          <p>Memória, organização e informação em defesa da classe trabalhadora</p>
         </div>
       </div>
-
-      <!-- Barra de Navegação Segmentada (Desktop) -->
-      <nav class="hidden lg:flex items-center gap-6 border-t border-chumbo-100 pt-1" id="desktop-nav">
-        <button data-tab="inicio" onclick="navigateTo('inicio')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
-          Início
-        </button>
-        <button data-tab="artigos" onclick="navigateTo('artigos')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
-          Artigos e Análises
-        </button>
-        <button data-tab="noticias" onclick="navigateTo('noticias')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
-          Notícias e Reportagens
-        </button>
-        <button data-tab="memoria" onclick="navigateTo('memoria')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
-          Memória e Formação
-        </button>
-        <button data-tab="curadoria" onclick="navigateTo('curadoria')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition flex items-center gap-1.5 cursor-pointer">
-          <i data-lucide="radar" class="w-4 h-4 text-oliva-700"></i>
-          Curadoria / Radar
-          <span id="radar-badge" class="ml-1 text-[11px] bg-oliva-100 text-oliva-800 px-1.5 py-0.5 rounded-full font-semibold">0</span>
-        </button>
-        <button data-tab="quem-somos" onclick="navigateTo('quem-somos')" class="nav-btn py-3 text-sm text-chumbo-700 hover:text-vermelho-700 transition cursor-pointer">
-          Quem Somos
-        </button>
-      </nav>
+      <button class="btn-primary" onclick="openEditor()">+ Nova Publicação</button>
     </div>
-
-    <!-- Menu Mobile -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-chumbo-200 px-4 py-3 space-y-1 shadow-inner">
-      <button onclick="navigateTo('inicio'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Início</button>
-      <button onclick="navigateTo('artigos'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Artigos e Análises</button>
-      <button onclick="navigateTo('noticias'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Notícias e Reportagens</button>
-      <button onclick="navigateTo('memoria'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Memória e Formação</button>
-      <button onclick="navigateTo('curadoria'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-oliva-800 bg-oliva-50 hover:bg-oliva-100">Curadoria / Radar</button>
-      <button onclick="navigateTo('quem-somos'); toggleMobileMenu();" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-chumbo-800 hover:bg-chumbo-100">Quem Somos</button>
-    </div>
+    <nav id="mainNav"></nav>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <main id="app"></main>
 
-    <!-- BARRA DE BUSCA E FILTRO (Visível em Início e Categorias) -->
-    <section id="search-toolbar" class="mb-8 bg-white p-4 rounded-xl border border-chumbo-200 shadow-sm flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-      <div class="relative flex-1">
-        <i data-lucide="search" class="w-4 h-4 text-chumbo-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input
-          type="text"
-          id="search-input"
-          oninput="renderCurrentView()"
-          placeholder="Buscar por título, tema, autor ou fonte..."
-          class="w-full pl-10 pr-4 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30 focus:border-vermelho-700"
-        />
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select
-          id="type-filter"
-          onchange="renderCurrentView()"
-          class="text-sm border border-chumbo-200 rounded-lg px-3 py-2 bg-chumbo-50 text-chumbo-800 focus:outline-none focus:ring-2 focus:ring-oliva-700/30"
-        >
-          <option value="todos">Todos os formatos</option>
-          <option value="texto">Texto completo</option>
-          <option value="link">Link externo curado</option>
-        </select>
-        <span id="results-count" class="text-xs text-chumbo-600 font-medium px-2"></span>
-      </div>
-    </section>
-
-    <!-- ÁREA DINÂMICA DAS ABAS -->
-    <div id="view-container"></div>
-
-  </main>
-
-  <!-- RODAPÉ -->
-  <footer class="bg-chumbo-900 text-chumbo-200 mt-16 border-t border-chumbo-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <div class="w-7 h-7 rounded bg-oliva-700 text-white flex items-center justify-center">
-            <i data-lucide="sprout" class="w-4 h-4"></i>
-          </div>
-          <span class="font-serif font-bold text-lg text-white">Sementes da luta sindical</span>
-        </div>
-        <p class="text-sm text-chumbo-200/80 leading-relaxed">
-          Memória, organização e informação em defesa da classe trabalhadora. Espaço editorial independente dedicado à difusão de análises, notícias curadas e formação sindical.
-        </p>
-      </div>
-      <div>
-        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Navegação</h4>
-        <ul class="space-y-2 text-sm text-chumbo-200/80">
-          <li><button onclick="navigateTo('inicio')" class="hover:text-white transition">Início</button></li>
-          <li><button onclick="navigateTo('artigos')" class="hover:text-white transition">Artigos e Análises</button></li>
-          <li><button onclick="navigateTo('noticias')" class="hover:text-white transition">Notícias e Reportagens</button></li>
-          <li><button onclick="navigateTo('memoria')" class="hover:text-white transition">Memória e Formação</button></li>
-          <li><button onclick="navigateTo('curadoria')" class="hover:text-white transition">Curadoria / Radar</button></li>
-          <li><button onclick="navigateTo('quem-somos')" class="hover:text-white transition">Quem Somos</button></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-3">Independência & Dados</h4>
-        <p class="text-sm text-chumbo-200/80 leading-relaxed mb-3">
-          As publicações e links curados são armazenados localmente no seu navegador para gestão rápida e sem burocracia. Utilize a função de backup JSON para salvar cópias de segurança.
-        </p>
-        <p class="text-xs text-chumbo-200/60">© 2026 Sementes da luta sindical • Acesso público e gratuito.</p>
-      </div>
-    </div>
+  <footer>
+    <strong>Sementes da luta sindical</strong> — Conteúdo político e sindical independente. Os links externos direcionam para suas fontes originais com os devidos créditos.
   </footer>
 
-  <!-- MODAL: LEITOR DE PUBLICAÇÃO COMPLETA -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-chumbo-200 flex items-center justify-between bg-chumbo-50">
-        <div id="reader-meta-top" class="flex items-center gap-2 text-xs"></div>
-        <button onclick="closeReaderModal()" class="p-1.5 rounded-lg hover:bg-chumbo-200 text-chumbo-700 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
-        <h2 id="reader-title" class="font-serif text-2xl sm:text-3xl font-bold text-chumbo-900 leading-tight"></h2>
-        <div id="reader-author-date" class="text-sm text-chumbo-600 border-b border-chumbo-100 pb-4 flex flex-wrap items-center gap-x-4 gap-y-1"></div>
-        <p id="reader-summary" class="text-base sm:text-lg text-chumbo-700 font-medium leading-relaxed bg-oliva-50 border-l-4 border-oliva-700 p-4 rounded-r-lg"></p>
-        <div id="reader-content" class="text-chumbo-800 leading-relaxed space-y-4 font-serif text-[15px] sm:text-base whitespace-pre-line"></div>
-        <div id="reader-external-box" class="hidden pt-4 border-t border-chumbo-200">
-          <a id="reader-external-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-chumbo-900 hover:bg-vermelho-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition">
-            <span>Acessar reportagem original na íntegra</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
-          </a>
-        </div>
-      </div>
+  <!-- Modal Leitura -->
+  <div class="modal-backdrop" id="readerModal" onclick="if(event.target===this) closeModal('readerModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('readerModal')">&times;</button>
+      <div id="readerBody"></div>
     </div>
   </div>
 
-  <!-- MODAL: PAINEL DE PUBLICAÇÃO (CRIAR / EDITAR) -->
-  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-chumbo-200 flex items-center justify-between bg-chumbo-900 text-white">
-        <div class="flex items-center gap-2">
-          <i data-lucide="pen-square" class="w-5 h-5 text-oliva-100"></i>
-          <h3 id="editor-modal-title" class="font-semibold text-base">Nova Publicação</h3>
-        </div>
-        <button onclick="closeEditorModal()" class="p-1 rounded-lg hover:bg-chumbo-700 text-chumbo-200 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="post-form" onsubmit="handleSavePost(event)" class="p-6 overflow-y-auto space-y-4">
-        <input type="hidden" id="post-id" />
-
+  <!-- Modal Editor -->
+  <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeModal('editorModal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('editorModal')">&times;</button>
+      <h2 id="editorTitle" style="font-family:Georgia,serif;">Nova Publicação</h2>
+      <form class="form-grid" onsubmit="savePost(event)">
+        <input type="hidden" id="postId" />
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Título *</label>
-          <input
-            type="text"
-            id="post-title"
-            required
-            placeholder="Ex.: Os desafios da negociação coletiva frente às novas tecnologias"
-            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30 focus:border-vermelho-700"
-          />
+          <label>Título</label>
+          <input type="text" id="postTitle" required />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label>Resumo / Linha-fina</label>
+          <input type="text" id="postSummary" required />
+        </div>
+        <div class="form-row">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Categoria *</label>
-            <select
-              id="post-category"
-              required
-              class="w-full px-3 py-2 text-sm border border-chumbo-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-            >
-              <option value="Artigos e Análises">Artigos e Análises</option>
-              <option value="Notícias e Reportagens">Notícias e Reportagens</option>
-              <option value="Memória e Formação">Memória e Formação</option>
+            <label>Categoria</label>
+            <select id="postCategory">
+              <option>Artigos e Análises</option>
+              <option>Notícias e Reportagens</option>
+              <option>Memória e Formação</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Tipo de Publicação *</label>
-            <select
-              id="post-type"
-              onchange="toggleUrlRequirement()"
-              required
-              class="w-full px-3 py-2 text-sm border border-chumbo-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-            >
-              <option value="texto">Texto completo</option>
-              <option value="link">Link de reportagem externa</option>
+            <label>Formato</label>
+            <select id="postFormat">
+              <option value="Texto completo">Texto completo</option>
+              <option value="Link externo">Link externo</option>
             </select>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="form-row">
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Fonte / Autor *</label>
-            <input
-              type="text"
-              id="post-author"
-              required
-              placeholder="Ex.: Redação / DIEESE / Agência Brasil"
-              class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-            />
+            <label>Autor / Fonte</label>
+            <input type="text" id="postAuthor" placeholder="Ex.: Conselho Editorial" />
           </div>
           <div>
-            <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">
-              URL externa <span id="url-hint" class="text-chumbo-500 font-normal">(opcional)</span>
-            </label>
-            <input
-              type="url"
-              id="post-url"
-              placeholder="https://..."
-              class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-            />
+            <label>Data</label>
+            <input type="date" id="postDate" />
           </div>
         </div>
-
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Resumo / Linha fina *</label>
-          <textarea
-            id="post-summary"
-            rows="2"
-            required
-            placeholder="Síntese objetiva em 1 ou 2 frases para exibição na capa e nas listagens."
-            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-          ></textarea>
+        <div class="form-row">
+          <div>
+            <label>Imagem de capa (caminho ou URL)</label>
+            <input type="text" id="postImage" placeholder="./capa-brb.jpg" />
+          </div>
+          <div>
+            <label>URL externa (se for link)</label>
+            <input type="url" id="postUrl" placeholder="https://..." />
+          </div>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wide text-chumbo-700 mb-1">Conteúdo completo / Notas de leitura</label>
-          <textarea
-            id="post-content"
-            rows="6"
-            placeholder="Escreva o texto completo do artigo ou adicione um comentário editorial contextualizando o link externo..."
-            class="w-full px-3.5 py-2 text-sm border border-chumbo-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-vermelho-700/30"
-          ></textarea>
+          <label>Conteúdo completo (aceita HTML básico como &lt;p&gt; e &lt;h4&gt;)</label>
+          <textarea id="postContent" rows="7"></textarea>
         </div>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-chumbo-200">
-          <button
-            type="button"
-            onclick="closeEditorModal()"
-            class="px-4 py-2 text-sm font-medium text-chumbo-700 bg-chumbo-100 hover:bg-chumbo-200 rounded-lg transition cursor-pointer"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            class="px-5 py-2 text-sm font-medium text-white bg-vermelho-700 hover:bg-vermelho-800 rounded-lg shadow-sm transition flex items-center gap-2 cursor-pointer"
-          >
-            <i data-lucide="save" class="w-4 h-4"></i>
-            <span>Salvar Publicação</span>
-          </button>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
+          <button type="button" class="btn-secondary" onclick="closeModal('editorModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar no navegador</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO (Substitui confirm()) -->
-  <div id="delete-modal" class="fixed inset-0 z-50 hidden bg-chumbo-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex items-start gap-3 mb-4">
-        <div class="w-10 h-10 rounded-full bg-vermelho-50 text-vermelho-700 flex items-center justify-center shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="font-bold text-chumbo-900 text-base">Excluir publicação?</h3>
-          <p class="text-sm text-chumbo-600 mt-1">
-            Esta ação removerá o item permanentemente do portal neste navegador. Deseja continuar?
-          </p>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 mt-6">
-        <button onclick="closeDeleteModal()" class="px-4 py-2 text-sm font-medium text-chumbo-700 bg-chumbo-100 hover:bg-chumbo-200 rounded-lg transition">
-          Cancelar
-        </button>
-        <button id="confirm-delete-btn" class="px-4 py-2 text-sm font-medium text-white bg-vermelho-700 hover:bg-vermelho-800 rounded-lg transition">
-          Sim, excluir
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTAINER DE TOASTS -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
-
-  <!-- LÓGICA DA APLICAÇÃO -->
   <script>
-    const STORAGE_KEY = 'sementes_luta_sindical_posts_v1';
-    const RADAR_KEY = 'sementes_luta_sindical_radar_v2';
+    const STORAGE_KEY = "sementes_posts_v2";
+    const RADAR_KEY = "sementes_radar_v2";
 
-    let currentTab = 'inicio';
-    let currentRadarSubTab = 'aprovaveis';
-    let postToDeleteId = null;
-    let radarLastUpdated = null;
-    let radarSourceStatus = 'exemplo'; // 'json' | 'exemplo'
-
-    // Dados iniciais neutros e informativos em português
     const DEFAULT_POSTS = [
       {
-        id: 'post-1',
-        title: 'Negociação coletiva no século XXI: limites e caminhos para a proteção do emprego',
-        summary: 'Uma análise sobre como convenções e acordos coletivos podem responder às mudanças tecnológicas, à automação e às novas formas de contratação.',
-        category: 'Artigos e Análises',
-        type: 'texto',
-        author: 'Conselho Editorial',
-        url: '',
-        date: '2026-12-20',
-        content: `A negociação coletiva historicamente constitui um dos principais instrumentos de equilíbrio nas relações de trabalho. Em um cenário marcado pela digitalização de processos produtivos e pela expansão do trabalho remoto e sob demanda, o desafio das entidades sindicais está em atualizar as pautas sem perder de vista direitos fundamentais.\n\nEntre os pontos mais recorrentes nas mesas de negociação recentes destacam-se:\n1. Transparência no uso de algoritmos de gestão e avaliação de desempenho;\n2. Direito à desconexão e limitação efetiva da jornada fora do expediente;\n3. Qualificação profissional contínua custeada no âmbito da transição tecnológica;\n4. Garantia de isonomia salarial e de benefícios para trabalhadores terceirizados ou em regimes híbridos.\n\nFortalecer a organização de base e a informação técnica acessível às categorias permanece sendo o alicerce para acordos mais justos e duradouros.`
+        id: "defesa-bancos-publicos-2026",
+        title: "DEFESA DOS BANCOS PÚBLICOS e as CONTRADIÇÕES DA CATEGORIA E DA CAIXA",
+        summary: "A soma das contradições não pode apagar a extravagante e irresponsável luxúria da burguesia deste país e a classe trabalhadora paga a conta.",
+        category: "Artigos e Análises",
+        format: "Texto completo",
+        author: "Conselho Editorial / Trabalhador da Caixa",
+        date: "2026-12-21",
+        image: "./capa-brb.jpg",
+        url: "",
+        featured: true,
+        content: `
+<p><strong>OPINIÃO — Considerações de um trabalhador da Caixa com apenas um singelo ponto de vista</strong></p>
+
+<p>Eu respeito e muito a escolha do sindicato na luta para salvar o BRB como banco público. É preciso separar a instituição de quem a colocou nessa situação: defender o banco significa defender empregos, os trabalhadores do Distrito Federal e o papel estratégico dos bancos regionais — inclusive na execução de programas sociais do GDF, operacionalizados via BRB Social e gdfsocial.brb.com.br, que sustentam a maior rede proporcional de proteção social do Brasil [3].</p>
+
+<p>Em que pesem minhas diferenças metodológicas com a diretoria, o Sindicato dos Bancários de Brasília (SEEB-DF) demonstra a lucidez sindical e política que uma direção coerente precisa ter. O histórico fala por si: embora a Auditoria Cidadã da Dívida [16] venha denunciando há muitos anos o mecanismo perverso dos juros absurdos no Brasil, dentro da categoria bancária foi o SEEB-DF quem assumiu o pioneirismo dessa bandeira, inclusive organizando atos e mobilizações diretamente na porta do Banco Central (BACEN) [17], além de ter sido pioneiro na definição e no combate ao assédio moral, entre tantas outras lutas fundamentais da categoria.</p>
+
+<p>Não à toa, o sindicato vem agindo desde antes de a crise explodir [1]. Desde o fim de 2024 (novembro e dezembro), a entidade já levava alertas à CVM e ao Banco Central sobre a gestão do banco; em 2025, foi a primeira a denunciar nacionalmente e a atuar contra a compra do Banco Master; e, em 2026, garantiu proteção de empregos no Acordo Coletivo de Trabalho (ACT) e entregou um plano técnico ao governo federal e à própria presidência da Caixa para segregar os ativos problemáticos. Manteve coerência em meio a escolhas muito difíceis, ainda mais em um cenário em que o caso GDF-Master virou pivô da polarização política e impactou diretamente as eleições.</p>
+
+<h4>A correlação de forças, as contradições internas e o papel do sindicato</h4>
+<p>É preciso também olhar para dentro com honestidade. Não faltam contradições estruturais na definição política da luta da categoria: a falta de um horizonte claro de reestruturação salarial — em um setor em que a evolução dos salários está longe de acompanhar os lucros exorbitantes dos bancos —, a dificuldade em recompor perdas intergeracionais que achatam os novos entrantes e a ausência de comitês de base efetivos para mobilizar os trabalhadores nas campanhas salariais. Tudo isso motiva críticas legítimas, que não podem ser varridas para debaixo do tapete.</p>
+
+<p>Ainda assim, não dá para fazer essa análise fora da realidade concreta: a correlação de forças nas últimas duas décadas mudou profundamente, e as organizações da classe trabalhadora entraram em uma posição defensiva diante da ofensiva do grande capital. Reconhecer esse recuo histórico não significa capitular nem aceitar tudo sem questionar — significa entender o terreno em que a luta acontece.</p>
+
+<p>É exatamente aí que o caso do BRB ganha uma dimensão maior. Quando um sindicato segura a linha na defesa de um banco público regional, mesmo em um ambiente adverso e sob fogo cruzado, ele não está apenas negociando a sobrevivência imediata de postos de trabalho: está defendendo o único freio real à concentração financeira no Brasil. Sem bancos públicos fortes, o crédito fica inteiramente refém do cartel dos grandes bancos privados — responsáveis por colocar o país na 1ª posição mundial no ranking de spread bancário do Fundo Monetário Internacional (FMI) [7], com 32,5 pontos percentuais em 2024 (quase o dobro do segundo colocado, o Quirguistão, com 18,1 p.p.). Mesmo na comparação histórica com pares emergentes feita pelo IBRE/FGV [8], o Brasil se isola no topo: nos últimos 25 anos, o spread oscilou entre 20 e 45 p.p., contra 3 a 5 p.p. na África do Sul e 3 a 9 p.p. no México. E, no recorte mensal do Banco Central compilado pelo Observatório BR [9], o spread bancário médio nas concessões atingiu 22,15 p.p. em outubro de 2026 (com taxa média para pessoas físicas em 32,9% ao ano), sugando renda da população, sufocando pequenos produtores e transformando o juro em um mecanismo permanente de transferência de riqueza da base para o topo. Manter posição nessa trincheira é vital.</p>
+
+<h4>A lição da história: do crash americano de 1929 ao Banespa</h4>
+<p>Bancos regionais têm papel decisivo na distribuição de renda e no fomento a pequenos produtores, servindo de contrapeso aos grandes grupos privados. Quando o sistema financeiro concentra risco e perde lastro, o tombo é sistêmico — o crash de 1929 e a Grande Depressão nos EUA [15], com desemprego em massa chegando à casa dos 27% no país e queda de cerca de 15% do PIB mundial entre 1929 e 1932, mostram o tamanho da conta.</p>
+
+<p>Sei do peso dessa defesa por história própria: meu pai foi bancário do Banespa nos anos 1980 e 1990. O que se viu naquele período não foi obra do acaso nem consequência isolada de um único programa técnico: foi uma política neoliberal irresponsável de desmonte das empresas estatais, conduzida em sintonia por dois governos do PSDB — o governo federal da época, de Fernando Henrique Cardoso (FHC), e o governo de São Paulo, então comandado por Mário Covas. Após o choque do Plano Real e a intervenção federal (RAET) de dezembro de 1994, a reestruturação dos bancos privados via PROER [10] e o saneamento e a federalização de bancos estaduais via PROES [11] abriram caminho para o leilão do próprio Banespa em 20 de novembro de 2000 [12].</p>
+
+<p>Aquele ciclo não derrubou apenas o Banespa — promoveu uma devastação sem precedentes nos bancos públicos regionais em todo o país, custando milhares de demissões em massa e destruindo carreiras inteiras no setor bancário. Ao todo, mais de 20 bancos estaduais foram privatizados, federalizados, liquidados ou transformados em agências de fomento, restando hoje apenas cinco bancos comerciais estaduais sob controle público (Banrisul, BRB, Banpará, Banese e Banestes):</p>
+<ul>
+  <li><strong>Privatizados ou incorporados (12):</strong> Banerj (RJ, 1997), Credireal (MG, 1997), Bemge (MG, 1998), Bandepe (PE, 1998), Baneb (BA, 1999), Banestado (PR, 2000), Banespa (SP, 2000), Paraiban (PB, 2001) e BEG (GO, 2001), além dos federalizados e depois incorporados/vendidos BEA (AM, 2002), BEC (CE, 2005) e Besc (SC, 2008).</li>
+  <li><strong>Liquidados ou extintos:</strong> Bemat (MT), Banacre (AC), Banap (AP), Baneron (RO), Produban (AL), Beron (RO) e o Banco do Estado do Rio Grande do Norte (Bandern), além da liquidação ou incorporação de dezenas de instituições privadas no período.</li>
+</ul>
+
+<p>Como denunciam há décadas as entidades representativas dos trabalhadores — entre elas a Afubesp [13], o Sindicato dos Bancários de São Paulo [6] e o Sindicato dos Bancários do Rio [14] —, a crise dos bancos estaduais e a entrega do Banespa ao Santander vieram acompanhadas de milhares de demissões, da perda de garantias históricas, de um corte brutal no quadro do próprio Banespa (que caiu de mais de 37 mil bancários para cerca de 5 mil após a venda) e de ataques diretos ao plano de saúde (Cabesp) e ao fundo de previdência (Banesprev), com alto custo social e perda de capilaridade local.</p>
+
+<h4>O tamanho do rombo do caso Master</h4>
+<p>E é justamente por defender o patrimônio público que não se pode apagar a responsabilidade de quem causou o estrago. Segundo investigações da Polícia Federal e do Ministério Público Federal, o BRB injetou cerca de R$ 16,7 bilhões no Banco Master — sendo R$ 12,2 bilhões em operações sob suspeita de fraude envolvendo carteiras de crédito sem lastro — em um arranjo que tinha apoio político do GDF.</p>
+<p>O colapso do Master vai muito além de Brasília: estima-se uma conta na casa dos R$ 50 bilhões para o FGC e cerca de R$ 1,8 bilhão aplicado em Letras Financeiras sem garantia por 18 fundos de previdência de estados e municípios, ameaçando as aposentadorias de servidores públicos locais.</p>
+
+<h4>O respiro no BRB, o papel histórico da Caixa e a contradição no Saúde Caixa</h4>
+<p>A solução anunciada agora [2] — reorganizando o patrimônio do banco, segregando cerca de R$ 24 bilhões em depósitos judiciais e os passivos ligados ao Master para administração do GDF, e mantendo o BRB público e distrital, com a Caixa atuando na estruturação sem assumir o controle — é um respiro necessário para os trabalhadores.</p>
+
+<p>E não se trata de qualquer instituição entrando nessa operação: estamos falando da Caixa Econômica Federal, o maior banco público da América Latina — instituição com papel histórico insubstituível no desenvolvimento do país, na habitação popular, no FGTS, no pagamento do Bolsa Família, na operação do FIES e de outros programas estruturantes de inclusão financeira. Durante a pandemia global de Covid-19, foi a Caixa e o suor de seus empregados que construiu e operacionalizou o Auxílio Emergencial em tempo recorde, garantindo alguma sobrevida financeira para milhões de famílias desempregadas diante do impacto brutal da crise.</p>
+
+<p>É justamente pelo tamanho dessa responsabilidade histórica que um ponto sensível escancara a contradição: do meu ponto de vista, a Caixa negligencia a gestão financeira do Saúde Caixa, deixando de demonstrar a preocupação necessária com os seus próprios empregados — justamente quem sustenta no dia a dia o papel social e de inclusão financeira do banco para o povo brasileiro. O plano fechou 2025 com R$ 4,39 bilhões em despesas e déficit operacional de R$ 627,8 milhões, com projeções de R$ 644 milhões para 2026 e de até R$ 1,1 bilhão para 2027 [5]. No julgamento do dissídio coletivo no TST, em 29 de setembro de 2026 [4], a direção do banco se recusou a ampliar sua participação financeira além do teto patronal de 6,5% da folha de pagamento. O resultado? Sem obrigação legal de aporte extra e com a negociação adiada para janeiro de 2027, a mesma Caixa que se recusa a assumir mais custos no plano de saúde de quem mantém o banco de pé é quem entra para ajudar a estruturar e dar fôlego à operação do BRB — enquanto os empregados ficam sob a ameaça de ratear o rombo integralmente.</p>
+
+<h4>Por um levante da classe trabalhadora e um grande CONCLAT</h4>
+<p>Dá para reconhecer a vitória da luta sindical sem fechar os olhos para essa incoerência. Porque, no fim das contas, a soma dessas contradições não pode apagar o essencial: a extravagante e irresponsável luxúria de uma elite financeira que lucra no topo, socializa o prejuízo quando a bolha estoura e, mais uma vez, deixa a conta no colo da classe trabalhadora.</p>
+
+<p>Por isso, mais do que nunca, precisamos de um levante da classe trabalhadora capaz de construir um grande CONCLAT (Conferência Nacional da Classe Trabalhadora) — um espaço amplo, democrático e unitário que lance pontes entre as diferentes forças sindicais da categoria e de todo o conjunto dos trabalhadores. Só assim será possível forjar uma pauta comum que enfrente diretamente os interesses do grande capital: aquele mesmo capital que suga a capacidade do Estado de investir em programas sociais, uberiza e divide a classe trabalhadora e converte suor e dívida pública em lucros vultosos para especuladores.</p>
+
+<h4>Fontes e referências</h4>
+<ol>
+  <li>Sindicato dos Bancários de Brasília — BRB: uma luta que começou antes de a crise explodir (17/12/2026).</li>
+  <li>Sindicato dos Bancários de Brasília — Entenda a solução anunciada para recuperar o BRB e mantê-lo público (17/12/2026).</li>
+  <li>Banco BRB — Programas Sociais.</li>
+  <li>Poder360 — TST julga greve da Caixa legítima e barra desconto dos dias parados (29/09/2026).</li>
+  <li>Contraf-CUT — Saúde Caixa: tire suas dúvidas (17/12/2026).</li>
+  <li>Sindicato dos Bancários de São Paulo — Plenária esclarece dúvidas dos empregados sobre déficit do Saúde Caixa (21/12/2026) e Privatização de bancos públicos leva a demissões e desmonte de planos de saúde e previdência (16/09/2022).</li>
+  <li>FMI / My Data Jungle — Interest rate spread - Ranking 2024.</li>
+  <li>IBRE/FGV — Brasil, África do Sul e México: o que separa o juro real brasileiro dos pares (17/11/2026).</li>
+  <li>Observatório BR — Spread bancário sobe a 22,15 p.p. em outubro de 2026 (16/12/2026).</li>
+  <li>Banco Central do Brasil — Reestruturação Bancária no Brasil: O Caso do Proer (Nota Técnica nº 38/2003) e Resolução nº 2.365/1997 (PROES).</li>
+  <li>ANPUH — O PROES e a Privatização dos Bancos Estaduais.</li>
+  <li>Folha Online — Após três anos, Santander compra Banespa (26/12/2000).</li>
+  <li>Afubesp — Sete anos de privatização do Banespa (21/11/2007) e 26 anos da privatização do Banespa (20/11/2026).</li>
+  <li>Sindicato dos Bancários do Rio — Privatizações causaram demissões em massa e destruíram bancos estaduais (19/10/2026).</li>
+  <li>Brasil Escola (UOL) — Crise de 1929: Tudo sobre a Grande Depressão.</li>
+  <li>Auditoria Cidadã da Dívida — Portal institucional e histórico de denúncias contra o sistema da dívida e juros altos.</li>
+  <li>Sindicato dos Bancários de Brasília — Contra juros altos, bancários fazem ato no Banco Central.</li>
+</ol>
+<p class="disclaimer">O texto acima expressa a opinião do autor e não representa necessariamente o posicionamento editorial deste portal.</p>`
       },
       {
-        id: 'post-2',
-        title: 'Nota técnica aponta importância do salário mínimo na recomposição da renda do trabalho',
-        summary: 'Estudo destaca o efeito multiplicador da valorização do piso nacional sobre a economia local, o consumo das famílias e a previdência social.',
-        category: 'Notícias e Reportagens',
-        type: 'link',
-        author: 'DIEESE (Curadoria Pública)',
-        url: 'https://www.dieese.org.br/',
-        date: '2026-12-18',
-        content: 'Reportagem e nota técnica de referência sobre o impacto da política de valorização do salário mínimo na renda média dos trabalhadores brasileiros e na sustentabilidade dos serviços públicos. Recomenda-se a leitura integral no portal oficial da instituição.'
-      },
-      {
-        id: 'post-3',
-        title: 'Memória operária no Brasil: das primeiras ligas ao novo sindicalismo',
-        summary: 'Resumo histórico introdutório sobre a trajetória de organização da classe trabalhadora brasileira, suas conquistas trabalhistas e o papel da imprensa sindical.',
-        category: 'Memória e Formação',
-        type: 'texto',
-        author: 'Acervo Sementes da Luta',
-        url: '',
-        date: '2026-12-15',
-        content: `Conhecer a história das organizações de trabalhadores é essencial para compreender os direitos consolidados na legislação brasileira. Desde as primeiras sociedades de socorro mútuo e ligas operárias no início do século XX, a imprensa própria e as assembleias de fábrica cumpriram papel decisivo na formação de uma cultura de solidariedade.\n\nNas décadas de 1930 e 1940, a regulamentação trabalhista consolidou direitos importantes como a jornada de 8 horas, férias remuneradas e o salário mínimo, ao mesmo tempo em que estabeleceu uma estrutura sindical vinculada ao Estado. Já no final da década de 1970 e início dos anos 1980, o chamado "novo sindicalismo" trouxe o debate da autonomia sindical, da organização por local de trabalho e da ampliação da participação democrática.\n\nPreservar essa memória não é um exercício nostálgico, mas uma ferramenta prática para enfrentar os dilemas contemporâneos.`
-      },
-      {
-        id: 'post-4',
-        title: 'Saúde mental e organização do trabalho: avanços na atualização das normas de prevenção',
-        summary: 'Pesquisadores e técnicos em segurança do trabalho debatem a inclusão de fatores psicossociais nas avaliações de risco no ambiente laboral.',
-        category: 'Notícias e Reportagens',
-        type: 'link',
-        author: 'Agência Brasil (Curadoria)',
-        url: 'https://agenciabrasil.ebc.com.br/',
-        date: '2026-12-12',
-        content: 'Matéria informativa sobre o crescimento dos afastamentos por estresse ocupacional e esgotamento profissional, e como as CIPAs e entidades sindicais vêm atuando na prevenção e na cobrança de ambientes saudáveis.'
-      },
-      {
-        id: 'post-5',
-        title: 'Guia básico para leitura de contracheques, holerites e acordos de banco de horas',
-        summary: 'Cartilha introdutória com explicações objetivas sobre descontos legais, adicionais noturno e de insalubridade, e regras para compensação de jornada.',
-        category: 'Memória e Formação',
-        type: 'texto',
-        author: 'Núcleo de Formação',
-        url: '',
-        date: '2026-12-08',
-        content: `O acesso claro à informação trabalhista começa no entendimento dos documentos do cotidiano. Este guia rápido resume os principais pontos de atenção:\n\n• Salário-base e adicionais: Verifique se adicionais de insalubridade, periculosidade ou noturno constam discriminados separadamente.\n• FGTS: O depósito mensal de 8% (ou 2% para aprendizes) não é descontado do salário do trabalhador; é obrigação do empregador.\n• Banco de horas: Deve respeitar os limites definidos em convenção coletiva ou acordo individual escrito, com prazo claro para compensação ou pagamento como hora extra.`
+        id: "negociacao-coletiva-xxi",
+        title: "Negociação coletiva no século XXI: limites e caminhos para a proteção do emprego",
+        summary: "Uma análise sobre como convenções e acordos coletivos podem responder às mudanças tecnológicas, à automação e às novas formas de contratação.",
+        category: "Artigos e Análises",
+        format: "Texto completo",
+        author: "Conselho Editorial",
+        date: "2026-12-20",
+        image: "",
+        url: "",
+        content: "<p>As convenções e acordos coletivos permanecem como instrumentos centrais de resistência e organização da classe trabalhadora diante da automação e da precarização.</p>"
       }
     ];
 
-    // Dados de exemplo no formato compatível com o coletor_radar.py (aprovaveis / pendentes)
-    const DEFAULT_RADAR_DATA = {
-      atualizado_em: new Date().toISOString(),
+    const DEFAULT_RADAR = {
+      atualizado_em: null,
       aprovaveis: [
         {
-          id: 'radar-ap-1',
-          titulo: 'Campanha Nacional dos Bancários cobra fim do assédio moral e proteção às mulheres no ambiente de trabalho',
-          resumo: 'Entidades sindicais e a Contraf-CUT reforçam pauta de negociação coletiva com foco em saúde mental, combate ao machismo e igualdade salarial.',
-          fonte: 'Contraf-CUT',
-          categoria_sugerida: 'Notícias e Reportagens',
-          url: 'https://contrafcut.com.br/',
-          data: '2026-12-26',
-          palavras_chave: ['bancários', 'contraf', 'assédio moral', 'mulheres', 'machismo'],
-          score: 5
-        },
-        {
-          id: 'radar-ap-2',
-          titulo: 'Ato internacional em defesa da autodeterminação dos povos e solidariedade à Palestina, Cuba e Venezuela',
-          resumo: 'Organizações da classe trabalhadora e movimentos sociais latino-americanos convocam mobilização anticolonial e contra o neoliberalismo.',
-          fonte: 'CSP-Conlutas',
-          categoria_sugerida: 'Artigos e Análises',
-          url: 'https://cspconlutas.org.br/',
-          data: '2026-12-25',
-          palavras_chave: ['autodeterminação', 'palestina', 'cuba', 'venezuela', 'anticolonial', 'neoliberalismo'],
-          score: 6
-        },
-        {
-          id: 'radar-ap-3',
-          titulo: 'Estudo debate greve geral, combate ao racismo estrutural e organização de base contra o fascismo',
-          resumo: 'Artigo destaca a necessidade de unidade da classe trabalhadora, defesa das pessoas LGBTQIA+ e superação do capitalismo.',
-          fonte: 'PSTU / PCB (Exemplo)',
-          categoria_sugerida: 'Artigos e Análises',
-          url: 'https://www.pstu.org.br/',
-          data: '2026-12-24',
-          palavras_chave: ['greve', 'racismo', 'antifascismo', 'lgbtqia+', 'classe trabalhadora', 'anticapitalismo'],
-          score: 6
+          titulo: "Exemplo: Contraf-CUT debate defesa dos bancos públicos e Saúde Caixa",
+          resumo: "Item de demonstração exibido enquanto o arquivo radar.json ainda não foi gerado pelo robô no GitHub.",
+          fonte: "Contraf-CUT",
+          url: "https://contrafcut.com.br/",
+          data: "2026-12-26",
+          categoria_sugerida: "Notícias e Reportagens",
+          palavras_chave: ["contraf", "bancários", "classe trabalhadora"],
+          score: 3
         }
       ],
       pendentes: [
         {
-          id: 'radar-pe-1',
-          titulo: 'Calendário cultural e programação de debates regionais para o próximo trimestre',
-          resumo: 'Nota informativa divulga datas de encontros, cineclubes e lançamentos de livros abertos ao público geral.',
-          fonte: 'MST (Exemplo)',
-          categoria_sugerida: 'Memória e Formação',
-          url: 'https://mst.org.br/',
-          data: '2026-12-23',
-          palavras_chave: [],
-          score: 0
-        },
-        {
-          id: 'radar-pe-2',
-          titulo: 'Comunicado sobre horário de funcionamento das sedes regionais no fim de ano',
-          resumo: 'Aviso administrativo com informações de atendimento jurídico e plantões para associados.',
-          fonte: 'Bancários Bauru (Exemplo)',
-          categoria_sugerida: 'Notícias e Reportagens',
-          url: 'https://www.bancariosbauru.com.br/',
-          data: '2026-12-22',
+          titulo: "Exemplo: Nota geral de agenda cultural e formação",
+          resumo: "Publicação de fonte elegível sem pontuação direta nos termos prioritários — fica guardada para revisão manual.",
+          fonte: "Portal Sindical",
+          url: "#",
+          data: "2026-12-26",
+          categoria_sugerida: "Memória e Formação",
           palavras_chave: [],
           score: 0
         }
       ]
     };
 
-    // Normaliza um item vindo do radar.json (Python) ou do formato interno
-    function normalizeRadarItem(item, index, prefix) {
-      return {
-        id: item.id || `${prefix}-${Date.now()}-${index}`,
-        titulo: item.titulo || item.title || 'Sem título',
-        resumo: item.resumo || item.summary || 'Sem resumo disponível.',
-        fonte: item.fonte || item.source || 'Fonte Pública',
-        categoria_sugerida: item.categoria_sugerida || item.category || 'Notícias e Reportagens',
-        url: item.url || '#',
-        data: item.data || item.date || new Date().toISOString().split('T')[0],
-        palavras_chave: Array.isArray(item.palavras_chave) ? item.palavras_chave : [],
-        score: typeof item.score === 'number' ? item.score : (Array.isArray(item.palavras_chave) ? item.palavras_chave.length : 0)
-      };
+    const TABS = [
+      "Início",
+      "Artigos e Análises",
+      "Notícias e Reportagens",
+      "Memória e Formação",
+      "Curadoria / Radar",
+      "Quem Somos"
+    ];
+
+    let state = {
+      tab: "Início",
+      radarSubtab: "aprovaveis",
+      search: "",
+      formatFilter: "Todos os formatos",
+      posts: JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_POSTS,
+      radar: JSON.parse(localStorage.getItem(RADAR_KEY) || "null") || DEFAULT_RADAR
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.posts));
+      localStorage.setItem(RADAR_KEY, JSON.stringify(state.radar));
     }
 
-    // Inicialização de dados no localStorage
-    function loadPosts() {
+    function formatDateBR(iso) {
+      if (!iso) return "";
+      const p = iso.slice(0, 10).split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+    }
+
+    async function loadRadarJson(showAlert = false) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_POSTS));
-          return [...DEFAULT_POSTS];
-        }
-        return JSON.parse(raw);
-      } catch (e) {
-        return [...DEFAULT_POSTS];
-      }
-    }
-
-    function savePosts(posts) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-    }
-
-    function loadRadarState() {
-      try {
-        const raw = localStorage.getItem(RADAR_KEY);
-        if (!raw) {
-          localStorage.setItem(RADAR_KEY, JSON.stringify(DEFAULT_RADAR_DATA));
-          radarLastUpdated = DEFAULT_RADAR_DATA.atualizado_em;
-          return {
-            atualizado_em: DEFAULT_RADAR_DATA.atualizado_em,
-            aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
-            pendentes: [...DEFAULT_RADAR_DATA.pendentes]
-          };
-        }
-        const parsed = JSON.parse(raw);
-        const state = {
-          atualizado_em: parsed.atualizado_em || null,
-          aprovaveis: Array.isArray(parsed.aprovaveis) ? parsed.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap')) : [],
-          pendentes: Array.isArray(parsed.pendentes) ? parsed.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe')) : []
-        };
-        radarLastUpdated = state.atualizado_em;
-        return state;
-      } catch (e) {
-        return {
-          atualizado_em: DEFAULT_RADAR_DATA.atualizado_em,
-          aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
-          pendentes: [...DEFAULT_RADAR_DATA.pendentes]
-        };
-      }
-    }
-
-    function saveRadarState(state) {
-      localStorage.setItem(RADAR_KEY, JSON.stringify(state));
-      radarLastUpdated = state.atualizado_em;
-      updateRadarBadge();
-    }
-
-    function updateRadarBadge() {
-      const badge = document.getElementById('radar-badge');
-      if (badge) {
-        const state = loadRadarState();
-        badge.textContent = state.aprovaveis.length + state.pendentes.length;
-      }
-    }
-
-    // Busca automática do arquivo radar.json gerado pelo robô no GitHub Actions
-    async function fetchRadarJSON(showFeedback = false) {
-      try {
-        const res = await fetch(`./radar.json?t=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('radar.json não encontrado');
+        const res = await fetch("./radar.json?t=" + Date.now());
+        if (!res.ok) throw new Error("radar.json não encontrado");
         const data = await res.json();
-
-        const newState = {
+        state.radar = {
           atualizado_em: data.atualizado_em || new Date().toISOString(),
-          aprovaveis: Array.isArray(data.aprovaveis)
-            ? data.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap'))
-            : [],
-          pendentes: Array.isArray(data.pendentes)
-            ? data.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe'))
-            : []
+          aprovaveis: data.aprovaveis || [],
+          pendentes: data.pendentes || []
         };
-
-        radarSourceStatus = 'json';
-        saveRadarState(newState);
-
-        if (currentTab === 'curadoria') {
-          renderCurrentView();
-        }
-        if (showFeedback) {
-          showToast(
-            `Radar atualizado! ${newState.aprovaveis.length} aprovável(is) e ${newState.pendentes.length} pendente(s).`,
-            'success'
-          );
-        }
-      } catch (err) {
-        radarSourceStatus = 'exemplo';
-        if (showFeedback) {
-          showToast(
-            'Arquivo radar.json ainda não encontrado no servidor. Exibindo dados locais/exemplo.',
-            'info'
-          );
-        }
+        saveState();
+        render();
+        if (showAlert) alert("Radar atualizado a partir do radar.json!");
+      } catch (e) {
+        if (showAlert) alert("Arquivo radar.json ainda não encontrado na raiz do repositório. Assim que o robô rodar, clique novamente.");
       }
     }
 
-    // Upload manual de radar.json pelo navegador
-    function importRadarFile(event) {
-      const file = event.target.files[0];
+    function importRadarFile(ev) {
+      const file = ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const data = JSON.parse(e.target.result);
-          const newState = {
+          const data = JSON.parse(reader.result);
+          state.radar = {
             atualizado_em: data.atualizado_em || new Date().toISOString(),
-            aprovaveis: Array.isArray(data.aprovaveis)
-              ? data.aprovaveis.map((i, idx) => normalizeRadarItem(i, idx, 'ap'))
-              : [],
-            pendentes: Array.isArray(data.pendentes)
-              ? data.pendentes.map((i, idx) => normalizeRadarItem(i, idx, 'pe'))
-              : []
+            aprovaveis: data.aprovaveis || [],
+            pendentes: data.pendentes || []
           };
-          radarSourceStatus = 'json';
-          saveRadarState(newState);
-          renderCurrentView();
-          showToast(
-            `radar.json importado: ${newState.aprovaveis.length} aprováveis e ${newState.pendentes.length} pendentes.`,
-            'success'
-          );
-        } catch (err) {
-          showToast('Arquivo radar.json inválido.', 'error');
+          saveState();
+          render();
+          alert("radar.json importado com sucesso!");
+        } catch {
+          alert("Arquivo JSON inválido.");
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
     }
 
-    function formatDateTimeBR(isoStr) {
-      if (!isoStr) return 'Ainda não atualizado';
-      const d = new Date(isoStr);
-      if (isNaN(d.getTime())) return isoStr;
-      return d.toLocaleString('pt-BR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+    function renderNav() {
+      const radarCount = (state.radar.aprovaveis?.length || 0) + (state.radar.pendentes?.length || 0);
+      document.getElementById("mainNav").innerHTML = TABS.map(t => `
+        <button class="${state.tab === t ? "active" : ""}" onclick="setTab('${t}')">
+          ${t}
+          ${t === "Curadoria / Radar" ? `<span class="badge">${radarCount}</span>` : ""}
+        </button>
+      `).join("");
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      render();
+    }
+
+    function filteredPosts() {
+      return state.posts.filter(p => {
+        const matchTab = state.tab === "Início" || p.category === state.tab;
+        const matchFormat = state.formatFilter === "Todos os formatos" || p.format === state.formatFilter;
+        const q = state.search.toLowerCase().trim();
+        const matchQuery = !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.summary || "").toLowerCase().includes(q) ||
+          (p.author || "").toLowerCase().includes(q);
+        return matchTab && matchFormat && matchQuery;
       });
     }
 
-    // Formatação de data em português
-    function formatDateBR(dateStr) {
-      if (!dateStr) return '';
-      if (dateStr.includes('T')) {
-        const d = new Date(dateStr);
-        if (!isNaN(d.getTime())) return d.toLocaleDateString('pt-BR');
-      }
-      const parts = dateStr.split('-');
-      if (parts.length !== 3) return dateStr;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
+    function render() {
+      renderNav();
+      const app = document.getElementById("app");
 
-    function getCategoryBadgeClasses(category) {
-      if (category === 'Artigos e Análises') {
-        return 'bg-vermelho-50 text-vermelho-800 border-vermelho-700/20';
-      }
-      if (category === 'Memória e Formação') {
-        return 'bg-oliva-50 text-oliva-800 border-oliva-700/20';
-      }
-      return 'bg-chumbo-100 text-chumbo-800 border-chumbo-200';
-    }
-
-    // Escapar HTML para evitar XSS
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // Navegação entre abas
-    function navigateTo(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-btn').forEach((btn) => {
-        if (btn.dataset.tab === tab) {
-          btn.classList.add('nav-active');
-        } else {
-          btn.classList.remove('nav-active');
-        }
-      });
-
-      const toolbar = document.getElementById('search-toolbar');
-      if (tab === 'quem-somos' || tab === 'curadoria') {
-        toolbar.classList.add('hidden');
-      } else {
-        toolbar.classList.remove('hidden');
-      }
-
-      renderCurrentView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // Filtragem de posts
-    function getFilteredPosts() {
-      const posts = loadPosts();
-      const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
-      const typeFilter = document.getElementById('type-filter')?.value || 'todos';
-
-      return posts.filter((post) => {
-        if (currentTab === 'artigos' && post.category !== 'Artigos e Análises') return false;
-        if (currentTab === 'noticias' && post.category !== 'Notícias e Reportagens') return false;
-        if (currentTab === 'memoria' && post.category !== 'Memória e Formação') return false;
-        if (typeFilter !== 'todos' && post.type !== typeFilter) return false;
-
-        if (query) {
-          const hay = `${post.title} ${post.summary} ${post.author} ${post.category}`.toLowerCase();
-          return hay.includes(query);
-        }
-        return true;
-      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    }
-
-    // Renderização principal
-    function renderCurrentView() {
-      const container = document.getElementById('view-container');
-      const countEl = document.getElementById('results-count');
-
-      if (currentTab === 'quem-somos') {
-        container.innerHTML = renderQuemSomos();
-        lucide.createIcons();
-        return;
-      }
-
-      if (currentTab === 'curadoria') {
-        container.innerHTML = renderCuradoria();
-        lucide.createIcons();
-        return;
-      }
-
-      const filtered = getFilteredPosts();
-      if (countEl) {
-        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'publicação' : 'publicações'}`;
-      }
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white border border-chumbo-200 rounded-xl p-12 text-center">
-            <i data-lucide="file-search" class="w-10 h-10 text-chumbo-600 mx-auto mb-3 opacity-60"></i>
-            <h3 class="font-semibold text-chumbo-900 text-lg">Nenhuma publicação encontrada</h3>
-            <p class="text-sm text-chumbo-600 mt-1 mb-5">Tente ajustar os termos de busca ou crie uma nova publicação para esta seção.</p>
-            <button onclick="openEditorModal()" class="bg-vermelho-700 hover:bg-vermelho-800 text-white text-sm font-medium px-4 py-2 rounded-lg transition cursor-pointer">
-              + Nova Publicação
-            </button>
-          </div>
-        `;
-        lucide.createIcons();
-        return;
-      }
-
-      // Cabeçalho de seção quando não for a aba Início
-      let sectionHeader = '';
-      if (currentTab === 'artigos') {
-        sectionHeader = `
-          <div class="mb-6 border-l-4 border-vermelho-700 pl-4">
-            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Artigos e Análises</h2>
-            <p class="text-sm text-chumbo-600">Textos opinativos, estudos de conjuntura e reflexões sobre o movimento sindical.</p>
-          </div>`;
-      } else if (currentTab === 'noticias') {
-        sectionHeader = `
-          <div class="mb-6 border-l-4 border-chumbo-800 pl-4">
-            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Notícias e Reportagens</h2>
-            <p class="text-sm text-chumbo-600">Links externos curados com resumo contextualizado e identificação de fonte.</p>
-          </div>`;
-      } else if (currentTab === 'memoria') {
-        sectionHeader = `
-          <div class="mb-6 border-l-4 border-oliva-700 pl-4">
-            <h2 class="font-serif text-2xl font-bold text-chumbo-900">Memória e Formação</h2>
-            <p class="text-sm text-chumbo-600">Documentos históricos, cartilhas introdutórias e textos base para estudo e formação.</p>
-          </div>`;
-      }
-
-      // Destaque de capa apenas na aba Início sem busca ativa
-      let heroHTML = '';
-      let listPosts = filtered;
-      const isSearching = (document.getElementById('search-input')?.value || '').trim().length > 0;
-      if (currentTab === 'inicio' && !isSearching && filtered.length > 0) {
-        const featured = filtered[0];
-        listPosts = filtered.slice(1);
-        heroHTML = `
-          <article class="bg-white border border-chumbo-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition mb-8 grid grid-cols-1 lg:grid-cols-12">
-            <div class="lg:col-span-5 bg-gradient-to-br from-chumbo-900 via-chumbo-800 to-oliva-800 p-8 flex flex-col justify-between text-white min-h-[220px]">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider bg-vermelho-700 px-2.5 py-1 rounded">
-                  Destaque de Capa
-                </span>
-                <span class="text-xs text-chumbo-200">${formatDateBR(featured.date)}</span>
-              </div>
-    // Aba: Curadoria / Radar (Integrada com radar.json e sub-abas Aprováveis / Pendentes)
-    function setRadarSubTab(subTab) {
-      currentRadarSubTab = subTab;
-      renderCurrentView();
-    }
-
-    function renderCuradoria() {
-      const state = loadRadarState();
-      const aprovaveis = state.aprovaveis || [];
-      const pendentes = state.pendentes || [];
-      const activeList = currentRadarSubTab === 'aprovaveis' ? aprovaveis : pendentes;
-
-      return `
-        <div class="space-y-6">
-          <!-- Cabeçalho do Radar -->
-          <div class="bg-oliva-50 border border-oliva-700/20 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2 text-oliva-800 font-semibold text-sm">
-                <i data-lucide="radar" class="w-4 h-4"></i>
-                <span>Triagem e Curadoria de Fontes Públicas</span>
-                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-oliva-700/20 text-oliva-800">
-                  Última atualização: ${escapeHTML(formatDateTimeBR(state.atualizado_em))}
-                </span>
-              </div>
-              <h2 class="font-serif text-2xl font-bold text-chumbo-900">Radar Sindical</h2>
-              <p class="text-sm text-chumbo-700 max-w-2xl">
-                Matérias coletadas de fontes elegíveis via RSS/APIs públicas e classificadas pelas suas regras negociais. Nada é publicado automaticamente sem a sua validação editorial.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button
-                onclick="fetchRadarJSON(true)"
-                class="bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
-              >
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                Atualizar do radar.json
-              </button>
-              <label
-                class="bg-white border border-oliva-700/30 text-oliva-800 hover:bg-oliva-100 text-xs font-semibold px-3.5 py-2.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer"
-              >
-                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                Importar radar.json
-                <input type="file" accept=".json" class="hidden" onchange="importRadarFile(event)" />
-              </label>
-              <button
-                onclick="restoreSampleRadar()"
-                class="bg-white border border-chumbo-200 text-chumbo-700 hover:bg-chumbo-100 text-xs font-medium px-3 py-2.5 rounded-lg transition cursor-pointer"
-                title="Restaurar exemplos locais"
-              >
-                Exemplos
-              </button>
-            </div>
-          </div>
-
-          <!-- Sub-abas: Aprováveis | Pendentes -->
-          <div class="flex flex-wrap items-center gap-2 border-b border-chumbo-200 pb-3">
-            <button
-              onclick="setRadarSubTab('aprovaveis')"
-              class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
-                currentRadarSubTab === 'aprovaveis'
-                  ? 'bg-oliva-800 text-white shadow-sm'
-                  : 'bg-white text-chumbo-700 border border-chumbo-200 hover:bg-chumbo-50'
-              }"
-            >
-              <i data-lucide="check-circle" class="w-4 h-4"></i>
-              Aprováveis
-              <span class="text-xs px-2 py-0.5 rounded-full ${
-                currentRadarSubTab === 'aprovaveis' ? 'bg-white/20 text-white' : 'bg-oliva-100 text-oliva-800'
-              }">${aprovaveis.length}</span>
-            </button>
-            <button
-              onclick="setRadarSubTab('pendentes')"
-              class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 cursor-pointer ${
-                currentRadarSubTab === 'pendentes'
-                  ? 'bg-chumbo-900 text-white shadow-sm'
-                  : 'bg-white text-chumbo-700 border border-chumbo-200 hover:bg-chumbo-50'
-              }"
-            >
-              <i data-lucide="clock" class="w-4 h-4"></i>
-              Pendentes
-              <span class="text-xs px-2 py-0.5 rounded-full ${
-                currentRadarSubTab === 'pendentes' ? 'bg-white/20 text-white' : 'bg-chumbo-100 text-chumbo-700'
-              }">${pendentes.length}</span>
-            </button>
-          </div>
-
-          <!-- Lista de Itens da Sub-aba Ativa -->
-          ${activeList.length === 0 ? `
-            <div class="bg-white border border-chumbo-200 rounded-xl p-10 text-center">
-              <i data-lucide="check-circle-2" class="w-10 h-10 text-oliva-700 mx-auto mb-2"></i>
-              <h3 class="font-semibold text-chumbo-900">Nenhum item nesta fila (${currentRadarSubTab === 'aprovaveis' ? 'Aprováveis' : 'Pendentes'})</h3>
-              <p class="text-sm text-chumbo-600 mt-1">
-                Clique em "Atualizar do radar.json" ou importe um arquivo atualizado gerado pelo robô Python.
-              </p>
-            </div>
-          ` : `
-            <div class="space-y-4">
-              ${activeList.map((item) => `
-                <div class="bg-white border border-chumbo-200 rounded-xl p-5 flex flex-col lg:flex-row lg:items-start justify-between gap-4 shadow-sm hover:shadow-md transition">
-                  <div class="space-y-2 flex-1">
-                    <div class="flex flex-wrap items-center gap-2 text-xs">
-                      <span class="bg-oliva-100 text-oliva-800 font-semibold px-2.5 py-0.5 rounded">${escapeHTML(item.fonte)}</span>
-                      <span class="text-chumbo-600">${formatDateBR(item.data)}</span>
-                      <span class="border px-2.5 py-0.5 rounded-full ${getCategoryBadgeClasses(item.categoria_sugerida)}">${escapeHTML(item.categoria_sugerida)}</span>
-                      ${currentRadarSubTab === 'aprovaveis' ? `
-                        <span class="bg-vermelho-50 text-vermelho-800 border border-vermelho-700/20 font-semibold px-2 py-0.5 rounded-full">
-                          Score: ${item.score}
-                        </span>
-                      ` : ''}
-                    </div>
-                    <h3 class="font-serif font-bold text-lg text-chumbo-900 leading-snug">${escapeHTML(item.titulo)}</h3>
-                    <p class="text-sm text-chumbo-600 leading-relaxed">${escapeHTML(item.resumo)}</p>
-                    ${item.palavras_chave && item.palavras_chave.length > 0 ? `
-                      <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                        ${item.palavras_chave.map((tag) => `
-                          <span class="text-[11px] bg-chumbo-100 text-chumbo-700 px-2 py-0.5 rounded-md border border-chumbo-200">
-                            #${escapeHTML(tag)}
-                          </span>
-                        `).join('')}
-                      </div>
-                    ` : ''}
-                    <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-chumbo-700 hover:text-vermelho-700 underline pt-1">
-                      <span>Conferir link original</span>
-                      <i data-lucide="external-link" class="w-3 h-3"></i>
-                    </a>
-                  </div>
-                  <div class="flex flex-wrap lg:flex-col gap-2 shrink-0 lg:w-48">
-                    <button
-                      onclick="approveRadarItem('${currentRadarSubTab}', '${escapeHTML(item.id)}')"
-                      class="flex-1 lg:flex-none bg-oliva-700 hover:bg-oliva-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                      Aprovar e Publicar
-                    </button>
-                    ${currentRadarSubTab === 'pendentes' ? `
-                      <button
-                        onclick="movePendingToApprovable('${escapeHTML(item.id)}')"
-                        class="flex-1 lg:flex-none bg-white border border-oliva-700/40 text-oliva-800 hover:bg-oliva-50 text-xs font-semibold px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                        Mover para Aprováveis
-                      </button>
-                    ` : ''}
-                    <button
-                      onclick="discardRadarItem('${currentRadarSubTab}', '${escapeHTML(item.id)}')"
-                      class="flex-1 lg:flex-none bg-chumbo-100 hover:bg-vermelho-50 hover:text-vermelho-700 text-chumbo-700 text-xs font-medium px-4 py-2 rounded-lg transition flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                      Descartar
-                    </button>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          `}
-
-          <!-- Guia de Arquitetura Legal de Coleta -->
-          <div class="bg-white border border-chumbo-200 rounded-xl p-6 mt-8">
-            <h3 class="font-semibold text-chumbo-900 text-base mb-2 flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-5 h-5 text-oliva-700"></i>
-              Modelo ético e legal de coleta (RSS e APIs Públicas)
-            </h3>
-            <p class="text-sm text-chumbo-600 leading-relaxed mb-3">
-              O robô coleta apenas <strong>título, resumo curto, fonte e link original</strong> de feeds RSS e APIs públicas oficiais, respeitando direitos autorais e direcionando o leitor para a fonte original.
-            </p>
-            <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-chumbo-700">
-              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
-                <strong class="block text-chumbo-900 mb-1">1. Fila Aprováveis</strong>
-                Itens que dialogam com os eixos temáticos (luta sindical, bancários, greve, racismo, machismo, LGBTQIA+, Palestina, Cuba, Venezuela, anticolonialismo, socialismo/comunismo).
-              </li>
-              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
-                <strong class="block text-chumbo-900 mb-1">2. Fila Pendentes</strong>
-                Demais publicações das fontes elegíveis que não bateram nos termos prioritários, mas ficam disponíveis para revisão estratégica.
-              </li>
-              <li class="bg-chumbo-50 p-3.5 rounded-lg border border-chumbo-100">
-                <strong class="block text-chumbo-900 mb-1">3. Curadoria Humana</strong>
-                Nenhuma matéria entra no portal sem aprovação editorial explícita nesta aba.
-              </li>
+      if (state.tab === "Quem Somos") {
+        app.innerHTML = `
+          <div class="about-card">
+            <h2>Quem Somos</h2>
+            <p><strong>Sementes da luta sindical</strong> é um espaço independente de memória, formação política, crítica editorial e informação voltado à defesa irrestrita da classe trabalhadora.</p>
+            <h3>Nossos princípios</h3>
+            <ul>
+              <li>Defesa do movimento sindical, dos direitos dos trabalhadores e dos bancos e serviços públicos.</li>
+              <li>Combate ao racismo, ao machismo, à LGBTfobia, ao assédio moral e ao neoliberalismo.</li>
+              <li>Solidariedade internacional e autodeterminação dos povos.</li>
+              <li>Curadoria humana e transparente, sempre preservando links e créditos das fontes originais.</li>
             </ul>
+          </div>`;
+        return;
+      }
+
+      if (state.tab === "Curadoria / Radar") {
+        const list = state.radar[state.radarSubtab] || [];
+        const updated = state.radar.atualizado_em
+          ? `Última atualização: ${new Date(state.radar.atualizado_em).toLocaleString("pt-BR")}`
+          : "Aguardando primeira execução do robô (radar.json)";
+
+        app.innerHTML = `
+          <div class="info-box">
+            <strong>Sala de Triagem Editorial (Curadoria / Radar)</strong><br />
+            Nenhum texto é publicado automaticamente. As fontes elegíveis são filtradas pelas regras negociais em duas filas: <strong>Aprováveis</strong> (diálogo direto com os eixos temáticos) e <strong>Pendentes</strong> (demais conteúdos para revisão).<br />
+            <small style="color:var(--muted);">${updated}</small>
           </div>
+          <div class="subtabs">
+            <div class="subtab-group">
+              <button class="subtab ${state.radarSubtab === "aprovaveis" ? "active" : ""}" onclick="state.radarSubtab='aprovaveis'; render();">
+                Aprováveis (${state.radar.aprovaveis.length})
+              </button>
+              <button class="subtab ${state.radarSubtab === "pendentes" ? "active" : ""}" onclick="state.radarSubtab='pendentes'; render();">
+                Pendentes (${state.radar.pendentes.length})
+              </button>
+            </div>
+            <div class="subtab-group">
+              <button class="btn-secondary" onclick="loadRadarJson(true)">Atualizar do radar.json</button>
+              <label class="btn-secondary" style="display:inline-flex;align-items:center;">Importar radar.json <input type="file" accept=".json" hidden onchange="importRadarFile(event)" /></label>
+            </div>
+          </div>
+          <div class="grid">
+            ${list.map((item, idx) => `
+              <article class="card">
+                <div>
+                  <div class="meta">
+                    <span class="tag ${state.radarSubtab === "aprovaveis" ? "soft" : "amber"}">
+                      ${state.radarSubtab === "aprovaveis" ? `Score ${item.score || 1}` : "Pendente"}
+                    </span>
+                    <span>${item.fonte || "Fonte"}</span>
+                    <span>${formatDateBR(item.data)}</span>
+                  </div>
+                  <h3>${item.titulo}</h3>
+                  <p>${item.resumo || ""}</p>
+                  ${(item.palavras_chave && item.palavras_chave.length)
+                    ? `<div class="chips">${item.palavras_chave.map(k => `<span class="chip">${k}</span>`).join("")}</div>`
+                    : ""}
+                </div>
+                <div class="card-actions">
+                  <button class="btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="approveRadarItem('${state.radarSubtab}', ${idx})">Aprovar e Publicar</button>
+                  ${state.radarSubtab === "pendentes"
+                    ? `<button class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;" onclick="moveToAprovaveis(${idx})">Mover para Aprováveis</button>`
+                    : ""}
+                  <a class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;text-decoration:none;" href="${item.url}" target="_blank" rel="noopener">Abrir fonte ↗</a>
+                  <button class="btn-danger" onclick="discardRadarItem('${state.radarSubtab}', ${idx})">Descartar</button>
+                </div>
+              </article>
+            `).join("") || `<p style="color:var(--muted);">Nenhum item nesta fila.</p>`}
+          </div>`;
+        return;
+      }
+
+      const posts = filteredPosts();
+      const hero = state.tab === "Início" && !state.search && state.formatFilter === "Todos os formatos" ? posts[0] : null;
+      const list = hero ? posts.slice(1) : posts;
+
+      app.innerHTML = `
+        <div class="toolbar">
+          <input type="text" placeholder="Buscar por título, tema, autor ou fonte..." value="${state.search}" oninput="state.search=this.value; render();" />
+          <select onchange="state.formatFilter=this.value; render();">
+            <option ${state.formatFilter === "Todos os formatos" ? "selected" : ""}>Todos os formatos</option>
+            <option ${state.formatFilter === "Texto completo" ? "selected" : ""}>Texto completo</option>
+            <option ${state.formatFilter === "Link externo" ? "selected" : ""}>Link externo</option>
+          </select>
+          <span class="count">${posts.length} publicação(ões)</span>
+        </div>
+
+        ${hero ? `
+          <section class="hero">
+            <div class="hero-media">
+              ${hero.image ? `<img src="${hero.image}" alt="${hero.title}" />` : ""}
+              <div class="overlay">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="tag">Destaque de capa</span>
+                  <span style="font-size:0.82rem;">${formatDateBR(hero.date)}</span>
+                </div>
+                <div>
+                  <div style="font-size:0.75rem;letter-spacing:0.6px;text-transform:uppercase;opacity:0.9;">${hero.category}</div>
+                  <div style="font-size:0.88rem;opacity:0.95;">${hero.author || ""}</div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-body">
+              <div>
+                <span class="tag soft">${hero.category}</span>
+                <h2>${hero.title}</h2>
+                <p>${hero.summary}</p>
+              </div>
+              <div class="hero-footer">
+                <button class="btn-primary" onclick="openReader('${hero.id}')">Ler publicação →</button>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-secondary" onclick="openEditor('${hero.id}')">Editar</button>
+                  <button class="btn-danger" onclick="deletePost('${hero.id}')">Excluir</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        ` : ""}
+
+        <div class="grid">
+          ${list.map(p => `
+            <article class="card">
+              <div>
+                <div class="meta">
+                  <span class="tag soft">${p.category}</span>
+                  <span>${p.format}</span>
+                  <span>${formatDateBR(p.date)}</span>
+                </div>
+                <h3>${p.title}</h3>
+                <p>${p.summary}</p>
+              </div>
+              <div class="card-actions">
+                ${p.format === "Link externo" && p.url
+                  ? `<a class="btn-primary" style="padding:6px 12px;font-size:0.82rem;text-decoration:none;" href="${p.url}" target="_blank" rel="noopener">Abrir reportagem ↗</a>`
+                  : `<button class="btn-primary" style="padding:6px 12px;font-size:0.82rem;" onclick="openReader('${p.id}')">Ler texto</button>`}
+                <button class="btn-secondary" style="padding:6px 10px;font-size:0.8rem;" onclick="openEditor('${p.id}')">Editar</button>
+                <button class="btn-danger" onclick="deletePost('${p.id}')">Excluir</button>
+              </div>
+            </article>
+          `).join("") || (!hero ? `<p style="color:var(--muted);">Nenhuma publicação encontrada.</p>` : "")}
         </div>
       `;
     }
 
-    // Aba: Quem Somos
-    function renderQuemSomos() {
-      return `
-        <div class="max-w-4xl mx-auto space-y-8">
-          <div class="bg-white border border-chumbo-200 rounded-2xl p-6 sm:p-10 shadow-sm">
-            <span class="text-xs font-semibold uppercase tracking-widest text-vermelho-700">Institucional</span>
-            <h2 class="font-serif text-3xl font-bold text-chumbo-900 mt-2 mb-4">Quem Somos</h2>
-            <p class="text-base text-chumbo-700 leading-relaxed mb-4">
-              O portal <strong>Sementes da luta sindical</strong> nasce como um espaço simples, objetivo e acessível ao público geral, dedicado à organização de informações, análises e documentos históricos voltados à defesa da classe trabalhadora e ao fortalecimento da cultura sindical democrática.
-            </p>
-            <p class="text-base text-chumbo-700 leading-relaxed">
-              Nosso propósito é semear memória, formação crítica e acesso qualificado à informação, aproximando trabalhadoras, trabalhadores, estudantes e pesquisadores de temas fundamentais como direitos trabalhistas, negociação coletiva, saúde no trabalho e história do movimento sindical.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
-              <div class="w-9 h-9 rounded-lg bg-oliva-100 text-oliva-800 flex items-center justify-center mb-3">
-                <i data-lucide="compass" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-bold text-chumbo-900 mb-2">Nossa Missão</h3>
-              <p class="text-sm text-chumbo-600 leading-relaxed">
-                Democratizar o acesso a artigos, reportagens curadas e materiais de formação sindical com linguagem clara, direta e comprometida com o interesse coletivo.
-              </p>
-            </div>
-            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
-              <div class="w-9 h-9 rounded-lg bg-vermelho-50 text-vermelho-800 flex items-center justify-center mb-3">
-                <i data-lucide="scale" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-bold text-chumbo-900 mb-2">Independência Editorial</h3>
-              <p class="text-sm text-chumbo-600 leading-relaxed">
-                Prezamos pela citação transparente de todas as fontes, pelo respeito ao direito autoral em links externos e pela separação clara entre notícia, análise e memória histórica.
-              </p>
-            </div>
-            <div class="bg-white border border-chumbo-200 rounded-xl p-6">
-              <div class="w-9 h-9 rounded-lg bg-chumbo-100 text-chumbo-800 flex items-center justify-center mb-3">
-                <i data-lucide="book-open" class="w-5 h-5"></i>
-              </div>
-              <h3 class="font-bold text-chumbo-900 mb-2">Princípios</h3>
-              <p class="text-sm text-chumbo-600 leading-relaxed">
-                Solidariedade de classe, pluralidade de ideias no campo trabalhista, valorização da memória operária e acesso livre e gratuito à informação.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-chumbo-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h3 class="font-serif text-xl font-bold mb-1">Contato e Colaborações</h3>
-              <p class="text-sm text-chumbo-200">
-                Deseja sugerir uma pauta, enviar um artigo ou indicar um documento histórico para o acervo?
-              </p>
-            </div>
-            <div class="text-sm bg-chumbo-800 px-4 py-3 rounded-lg border border-chumbo-700 shrink-0">
-              <span class="block text-xs text-chumbo-200/80 mb-0.5">E-mail editorial (exemplo)</span>
-              <span class="font-medium text-white">contato@sementesdalutasindical.org.br</span>
-            </div>
-          </div>
+    function openReader(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("readerBody").innerHTML = `
+        <div class="meta" style="margin-bottom:10px;">
+          <span class="tag soft">${p.category}</span>
+          <span>${p.author || ""}</span>
+          <span>${formatDateBR(p.date)}</span>
         </div>
+        <h2 style="font-family:Georgia,serif;font-size:1.7rem;line-height:1.25;">${p.title}</h2>
+        <p style="color:var(--muted);margin-top:8px;">${p.summary}</p>
+        ${p.image ? `<img class="article-cover" src="${p.image}" alt="${p.title}" />` : ""}
+        <div class="article-content">${p.content || "<p>Sem conteúdo adicional.</p>"}</div>
       `;
+      document.getElementById("readerModal").classList.add("open");
     }
 
-    // Ações do Radar
-    function approveRadarItem(listName, id) {
-      const state = loadRadarState();
-      const list = state[listName] || [];
-      const item = list.find((r) => r.id === id);
-      if (!item) return;
-
-      const posts = loadPosts();
-      const tagsText = item.palavras_chave && item.palavras_chave.length > 0
-        ? `\n\nEixos identificados: ${item.palavras_chave.join(', ')}.`
-        : '';
-
-      posts.unshift({
-        id: 'post-' + Date.now(),
-        title: item.titulo,
-        summary: item.resumo,
-        category: item.categoria_sugerida || 'Notícias e Reportagens',
-        type: 'link',
-        author: item.fonte,
-        url: item.url,
-        date: item.data && !item.data.includes('T') ? item.data : new Date().toISOString().split('T')[0],
-        content: `Publicação aprovada via Radar de Curadoria (${item.fonte}). Acesse o link original para leitura integral.${tagsText}`
-      });
-
-      savePosts(posts);
-      state[listName] = list.filter((r) => r.id !== id);
-      saveRadarState(state);
-      renderCurrentView();
-      showToast('Publicação aprovada e movida para o portal principal!', 'success');
+    function openEditor(id = "") {
+      const p = state.posts.find(x => x.id === id);
+      document.getElementById("editorTitle").textContent = p ? "Editar Publicação" : "Nova Publicação";
+      document.getElementById("postId").value = p ? p.id : "";
+      document.getElementById("postTitle").value = p ? p.title : "";
+      document.getElementById("postSummary").value = p ? p.summary : "";
+      document.getElementById("postCategory").value = p ? p.category : "Artigos e Análises";
+      document.getElementById("postFormat").value = p ? p.format : "Texto completo";
+      document.getElementById("postAuthor").value = p ? (p.author || "") : "Conselho Editorial";
+      document.getElementById("postDate").value = p ? (p.date || "").slice(0, 10) : new Date().toISOString().slice(0, 10);
+      document.getElementById("postImage").value = p ? (p.image || "") : "";
+      document.getElementById("postUrl").value = p ? (p.url || "") : "";
+      document.getElementById("postContent").value = p ? (p.content || "") : "";
+      document.getElementById("editorModal").classList.add("open");
     }
 
-    function movePendingToApprovable(id) {
-      const state = loadRadarState();
-      const item = state.pendentes.find((r) => r.id === id);
-      if (!item) return;
-      state.pendentes = state.pendentes.filter((r) => r.id !== id);
-      state.aprovaveis.unshift({ ...item, score: Math.max(item.score || 0, 1) });
-      saveRadarState(state);
-      renderCurrentView();
-      showToast('Item movido para a fila de Aprováveis!', 'success');
-    }
-
-    function discardRadarItem(listName, id) {
-      const state = loadRadarState();
-      state[listName] = (state[listName] || []).filter((r) => r.id !== id);
-      saveRadarState(state);
-      renderCurrentView();
-      showToast('Item descartado da fila de curadoria.', 'info');
-    }
-
-    function restoreSampleRadar() {
-      saveRadarState({
-        atualizado_em: new Date().toISOString(),
-        aprovaveis: [...DEFAULT_RADAR_DATA.aprovaveis],
-        pendentes: [...DEFAULT_RADAR_DATA.pendentes]
-      });
-      renderCurrentView();
-      showToast('Exemplos de feeds públicos recarregados.', 'info');
-    }
-
-    // Leitor modal
-    function openReaderModal(id) {
-      const post = loadPosts().find((p) => p.id === id);
-      if (!post) return;
-
-      document.getElementById('reader-meta-top').innerHTML = `
-        <span class="font-semibold px-2.5 py-0.5 rounded-full border ${getCategoryBadgeClasses(post.category)}">${escapeHTML(post.category)}</span>
-        <span class="text-chumbo-600">${post.type === 'link' ? 'Link externo curado' : 'Texto completo'}</span>
-      `;
-      document.getElementById('reader-title').textContent = post.title;
-      document.getElementById('reader-author-date').innerHTML = `
-        <span><strong>Fonte / Autor:</strong> ${escapeHTML(post.author)}</span>
-        <span><strong>Data:</strong> ${formatDateBR(post.date)}</span>
-      `;
-      document.getElementById('reader-summary').textContent = post.summary;
-      document.getElementById('reader-content').textContent = post.content || 'Sem texto complementar.';
-
-      const extBox = document.getElementById('reader-external-box');
-      const extLink = document.getElementById('reader-external-link');
-      if (post.url) {
-        extBox.classList.remove('hidden');
-        extLink.href = post.url;
-      } else {
-        extBox.classList.add('hidden');
-      }
-
-      document.getElementById('reader-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeReaderModal() {
-      document.getElementById('reader-modal').classList.add('hidden');
-    }
-
-    // Painel de Publicação (Criar/Editar)
-    function toggleUrlRequirement() {
-      const type = document.getElementById('post-type').value;
-      const hint = document.getElementById('url-hint');
-      const urlInput = document.getElementById('post-url');
-      if (type === 'link') {
-        hint.textContent = '(recomendado)';
-        urlInput.required = false;
-      } else {
-        hint.textContent = '(opcional)';
-        urlInput.required = false;
-      }
-    }
-
-    function openEditorModal(id = null) {
-      const form = document.getElementById('post-form');
-      form.reset();
-      document.getElementById('post-id').value = '';
-
-      if (id) {
-        const post = loadPosts().find((p) => p.id === id);
-        if (!post) return;
-        document.getElementById('editor-modal-title').textContent = 'Editar Publicação';
-        document.getElementById('post-id').value = post.id;
-        document.getElementById('post-title').value = post.title;
-        document.getElementById('post-category').value = post.category;
-        document.getElementById('post-type').value = post.type;
-        document.getElementById('post-author').value = post.author;
-        document.getElementById('post-url').value = post.url || '';
-        document.getElementById('post-summary').value = post.summary;
-        document.getElementById('post-content').value = post.content || '';
-      } else {
-        document.getElementById('editor-modal-title').textContent = 'Nova Publicação';
-      }
-
-      toggleUrlRequirement();
-      document.getElementById('editor-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeEditorModal() {
-      document.getElementById('editor-modal').classList.add('hidden');
-    }
-
-    function handleSavePost(event) {
-      event.preventDefault();
-      const id = document.getElementById('post-id').value;
-      const title = document.getElementById('post-title').value.trim();
-      const category = document.getElementById('post-category').value;
-      const type = document.getElementById('post-type').value;
-      const author = document.getElementById('post-author').value.trim();
-      const url = document.getElementById('post-url').value.trim();
-      const summary = document.getElementById('post-summary').value.trim();
-      const content = document.getElementById('post-content').value.trim();
-
-      const posts = loadPosts();
-      if (id) {
-        const idx = posts.findIndex((p) => p.id === id);
-        if (idx !== -1) {
-          posts[idx] = { ...posts[idx], title, category, type, author, url, summary, content };
-          savePosts(posts);
-          showToast('Publicação atualizada com sucesso!', 'success');
-        }
-      } else {
-        posts.unshift({
-          id: 'post-' + Date.now(),
-          title,
-          category,
-          type,
-          author,
-          url,
-          summary,
-          content,
-          date: new Date().toISOString().split('T')[0],
-        });
-        savePosts(posts);
-        showToast('Nova publicação salva no portal!', 'success');
-      }
-
-      closeEditorModal();
-      renderCurrentView();
-    }
-
-    // Exclusão com modal customizado
-    function requestDelete(id) {
-      postToDeleteId = id;
-      document.getElementById('delete-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeDeleteModal() {
-      postToDeleteId = null;
-      document.getElementById('delete-modal').classList.add('hidden');
-    }
-
-    document.getElementById('confirm-delete-btn').addEventListener('click', () => {
-      if (!postToDeleteId) return;
-      const posts = loadPosts().filter((p) => p.id !== postToDeleteId);
-      savePosts(posts);
-      closeDeleteModal();
-      renderCurrentView();
-      showToast('Publicação excluída.', 'info');
-    });
-
-    // Exportar / Importar Backup JSON
-    function exportDataJSON() {
-      const payload = {
-        portal: 'Sementes da luta sindical',
-        exportedAt: new Date().toISOString(),
-        posts: loadPosts(),
-        radar: loadRadarState(),
+    function savePost(ev) {
+      ev.preventDefault();
+      const id = document.getElementById("postId").value || ("post-" + Date.now());
+      const obj = {
+        id,
+        title: document.getElementById("postTitle").value.trim(),
+        summary: document.getElementById("postSummary").value.trim(),
+        category: document.getElementById("postCategory").value,
+        format: document.getElementById("postFormat").value,
+        author: document.getElementById("postAuthor").value.trim(),
+        date: document.getElementById("postDate").value,
+        image: document.getElementById("postImage").value.trim(),
+        url: document.getElementById("postUrl").value.trim(),
+        content: document.getElementById("postContent").value
       };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `sementes-luta-sindical-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON baixado com sucesso!', 'success');
+      const idx = state.posts.findIndex(x => x.id === id);
+      if (idx >= 0) state.posts[idx] = obj;
+      else state.posts.unshift(obj);
+      saveState();
+      closeModal("editorModal");
+      render();
     }
 
-    function importDataJSON(event) {
-      const file = event.target.files[0];
+    function deletePost(id) {
+      if (!confirm("Deseja excluir esta publicação?")) return;
+      state.posts = state.posts.filter(x => x.id !== id);
+      saveState();
+      render();
+    }
+
+    function approveRadarItem(bucket, idx) {
+      const item = state.radar[bucket][idx];
+      if (!item) return;
+      state.posts.unshift({
+        id: "radar-" + Date.now(),
+        title: item.titulo,
+        summary: item.resumo || "",
+        category: item.categoria_sugerida || "Notícias e Reportagens",
+        format: "Link externo",
+        author: item.fonte || "Fonte externa",
+        date: (item.data || new Date().toISOString()).slice(0, 10),
+        image: "",
+        url: item.url || "",
+        content: ""
+      });
+      state.radar[bucket].splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function moveToAprovaveis(idx) {
+      const [item] = state.radar.pendentes.splice(idx, 1);
+      if (item) state.radar.aprovaveis.unshift(item);
+      saveState();
+      render();
+    }
+
+    function discardRadarItem(bucket, idx) {
+      state.radar[bucket].splice(idx, 1);
+      saveState();
+      render();
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ posts: state.posts, radar: state.radar }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sementes-backup.json";
+      a.click();
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = () => {
         try {
-          const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.posts)) {
-            savePosts(data.posts);
-          }
-          if (data.radar && (Array.isArray(data.radar.aprovaveis) || Array.isArray(data.radar.pendentes))) {
-            saveRadarState({
-              atualizado_em: data.radar.atualizado_em || new Date().toISOString(),
-              aprovaveis: data.radar.aprovaveis || [],
-              pendentes: data.radar.pendentes || []
-            });
-          }
-          renderCurrentView();
-          showToast('Backup importado com sucesso!', 'success');
-        } catch (err) {
-          showToast('Arquivo JSON inválido. Verifique o backup selecionado.', 'error');
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.posts)) state.posts = data.posts;
+          if (data.radar) state.radar = data.radar;
+          saveState();
+          render();
+          alert("Backup restaurado com sucesso!");
+        } catch {
+          alert("Erro ao ler o arquivo JSON.");
         }
       };
       reader.readAsText(file);
-      event.target.value = '';
     }
 
-    // Toasts de confirmação
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        success: 'bg-oliva-800 text-white border-oliva-700',
-        error: 'bg-vermelho-800 text-white border-vermelho-700',
-        info: 'bg-chumbo-900 text-white border-chumbo-700',
-      };
-      toast.className = `toast-enter px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center gap-2 ${styles[type] || styles.info}`;
-      toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.remove();
-      }, 3200);
-    }
-
-    // Inicialização ao carregar a página
-    window.addEventListener('DOMContentLoaded', () => {
-      const dateEl = document.getElementById('current-date');
-      if (dateEl) {
-        dateEl.textContent = new Date().toLocaleDateString('pt-BR', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        });
-      }
-      updateRadarBadge();
-      navigateTo('inicio');
-      fetchRadarJSON(false);
-      lucide.createIcons();
+    document.getElementById("todayLabel").textContent = new Date().toLocaleDateString("pt-BR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
     });
+
+    render();
+    loadRadarJson(false);
   </script>
 </body>
 </html>
