@@ -26,7 +26,6 @@
       line-height: 1.65;
     }
 
-    /* Topbar fina de contatos */
     .topbar {
       background: var(--primary);
       color: #e2e8f0;
@@ -36,14 +35,9 @@
       justify-content: flex-end;
       gap: 1rem;
     }
-    .topbar a {
-      color: #e2e8f0;
-      text-decoration: none;
-      opacity: 0.85;
-    }
+    .topbar a { color: #e2e8f0; text-decoration: none; opacity: 0.85; }
     .topbar a:hover { opacity: 1; text-decoration: underline; }
 
-    /* Cabeçalho principal */
     .site-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -56,14 +50,8 @@
       align-items: center;
       gap: 1rem;
     }
-    .logo-link {
-      display: inline-flex;
-      line-height: 0;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
+    .logo-link { display: inline-flex; line-height: 0; text-decoration: none; flex-shrink: 0; }
 
-    /* Banner do título com 4 fotos em efeito cartas de baralho */
     .title-banner {
       position: relative;
       flex: 1;
@@ -98,13 +86,7 @@
     .deck-card.c2 { left: 26%; transform: rotate(4deg) translateY(-4px); z-index: 2; }
     .deck-card.c3 { right: 26%; transform: rotate(-5deg) translateY(5px); z-index: 3; }
     .deck-card.c4 { right: 4%; transform: rotate(6deg) translateY(-5px); z-index: 4; }
-
-    .title-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      z-index: 5;
-    }
+    .title-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 5; }
     .site-title {
       position: relative;
       z-index: 6;
@@ -117,7 +99,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
-    /* 7 Abas fixas */
     .tema-nav {
       background: #f1f5f9;
       border-top: 1px solid var(--border);
@@ -145,18 +126,10 @@
       transition: color 0.15s ease, border-color 0.15s ease;
     }
     .tema-nav button:hover { color: var(--primary); }
-    .tema-nav button.ativo {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
+    .tema-nav button.ativo { color: var(--accent); border-bottom-color: var(--accent); }
 
-    main {
-      max-width: 960px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-    }
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
 
-    /* Arco gráfico circular minimalista (Radar Sindical) */
     .radar-widget {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -173,84 +146,24 @@
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    .radar-header h3 {
-      margin: 0;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--primary);
-    }
-    .radar-badge {
-      font-size: 0.74rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-    }
-    .radar-body {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 1.25rem;
-      align-items: center;
-    }
-    .radar-arc-wrap {
-      width: 100%;
-      max-width: 280px;
-      display: flex;
-      justify-content: center;
-    }
+    .radar-header h3 { margin: 0; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .radar-badge { font-size: 0.74rem; color: var(--muted); background: #f1f5f9; padding: 0.15rem 0.55rem; border-radius: 999px; }
+    .radar-body { display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; align-items: center; }
+    .radar-arc-wrap { width: 100%; max-width: 280px; display: flex; justify-content: center; }
     .radar-node { cursor: pointer; }
     .radar-node circle { transition: fill 0.15s ease, stroke 0.15s ease; }
-    .radar-info {
-      width: 100%;
-      border-left: 2px solid var(--border);
-      padding-left: 1.25rem;
-    }
-    .radar-fonte {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-    }
-    .radar-titulo {
-      margin: 0 0 0.45rem 0;
-      font-size: 1.05rem;
-      line-height: 1.35;
-      color: var(--primary);
-    }
-    .radar-resumo {
-      margin: 0 0 0.7rem 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .radar-link {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 1px;
-    }
+    .radar-info { width: 100%; border-left: 2px solid var(--border); padding-left: 1.25rem; }
+    .radar-fonte { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+    .radar-titulo { margin: 0 0 0.45rem 0; font-size: 1.05rem; line-height: 1.35; color: var(--primary); }
+    .radar-resumo { margin: 0 0 0.7rem 0; font-size: 0.88rem; color: var(--muted); }
+    .radar-link { font-size: 0.84rem; font-weight: 600; color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
     .radar-link:hover { color: var(--accent); }
 
-    /* Feed */
-    .feed-header {
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .feed-header { margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
     .feed-header h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
     .feed-header span { font-size: 0.85rem; color: var(--muted); }
 
-    .grid-artigos {
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
+    .grid-artigos { display: flex; flex-direction: column; gap: 1.15rem; }
     .card-artigo {
       position: relative;
       background: var(--surface);
@@ -278,126 +191,48 @@
       justify-content: center;
       padding: 0;
     }
-    .btn-share:hover {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .btn-share:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
-    .chapeu {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
+    .chapeu { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.35rem; }
     .card-artigo h3 { margin: 0 0 0.45rem 0; font-size: 1.2rem; line-height: 1.3; }
     .card-artigo h3 a { color: var(--primary); text-decoration: none; }
     .card-artigo h3 a:hover { color: var(--accent); text-decoration: underline; }
-    .card-artigo p { margin: 0 0 0.65rem 0; font-size: 0.95rem; color: var(--muted); }
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.8rem;
-      color: #64748b;
+    .card-artigo p {
+      margin: 0 0 0.65rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .tag {
-      background: #f1f5f9;
-      color: #334155;
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.74rem;
-    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: #64748b; }
+    .tag { background: #f1f5f9; color: #334155; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.74rem; }
 
-    .paginacao {
-      margin-top: 1.5rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-    }
-    .btn-pag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .paginacao { margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 1rem; }
+    .btn-pag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
     .btn-pag:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
     .btn-pag:disabled { opacity: 0.4; cursor: not-allowed; }
     .pag-info { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
 
-    .vazio {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      text-align: center;
-      color: var(--muted);
-    }
+    .vazio { background: var(--surface); border: 1px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center; color: var(--muted); }
 
-    .secao-info {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
+    .secao-info { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
     .secao-info h2 { margin: 0 0 0.75rem 0; font-size: 1.45rem; color: var(--primary); }
     .secao-info p.sub { margin: 0 0 1.5rem 0; color: var(--muted); font-size: 0.98rem; }
     .form-grid { display: flex; flex-direction: column; gap: 0.9rem; }
     .field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px;
-      font-size: 0.94rem; font-family: inherit; background: #fff;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.94rem; font-family: inherit; background: #fff; }
     .field textarea { min-height: 140px; resize: vertical; }
-    .btn-enviar {
-      align-self: flex-start; background: var(--accent); color: #fff; border: none;
-      border-radius: 6px; padding: 0.65rem 1.35rem; font-size: 0.92rem; font-weight: 700; cursor: pointer;
-    }
+    .btn-enviar { align-self: flex-start; background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.65rem 1.35rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
     .btn-enviar:hover { background: var(--accent-hover); }
     .aviso-form { margin-top: 0.75rem; font-size: 0.8rem; color: #64748b; }
 
-    .toast-share {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: var(--primary);
-      color: #fff;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 999;
-    }
+    .toast-share { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--primary); color: #fff; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 999; }
     .toast-share.show { opacity: 1; }
-
     .hidden { display: none !important; }
 
-    footer {
-      max-width: 1024px;
-      margin: 2.5rem auto 1.5rem auto;
-      padding: 1rem 1.25rem;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #64748b;
-      border-top: 1px solid var(--border);
-    }
+    footer { max-width: 1024px; margin: 2.5rem auto 1.5rem auto; padding: 1rem 1.25rem; text-align: center; font-size: 0.82rem; color: #64748b; border-top: 1px solid var(--border); }
 
     @media (max-width: 720px) {
       .radar-body { grid-template-columns: 1fr; justify-items: center; }
@@ -457,7 +292,6 @@
 
   <main>
     <section id="view-feed">
-      <!-- Arco gráfico circular minimalista (somente na página Principal) -->
       <section id="radar-container" class="radar-widget" aria-label="Radar de Notícias Sindicais">
         <div class="radar-header">
           <h3>Radar Sindical — Destaques Selecionados</h3>
@@ -481,26 +315,9 @@
         <span id="feed-contagem"></span>
       </div>
 
-      <div id="lista-artigos" class="grid-artigos">
-        <!-- PUBLICAR NOVOS CARDS AQUI (cole o card gerado pelo publicador.html logo abaixo desta linha) -->
-        <article class="card-artigo" data-tema="greves" data-principal="true" data-origem="publicador" data-datetime="2026-12-28T21:23">
-  <button type="button" class="btn-share" title="Compartilhar publicação" aria-label="Compartilhar publicação">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-  </button>
-  <span class="chapeu">Greves & Mobilização</span>
-  <h3><a href="funcef-sem-desconto-em-folha.html">FUNCEF SEM DESCONTO EM FOLHA: O RISCO SILENCIOSO QUE AMEAÇA A APOSENTADORIA E APROFUNDA O SUFOCO DE TRABALHADORAS E TRABALHADORES DA CAIXA</a></h3>
-  <p>Com R$ 31,18 milhões em contribuições não recolhidas até novembro de 2026, a mudança na ordem dos descontos em folha, feita pela CAIXA sem aviso prévio, segundo a CONTEC, expõe a categoria ao risco de cancelamento do plano e perdas financeiras. É hora de cobrar responsabilidade da CAIXA e construir mobilização coletiva.</p>
-  <div class="card-meta">
-    <span>28 de dezembro de 2026 • 21:23</span>
-    <span class="tag">#FUNCEF</span>
-    <span class="tag">#CAIXA</span>
-    <span class="tag">#CONCLAT</span>
-    <span class="tag">#Saúde CAIXA</span>
-  </div>
-</article>
-      </div>
+      <div id="lista-artigos" class="grid-artigos"></div>
 
-      <div id="feed-vazio" class="vazio">
+      <div id="feed-vazio" class="vazio hidden">
         Ainda não há publicações cadastradas nesta seção. Em breve, novos textos por aqui.
       </div>
 
@@ -651,6 +468,7 @@
     const POR_PAGINA = 5;
     let abaAtual = 'principal';
     let paginaAtual = 1;
+    let todosArtigos = [];
 
     const botoes = document.querySelectorAll('.tema-nav button');
     const viewFeed = document.getElementById('view-feed');
@@ -674,20 +492,31 @@
       analise: 'Análise & Política'
     };
 
-    function obterCardsOrdenados() {
-      const cards = Array.from(listaArtigos.querySelectorAll('.card-artigo'));
-      cards.sort((a, b) => new Date(b.dataset.datetime || 0).getTime() - new Date(a.dataset.datetime || 0).getTime());
-      cards.forEach(c => listaArtigos.appendChild(c));
-      return cards;
+    function criarCardHTML(a) {
+      const tagsHtml = Array.isArray(a.tags) ? a.tags.map(t => `<span class="tag">${t}</span>`).join('') : '';
+      return `
+        <article class="card-artigo">
+          <button type="button" class="btn-share" data-url="${a.url}" data-titulo="${(a.titulo || '').replace(/"/g, '&quot;')}" title="Compartilhar publicação" aria-label="Compartilhar publicação">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <span class="chapeu">${a.chapeu || 'Artigo'}</span>
+          <h3><a href="${a.url}">${a.titulo}</a></h3>
+          <p>${a.resumo || ''}</p>
+          <div class="card-meta">
+            <span>${a.data_exibicao || ''}</span>
+            ${tagsHtml}
+          </div>
+        </article>
+      `;
     }
 
     function renderizarFeed() {
-      const todos = obterCardsOrdenados();
-      const filtrados = todos.filter(card => {
+      const ordenados = [...todosArtigos].sort((a, b) => new Date(b.datetime || 0).getTime() - new Date(a.datetime || 0).getTime());
+      const filtrados = ordenados.filter(a => {
         if (abaAtual === 'principal') {
-          return card.dataset.principal === 'true' && (card.dataset.origem || 'publicador') === 'publicador';
+          return a.principal === true && (a.origem || 'publicador') === 'publicador';
         }
-        return card.dataset.tema === abaAtual;
+        return a.tema === abaAtual;
       });
 
       const total = filtrados.length;
@@ -695,9 +524,9 @@
       if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
 
       const inicio = (paginaAtual - 1) * POR_PAGINA;
-      todos.forEach(c => c.classList.add('hidden'));
-      filtrados.slice(inicio, inicio + POR_PAGINA).forEach(c => c.classList.remove('hidden'));
+      const paginaItens = filtrados.slice(inicio, inicio + POR_PAGINA);
 
+      listaArtigos.innerHTML = paginaItens.map(criarCardHTML).join('');
       feedContagem.textContent = total === 1 ? '1 publicação' : `${total} publicações`;
       feedVazio.classList.toggle('hidden', total > 0);
 
@@ -744,11 +573,8 @@
     listaArtigos.addEventListener('click', (e) => {
       const btn = e.target.closest('.btn-share');
       if (!btn) return;
-      const card = btn.closest('.card-artigo');
-      const linkEl = card.querySelector('h3 a');
-      const url = linkEl ? new URL(linkEl.getAttribute('href'), window.location.href).href : window.location.href;
-      const titulo = linkEl ? linkEl.textContent.trim() : document.title;
-
+      const url = new URL(btn.dataset.url, window.location.href).href;
+      const titulo = btn.dataset.titulo || document.title;
       if (navigator.share) {
         navigator.share({ title: titulo, url }).catch(() => {});
       } else if (navigator.clipboard) {
@@ -756,9 +582,20 @@
       }
     });
 
+    async function carregarArtigos() {
+      try {
+        const res = await fetch('artigos.json?v=' + Date.now());
+        if (!res.ok) throw new Error('Falha ao carregar artigos.json');
+        todosArtigos = await res.json();
+      } catch (e) {
+        todosArtigos = [];
+      }
+      const params = new URLSearchParams(window.location.search);
+      abrirAba(params.get('aba') || 'principal');
+    }
+
     renderizarArcoRadar();
-    const params = new URLSearchParams(window.location.search);
-    abrirAba(params.get('aba') || 'principal');
+    carregarArtigos();
   </script>
 </body>
 </html>
