@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A CRISE DO BRB: Considerações de um trabalhador da Caixa com apenas um singelo ponto de vista — Sementes da Luta Sindical</title>
+  <style>
+    :root { --bg:#f8fafc; --surface:#fff; --text:#1e293b; --muted:#475569; --border:#e2e8f0; --primary:#0f172a; --accent:#991b1b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.75; }
+    .topbar { background:var(--primary); color:#e2e8f0; font-size:0.78rem; padding:0.32rem 1rem; display:flex; justify-content:flex-end; gap:1rem; }
+    .topbar a { color:#e2e8f0; text-decoration:none; opacity:0.85; }
+    .site-header { background:var(--surface); border-bottom:1px solid var(--border); }
+    .header-inner { max-width:1024px; margin:0 auto; padding:0.9rem 1.25rem; display:flex; align-items:center; gap:0.9rem; }
+    .logo-link { display:inline-flex; line-height:0; }
+    .site-title { margin:0; font-size:1.35rem; color:var(--primary); line-height:1.2; }
+    .tema-nav { background:#f1f5f9; border-top:1px solid var(--border); overflow-x:auto; }
+    .tema-nav-inner { max-width:1024px; margin:0 auto; padding:0 1rem; display:flex; gap:0.15rem; white-space:nowrap; }
+    .tema-nav a { display:inline-block; padding:0.65rem 0.8rem; font-size:0.86rem; font-weight:600; color:var(--muted); text-decoration:none; border-bottom:3px solid transparent; }
+    .tema-nav a.ativo { color:var(--accent); border-bottom-color:var(--accent); }
+    .artigo-container { position:relative; max-width:780px; margin:2rem auto; padding:2.25rem 2rem; background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+    .btn-share { position:absolute; top:1.1rem; right:1.1rem; width:30px; height:30px; border-radius:6px; border:1px solid var(--border); background:#f8fafc; color:var(--muted); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+    .btn-share:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .chapeu { display:inline-block; font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:0.5rem; }
+    .artigo-container h1 { font-size:1.8rem; line-height:1.25; color:var(--primary); margin:0 2rem 0.85rem 0; }
+    .linha-fina { font-size:1.05rem; color:var(--muted); font-style:italic; margin:0 0 0.85rem 0; }
+    .meta { font-size:0.88rem; color:var(--muted); margin:0 0 1.5rem 0; padding-bottom:1.1rem; border-bottom:2px solid var(--border); display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; }
+    .tag { background:#f1f5f9; color:#334155; padding:0.12rem 0.45rem; border-radius:4px; font-weight:600; font-size:0.76rem; }
+    .artigo-container h2 { font-size:1.2rem; color:var(--primary); margin:1.75rem 0 0.65rem 0; }
+    .artigo-container p { margin:0 0 1.1rem 0; text-align:justify; }
+    .referencias { margin-top:2rem; padding-top:1.2rem; border-top:2px solid var(--border); }
+    .referencias p { font-size:0.88rem; color:var(--muted); text-align:left; margin-bottom:0.55rem; }
+    footer { max-width:1024px; margin:2rem auto; padding:1rem; text-align:center; font-size:0.82rem; color:#64748b; }
+  </style>
+</head>
+<body>
+  <div class="topbar"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp</a><a href="#">E-mail</a></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="Voltar para a página inicial">
+        <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="60" height="60" rx="12" fill="#991b1b"/><text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff" letter-spacing="-1">SL</text><circle cx="50" cy="14" r="5" fill="#22c55e"/></svg>
+      </a>
+      <h1 class="site-title">Sementes da Luta Sindical</h1>
+    </div>
+    <nav class="tema-nav" aria-label="Menu principal"><div class="tema-nav-inner"><a href="index.html?aba=principal">Principal</a>
+        <a href="index.html?aba=greves" class="ativo">Greves & Mobilização</a>
+        <a href="index.html?aba=cultura">Cultura e Movimentos Populares</a>
+        <a href="index.html?aba=analise">Análise & Política</a>
+        <a href="index.html?aba=lugar-de-fala">Lugar de Fala</a>
+        <a href="index.html?aba=fale-conosco">Fale Conosco</a>
+        <a href="index.html?aba=sobre">Sobre nós</a></div></nav>
+  </header>
+  <main>
+    <article class="artigo-container">
+      <button type="button" class="btn-share" title="Compartilhar publicação" aria-label="Compartilhar publicação" onclick="if(navigator.share){navigator.share({title:document.title,url:location.href});}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('Link copiado!'));}">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+      <span class="chapeu">Greves & Mobilização</span>
+      <h1>A CRISE DO BRB: Considerações de um trabalhador da Caixa com apenas um singelo ponto de vista</h1>
+      <p class="linha-fina">O movimento sindical, a burguesia, Daniel Vorcaro e suas esbórnias: a soma das contradições em que está mergulhada a classe trabalhadora não pode ofuscar a extravagante e irresponsável luxúria das elites deste país. No fim das contas, porém, é sempre a classe trabalhadora quem paga a conta.</p>
+      <div class="meta"><strong>Trabalhador da Caixa (autor não identificado para evitar perseguições)</strong> • <span>28 de dezembro de 2026 • 23:05</span> <span class="tag">#BRB</span>
+    <span class="tag">#CAIXA</span>
+    <span class="tag">#Saúde CAIXA</span>
+    <span class="tag">#Banco Master</span>
+    <span class="tag">#CONCLAT</span></div>
+      <p><em>Obs.: o autor não será identificado para evitar perseguições.</em></p>
+      <p>Eu respeito e muito a escolha do sindicato na luta para salvar o BRB como banco público. É preciso separar a instituição de quem a colocou nessa situação: defender o banco significa defender empregos, os trabalhadores do Distrito Federal e o papel estratégico dos bancos regionais inclusive na execução de programas sociais do GDF, operacionalizados via BRB Social e gdfsocial.brb.com.br, que sustentam a maior rede proporcional de proteção social do Brasil [3].</p>
+      <p>Em que pesem minhas diferenças metodológicas com a diretoria, o Sindicato dos Bancários de Brasília (SEEB-DF) demonstra a lucidez sindical e política que uma direção coerente precisa ter. O histórico fala por si: embora a Auditoria Cidadã da Dívida [16] venha denunciando há muitos anos o mecanismo perverso dos juros absurdos no Brasil, dentro da categoria bancária foi o SEEB-DF quem assumiu o pioneirismo dessa bandeira, inclusive organizando atos e mobilizações diretamente na porta do Banco Central (BACEN) [17], além de ter sido pioneiro na definição e no combate ao assédio moral, entre tantas outras lutas fundamentais da categoria.</p>
+      <p>Não à toa, o sindicato vem agindo desde antes de a crise explodir [1]. Desde o fim de 2024 (novembro e dezembro), a entidade já levava alertas à CVM e ao Banco Central sobre a gestão do banco; em 2025, foi a primeira a denunciar nacionalmente e a atuar contra a compra do Banco Master; e, em 2026, garantiu proteção de empregos no Acordo Coletivo de Trabalho (ACT) e entregou um plano técnico ao governo federal e à própria presidência da Caixa para segregar os ativos problemáticos. Manteve coerência em meio a escolhas muito difíceis, ainda mais em um cenário em que o caso GDF-Master virou pivô da polarização política e impactou diretamente as eleições.</p>
+      <h2>A correlação de forças, as contradições internas e o papel do sindicato</h2>
+      <p>É preciso também olhar para dentro com honestidade. Não faltam contradições estruturais na definição política da luta da categoria: a falta de um horizonte claro de reestruturação salarial — em um setor em que a evolução dos salários está longe de acompanhar os lucros exorbitantes dos bancos —, a dificuldade em recompor perdas intergeracionais que achatam os novos entrantes e a ausência de comitês de base efetivos para mobilizar os trabalhadores nas campanhas salariais. Tudo isso motiva críticas legítimas, que não podem ser varridas para debaixo do tapete.</p>
+      <p>Ainda assim, não dá para fazer essa análise fora da realidade concreta: a correlação de forças nas últimas duas décadas mudou profundamente, e as organizações da classe trabalhadora entraram em uma posição defensiva diante da ofensiva do grande capital. Reconhecer esse recuo histórico não significa capitular nem aceitar tudo sem questionar — significa entender o terreno em que a luta acontece.</p>
+      <p>É exatamente aí que o caso do BRB ganha uma dimensão maior. Quando um sindicato segura a linha na defesa de um banco público regional, mesmo em um ambiente adverso e sob fogo cruzado, ele não está apenas negociando a sobrevivência imediata de postos de trabalho: está defendendo o único freio real à concentração financeira no Brasil. Sem bancos públicos fortes, o crédito fica inteiramente refém do cartel dos grandes bancos privados — responsáveis por colocar o país na 1ª posição mundial no ranking de spread bancário do Fundo Monetário Internacional (FMI) [7], com 32,5 pontos percentuais em 2024 (quase o dobro do segundo colocado, o Quirguistão, com 18,1 p.p.). Mesmo na comparação histórica com pares emergentes feita pelo IBRE/FGV [8], o Brasil se isola no topo: nos últimos 25 anos, o spread oscilou entre 20 e 45 p.p., contra 3 a 5 p.p. na África do Sul e 3 a 9 p.p. no México. E, no recorte mensal do Banco Central compilado pelo Observatório BR [9], o spread bancário médio nas concessões atingiu 22,15 p.p. em outubro de 2026 (com taxa média para pessoas físicas em 32,9% ao ano), sugando renda da população, sufocando pequenos produtores e transformando o juro em um mecanismo permanente de transferência de riqueza da base para o topo. Manter posição nessa trincheira é vital.</p>
+      <h2>A lição da história: do crash americano de 1929 ao colapso orquestrado dos bancos brasileiros, culminando na privatização de um dos maiores bancos públicos regionais do país — o Banespa</h2>
+      <p>Bancos regionais têm papel decisivo na distribuição de renda e no fomento a pequenos produtores, servindo de contrapeso aos grandes grupos privados. Quando o sistema financeiro concentra risco e perde lastro, o tombo é sistêmico — o crash de 1929 e a Grande Depressão nos EUA [15], com desemprego em massa chegando à casa dos 27% no país e queda de cerca de 15% do PIB mundial entre 1929 e 1932, mostram o tamanho da conta.</p>
+      <p>Sei do peso dessa defesa por história própria: meu pai foi bancário do Banespa nos anos 1980 e 1990. O que se viu naquele período não foi obra do acaso nem consequência isolada de um único programa técnico: foi uma política neoliberal irresponsável de desmonte das empresas estatais, conduzida em sintonia por dois governos do PSDB — o governo federal da época, de Fernando Henrique Cardoso (FHC), e o governo de São Paulo, então comandado por Mário Covas. Após o choque do Plano Real e a intervenção federal (RAET) de dezembro de 1994, a reestruturação dos bancos privados via PROER [10] e o saneamento e a federalização de bancos estaduais via PROES [11] abriram caminho para o leilão do próprio Banespa em 20 de novembro de 2000 [12].</p>
+      <p>Aquele ciclo não derrubou apenas o Banespa — promoveu uma devastação sem precedentes nos bancos públicos regionais em todo o país, custando milhares de demissões em massa e destruindo carreiras inteiras no setor bancário. Ao todo, mais de 20 bancos estaduais foram privatizados, federalizados, liquidados ou transformados em agências de fomento, restando hoje apenas cinco bancos comerciais estaduais sob controle público (Banrisul, BRB, Banpará, Banese e Banestes):</p>
+      <p><strong>Privatizados ou incorporados por bancos privados/federais (12):</strong> Banerj (RJ, 1997), Credireal (MG, 1997), Bemge (MG, 1998), Bandepe (PE, 1998), Baneb (BA, 1999), Banestado (PR, 2000), Banespa (SP, 2000), Paraiban (PB, 2001) e BEG (GO, 2001), além dos federalizados e depois incorporados/vendidos BEA (AM, 2002), BEC (CE, 2005) e Besc (SC, 2008).</p>
+      <p><strong>Liquidados ou extintos:</strong> bancos estaduais como o Bemat (MT), Banacre (AC), Banap (AP), Baneron (RO), Produban (AL), Beron (RO) e o Banco do Estado do Rio Grande do Norte (Bandern), além da liquidação ou incorporação de dezenas de instituições privadas no período.</p>
+      <p>Como denunciam há décadas as entidades representativas dos trabalhadores — entre elas a Afubesp [13], o Sindicato dos Bancários de São Paulo [6] e o Sindicato dos Bancários do Rio [14] —, a crise dos bancos estaduais e a entrega do Banespa ao Santander vieram acompanhadas de milhares de demissões, da perda de garantias históricas, de um corte brutal no quadro do próprio Banespa (que caiu de mais de 37 mil bancários para cerca de 5 mil após a venda) e de ataques diretos ao plano de saúde (Cabesp) e ao fundo de previdência (Banesprev), com alto custo social e perda de capilaridade local.</p>
+      <h2>O tamanho do rombo do caso Master</h2>
+      <p>E é justamente por defender o patrimônio público que não se pode apagar a responsabilidade de quem causou o estrago. Segundo investigações da Polícia Federal e do Ministério Público Federal, o BRB injetou cerca de R$ 16,7 bilhões no Banco Master — sendo R$ 12,2 bilhões em operações sob suspeita de fraude envolvendo carteiras de crédito sem lastro — em um arranjo que tinha apoio político do GDF.</p>
+      <p>O colapso do Master vai muito além de Brasília: estima-se uma conta na casa dos R$ 50 bilhões para o FGC e cerca de R$ 1,8 bilhão aplicado em Letras Financeiras sem garantia por 18 fundos de previdência de estados e municípios, ameaçando as aposentadorias de servidores públicos locais.</p>
+      <h2>O respiro no BRB, o papel histórico da Caixa e a contradição no Saúde Caixa</h2>
+      <p>A solução anunciada agora [2] — reorganizando o patrimônio do banco, segregando cerca de R$ 24 bilhões em depósitos judiciais e os passivos ligados ao Master para administração do GDF, e mantendo o BRB público e distrital, com a Caixa atuando na estruturação sem assumir o controle — é um respiro necessário para os trabalhadores.</p>
+      <p>E não se trata de qualquer instituição entrando nessa operação: estamos falando da Caixa Econômica Federal, o maior banco público da América Latina — instituição com papel histórico insubstituível no desenvolvimento do país, na habitação popular, no FGTS, no pagamento do Bolsa Família, na operação do FIES e de outros programas estruturantes de inclusão financeira. Durante a pandemia global de Covid-19, foi a Caixa e o suor de seus empregados que construiu e operacionalizou o Auxílio Emergencial em tempo recorde, garantindo alguma sobrevida financeira para milhões de famílias desempregadas diante do impacto brutal da crise.</p>
+      <p>É justamente pelo tamanho dessa responsabilidade histórica que um ponto sensível escancara a contradição: do meu ponto de vista, a Caixa negligencia a gestão financeira do Saúde Caixa, deixando de demonstrar a preocupação necessária com os seus próprios empregados — justamente quem sustenta no dia a dia o papel social e de inclusão financeira do banco para o povo brasileiro. O plano fechou 2025 com R$ 4,39 bilhões em despesas e déficit operacional de R$ 627,8 milhões, com projeções de R$ 644 milhões para 2026 e de até R$ 1,1 bilhão para 2027 [5]. No julgamento do dissídio coletivo no TST, em 29 de setembro de 2026 [4], a direção do banco se recusou a ampliar sua participação financeira além do teto patronal de 6,5% da folha de pagamento. O resultado? Sem obrigação legal de aporte extra e com a negociação adiada para janeiro de 2027, a mesma Caixa que se recusa a assumir mais custos no plano de saúde de quem mantém o banco de pé é quem entra para ajudar a estruturar e dar fôlego à operação do BRB — enquanto os empregados ficam sob a ameaça de ratear o rombo integralmente.</p>
+      <h2>Por um levante da classe trabalhadora e um grande CONCLAT</h2>
+      <p>Dá para reconhecer a vitória da luta sindical sem fechar os olhos para essa incoerência. Porque, no fim das contas, a soma dessas contradições não pode apagar o essencial: a extravagante e irresponsável luxúria de uma elite financeira que lucra no topo, socializa o prejuízo quando a bolha estoura e, mais uma vez, deixa a conta no colo da classe trabalhadora.</p>
+      <p>Por isso, mais do que nunca, precisamos de um levante da classe trabalhadora capaz de construir um grande CONCLAT (Conferência Nacional da Classe Trabalhadora) — um espaço amplo, democrático e unitário que lance pontes entre as diferentes forças sindicais da categoria e de todo o conjunto dos trabalhadores. Só assim será possível forjar uma pauta comum que enfrente diretamente os interesses do grande capital: aquele mesmo capital que suga a capacidade do Estado de investir em programas sociais, uberiza e divide a classe trabalhadora e converte suor e dívida pública em lucros vultosos para especuladores.</p>
+      <p><em>O texto acima expressa a opinião do autor e não representa necessariamente o posicionamento editorial deste portal.</em></p>
+      <section class="referencias">
+        <h2>Referências</h2>
+        <p>1. Sindicato dos Bancários de Brasília - BRB: uma luta que começou antes de a crise explodir (17/12/2026).</p>
+        <p>2. Sindicato dos Bancários de Brasília - Entenda a solução anunciada para recuperar o BRB e mantê-lo público (17/12/2026).</p>
+        <p>3. Banco BRB - Programas Sociais.</p>
+        <p>4. Poder360 - TST julga greve da Caixa legítima e barra desconto dos dias parados (29/09/2026).</p>
+        <p>5. Contraf-CUT - Saúde Caixa: tire suas dúvidas (17/12/2026).</p>
+        <p>6. Sindicato dos Bancários de São Paulo - Plenária esclarece dúvidas dos empregados sobre déficit do Saúde Caixa (21/12/2026) e Privatização de bancos públicos leva a demissões e desmonte de planos de saúde e previdência (16/09/2022).</p>
+        <p>7. FMI / My Data Jungle - Interest rate spread - Ranking 2024.</p>
+        <p>8. IBRE/FGV - Brasil, África do Sul e México: o que separa o juro real brasileiro dos pares (17/11/2026).</p>
+        <p>9. Observatório BR - Spread bancário sobe a 22,15 p.p. em outubro de 2026 (16/12/2026) e publicação no Instagram.</p>
+        <p>10. Banco Central do Brasil - Reestruturação Bancária no Brasil: O Caso do Proer (Nota Técnica nº 38/2003) e Resolução nº 2.365/1997 (PROES).</p>
+        <p>11. ANPUH - O PROES e a Privatização dos Bancos Estaduais.</p>
+        <p>12. Folha Online - Após três anos, Santander compra Banespa (26/12/2000).</p>
+        <p>13. Afubesp - Sete anos de privatização do Banespa (21/11/2007) e 26 anos da privatização do Banespa: uma história de resistência que continua a ecoar (20/11/2026).</p>
+        <p>14. Sindicato dos Bancários do Rio - Privatizações causaram demissões em massa e destruíram bancos estaduais (19/10/2026).</p>
+        <p>15. Brasil Escola (UOL) - Crise de 1929: Tudo sobre a Grande Depressão.</p>
+        <p>16. Auditoria Cidadã da Dívida - Portal institucional e histórico de denúncias contra o sistema da dívida e juros altos.</p>
+        <p>17. Sindicato dos Bancários de Brasília - Contra juros altos, bancários fazem ato no Banco Central.</p>
+      </section>
+    </article>
+  </main>
+  <footer>Sementes da Luta Sindical • sementesindical.com.br</footer>
+</body>
+</html>
