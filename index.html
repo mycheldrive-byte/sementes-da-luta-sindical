@@ -441,6 +441,116 @@
       .hero h2 { font-size: 1.5rem; }
       .form-row { grid-template-columns: 1fr; }
     }
+    .header-inner {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-link {
+  display: inline-flex;
+  line-height: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+/* Espaço do título com o dobro da altura (~140px) */
+.title-banner {
+  position: relative;
+  flex: 1;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+/* Contêiner das 4 cartas de baralho */
+.card-stack-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-card {
+  position: absolute;
+  width: 210px;
+  height: 128px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  filter: grayscale(35%) contrast(1.05);
+}
+
+/* Sobreposição estilo cartas de baralho (uma pegando um pedaço da outra) */
+.deck-card.c1 {
+  left: 4%;
+  transform: rotate(-7deg) translateY(6px);
+  z-index: 1;
+}
+
+.deck-card.c2 {
+  left: 26%;
+  transform: rotate(4deg) translateY(-4px);
+  z-index: 2;
+}
+
+.deck-card.c3 {
+  right: 26%;
+  transform: rotate(-5deg) translateY(5px);
+  z-index: 3;
+}
+
+.deck-card.c4 {
+  right: 4%;
+  transform: rotate(6deg) translateY(-5px);
+  z-index: 4;
+}
+
+/* Véu escuro suave para dar leitura perfeita ao título */
+.title-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  z-index: 5;
+}
+
+.site-title {
+  position: relative;
+  z-index: 6;
+  margin: 0;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* Ajuste para celular */
+@media (max-width: 640px) {
+  .title-banner {
+    min-height: 110px;
+    padding: 0.75rem 1rem;
+  }
+  .deck-card {
+    width: 130px;
+    height: 92px;
+  }
+  .site-title {
+    font-size: 1.25rem;
+  }
+}
   </style>
 </head>
 <body>
