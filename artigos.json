@@ -1,0 +1,37 @@
+[
+  {
+    "tema": "analise",
+    "chapeu": "Análise & Política",
+    "principal": true,
+    "origem": "publicador",
+    "datetime": "2026-12-27T12:00",
+    "data_exibicao": "27 de dezembro de 2026 • 12:00",
+    "titulo": "Considerações de um trabalhador da Caixa com apenas um singelo ponto de vista",
+    "resumo": "A soma das contradições não pode apagar a extravagante e irresponsável luxúria da burguesia deste país e a classe trabalhadora paga a conta.",
+    "url": "consideracoes-trabalhador-caixa-brb-master.html",
+    "tags": [
+      "#BRB",
+      "#CAIXA",
+      "#SaúdeCAIXA",
+      "#BancoMaster",
+      "#CONCLAT"
+    ]
+  },
+  {
+    "tema": "analise",
+    "chapeu": "Análise & Política",
+    "principal": true,
+    "origem": "publicador",
+    "datetime": "2026-12-26T18:00",
+    "data_exibicao": "26 de dezembro de 2026 • 18:00",
+    "titulo": "FUNCEF sem desconto em folha: o risco silencioso que ameaça a aposentadoria e aprofunda o sufoco de trabalhadoras e trabalhadores da CAIXA",
+    "resumo": "Com R$ 31,18 milhões em contribuições não recolhidas até novembro de 2026, a mudança na ordem dos descontos em folha expõe a categoria ao risco de cancelamento do plano e perdas financeiras.",
+    "url": "funcef-sem-desconto-em-folha.html",
+    "tags": [
+      "#FUNCEF",
+      "#CAIXA",
+      "#CONCLAT",
+      "#SaúdeCAIXA"
+    ]
+  }
+]
