@@ -402,19 +402,114 @@
       }
     ];
 
-    function obterNoticiasRadar() {
-      try {
-        const salvo = JSON.parse(localStorage.getItem('radar_selecionadas') || 'null');
-        if (Array.isArray(salvo) && salvo.length) return salvo.slice(0, 5);
-      } catch (e) {}
-      return radarPadrao.slice(0, 5);
+   const RADAR_CSV_URL = 'COLE_AQUI_O_LINK_CSV_DA_ABA_RADAR';
+
+    function parseCSV(texto) {
+      const linhas = [];
+      let linha = [];
+      let campo = '';
+      let dentroAspas = false;
+
+      for (let i = 0; i < texto.length; i++) {
+        const c = texto[i];
+        const prox = texto[i + 1];
+
+        if (dentroAspas) {
+          if (c === '"' && prox === '"') { campo += '"'; i++; }
+          else if (c === '"') { dentroAspas = false; }
+          else { campo += c; }
+        } else {
+          if (c === '"') { dentroAspas = true; }
+          else if (c === ',') { linha.push(campo); campo = ''; }
+          else if (c === '\n') { linha.push(campo); linhas.push(linha); linha = []; campo = ''; }
+          else if (c !== '\r') { campo += c; }
+        }
+      }
+      if (campo.length || linha.length) { linha.push(campo); linhas.push(linha); }
+      return linhas;
     }
 
-    function renderizarArcoRadar() {
-      const itens = obterNoticiasRadar();
+    async function carregarRadar() {
+      if (!RADAR_CSV_URL || RADAR_CSV_URL.startsWith('COLE_AQUI')) {
+        return radarPadrao.slice(0, 5);
+      }
+      try {
+        const res = await fetch(RADAR_CSV_URL + (RADAR_CSV_URL.includes('?') ? '&' : '?') + 'v=' + Date.now());
+        if (!res.ok) throw new Error('Falha ao carregar CSV do Radar');
+        const texto = await res.text();
+        const linhas = parseCSV(texto).slice(1); // ignora cabeçalho
+
+        const selecionadas = linhas
+          .filter(cols => String(cols[0] || '').trim().toUpperCase() === 'TRUE')
+          .map(cols => ({
+            fonte: (cols[1] || 'Radar Sindical').trim(),
+            titulo: (cols[2] || '').trim(),
+            resumo: (cols[3] || '').trim(),
+            url: (cols[4] || '').trim()
+          }))
+          .filter(item => item.titulo && item.url)
+          .slice(0, 5);
+
+        return selecionadas.length ? selecionadas : radarPadrao.slice(0, 5);
+      } catch (e) {
+        return radarPadrao.slice(0, 5);
+      }
+    }
+
+    async function renderizarArcoRadar() {
+      const itens = await carregarRadar();
       const svg = document.getElementById('radar-svg');
       document.getElementById('radar-count').textContent = `${itens.length}/5 selecionadas no radar`;
       if (!itens.length) { svg.innerHTML = ''; return; }
+
+      const cx = 130, cy = 130, r = 95;
+      let html = `<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#e2e8f0" stroke-width="2" />`;
+      const total = itens.length;
+
+      itens.forEach((item, idx) => {
+        const frac = total === 1 ? 0.5 : idx / (total - 1);
+        const angle = Math.PI - frac * Math.PI;
+        const x = cx + r * Math.cos(angle);
+        const y = cy - r * Math.sin(angle);
+        html += `
+          <g class="radar-node" data-idx="${idx}" tabindex="0" role="button" aria-label="Notícia ${idx + 1}: ${item.titulo}">
+            <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${idx === 0 ? 15 : 12}" fill="${idx === 0 ? '#991b1b' : '#ffffff'}" stroke="${idx === 0 ? '#991b1b' : '#475569'}" stroke-width="2" />
+            <text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${idx === 0 ? '#ffffff' : '#0f172a'}">${idx + 1}</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = html;
+
+      function selecionar(idx) {
+        const item = itens[idx];
+        document.getElementById('radar-fonte').textContent = item.fonte || 'Radar Sindical';
+        document.getElementById('radar-titulo').textContent = item.titulo || '';
+        document.getElementById('radar-resumo').textContent = item.resumo || '';
+        const link = document.getElementById('radar-link');
+        if (item.url) { link.href = item.url; link.classList.remove('hidden'); }
+        else { link.classList.add('hidden'); }
+
+        svg.querySelectorAll('.radar-node').forEach((g, i) => {
+          const c = g.querySelector('circle');
+          const t = g.querySelector('text');
+          const ativo = i === idx;
+          c.setAttribute('r', ativo ? '15' : '12');
+          c.setAttribute('fill', ativo ? '#991b1b' : '#ffffff');
+          c.setAttribute('stroke', ativo ? '#991b1b' : '#475569');
+          t.setAttribute('fill', ativo ? '#ffffff' : '#0f172a');
+        });
+      }
+
+      svg.querySelectorAll('.radar-node').forEach(g => {
+        const idx = parseInt(g.dataset.idx, 10);
+        g.addEventListener('click', () => selecionar(idx));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selecionar(idx); }
+        });
+      });
+
+      selecionar(0);
+    }
 
       const cx = 130, cy = 130, r = 95;
       let html = `<path d="M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="none" stroke="#e2e8f0" stroke-width="2" />`;
