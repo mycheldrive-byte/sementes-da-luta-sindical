@@ -43,7 +43,7 @@
     }
     .topbar a:hover { opacity: 1; text-decoration: underline; }
 
-    /* Cabeçalho principal com logo SL fora do fundo + banner de 4 cartas */
+    /* Cabeçalho principal */
     .site-header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -63,6 +63,7 @@
       flex-shrink: 0;
     }
 
+    /* Banner do título com 4 fotos em efeito cartas de baralho */
     .title-banner {
       position: relative;
       flex: 1;
@@ -116,7 +117,7 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
-    /* Barra de navegação com as 7 abas fixas */
+    /* 7 Abas fixas */
     .tema-nav {
       background: #f1f5f9;
       border-top: 1px solid var(--border);
@@ -155,7 +156,7 @@
       padding: 0 1.25rem;
     }
 
-    /* === ARCO GRÁFICO CIRCULAR MINIMALISTA (RADAR SINDICAL) === */
+    /* Arco gráfico circular minimalista (Radar Sindical) */
     .radar-widget {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -233,7 +234,7 @@
     }
     .radar-link:hover { color: var(--accent); }
 
-    /* Cabeçalho do Feed */
+    /* Feed */
     .feed-header {
       margin-bottom: 1rem;
       display: flex;
@@ -245,7 +246,6 @@
     .feed-header h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
     .feed-header span { font-size: 0.85rem; color: var(--muted); }
 
-    /* Cards de artigos */
     .grid-artigos {
       display: flex;
       flex-direction: column;
@@ -262,7 +262,6 @@
     }
     .card-artigo:hover { border-color: #cbd5e1; }
 
-    /* Botão discreto de compartilhamento no canto superior direito */
     .btn-share {
       position: absolute;
       top: 0.85rem;
@@ -278,7 +277,6 @@
       align-items: center;
       justify-content: center;
       padding: 0;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .btn-share:hover {
       background: var(--primary);
@@ -316,7 +314,6 @@
       font-size: 0.74rem;
     }
 
-    /* Paginação (5 em 5 com setas) */
     .paginacao {
       margin-top: 1.5rem;
       display: flex;
@@ -350,7 +347,6 @@
       color: var(--muted);
     }
 
-    /* Seções informativas e formulários */
     .secao-info {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -374,7 +370,6 @@
     .btn-enviar:hover { background: var(--accent-hover); }
     .aviso-form { margin-top: 0.75rem; font-size: 0.8rem; color: #64748b; }
 
-    /* Toast de compartilhamento */
     .toast-share {
       position: fixed;
       bottom: 1.25rem;
@@ -418,7 +413,6 @@
   </style>
 </head>
 <body>
-  <!-- Cabeçalho fino de contatos -->
   <div class="topbar">
     <a href="#" aria-label="Instagram">Instagram</a>
     <a href="#" aria-label="YouTube">YouTube</a>
@@ -426,10 +420,8 @@
     <a href="#" aria-label="E-mail">E-mail</a>
   </div>
 
-  <!-- Cabeçalho principal -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Logo SL fora do plano de fundo -->
       <a href="index.html" class="logo-link" aria-label="Voltar para a página inicial - Sementes da Luta Sindical">
         <svg width="46" height="46" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
           <rect x="2" y="2" width="60" height="60" rx="12" fill="#991b1b"/>
@@ -438,7 +430,6 @@
         </svg>
       </a>
 
-      <!-- Área do título com 4 fotos em efeito cartas de baralho -->
       <div class="title-banner">
         <div class="card-stack-bg" aria-hidden="true">
           <img src="img/ft_tit_1.jfif" alt="" class="deck-card c1">
@@ -451,7 +442,6 @@
       </div>
     </div>
 
-    <!-- 7 Abas Fixas -->
     <nav class="tema-nav" aria-label="Menu principal">
       <div class="tema-nav-inner">
         <button type="button" class="ativo" data-aba="principal">Principal</button>
@@ -466,7 +456,6 @@
   </header>
 
   <main>
-    <!-- Feed de artigos -->
     <section id="view-feed">
       <!-- Arco gráfico circular minimalista (somente na página Principal) -->
       <section id="radar-container" class="radar-widget" aria-label="Radar de Notícias Sindicais">
@@ -493,29 +482,14 @@
       </div>
 
       <div id="lista-artigos" class="grid-artigos">
-        <!-- Cole novos cards gerados pelo publicador.html LOGO ABAIXO desta linha -->
+        <!-- PUBLICAR NOVOS CARDS AQUI (cole o card gerado pelo publicador.html logo abaixo desta linha) -->
 
-        <article class="card-artigo" data-tema="analise" data-principal="true" data-origem="publicador" data-datetime="2026-12-26T18:00">
-          <button type="button" class="btn-share" title="Compartilhar publicação" aria-label="Compartilhar publicação">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          </button>
-          <span class="chapeu">Análise &amp; Política</span>
-          <h3><a href="funcef-sem-desconto-em-folha.html">FUNCEF sem desconto em folha: o risco silencioso que ameaça a aposentadoria e aprofunda o sufoco de trabalhadoras e trabalhadores da CAIXA</a></h3>
-          <p>Com R$ 31,18 milhões em contribuições não recolhidas até novembro de 2026, a mudança na ordem dos descontos em folha expõe a categoria ao risco de cancelamento do plano e perdas financeiras.</p>
-          <div class="card-meta">
-            <span>26 de dezembro de 2026 • 18:00</span>
-            <span class="tag">#FUNCEF</span>
-            <span class="tag">#CAIXA</span>
-            <span class="tag">#CONCLAT</span>
-          </div>
-        </article>
       </div>
 
-      <div id="feed-vazio" class="vazio hidden">
+      <div id="feed-vazio" class="vazio">
         Ainda não há publicações cadastradas nesta seção. Em breve, novos textos por aqui.
       </div>
 
-      <!-- Paginação de 5 em 5 com setas -->
       <div id="paginacao" class="paginacao hidden">
         <button type="button" id="btn-prev" class="btn-pag" aria-label="5 publicações anteriores">← 5 anteriores</button>
         <span id="pag-info" class="pag-info"></span>
@@ -523,7 +497,6 @@
       </div>
     </section>
 
-    <!-- Lugar de Fala -->
     <section id="view-lugar-de-fala" class="secao-info hidden">
       <h2>Lugar de Fala</h2>
       <p class="sub">Espaço aberto para trabalhadoras e trabalhadores enviarem mensagens, relatos, denúncias e sugestões de pautas ou temas.</p>
@@ -550,7 +523,6 @@
       <p class="aviso-form">Nota: conecte o atributo <code>action</code> do formulário ao seu endpoint do Formspree ou link do Google Forms.</p>
     </section>
 
-    <!-- Fale Conosco -->
     <section id="view-fale-conosco" class="secao-info hidden">
       <h2>Fale Conosco</h2>
       <p class="sub">Quer entrar em contato com o coletivo, propor parcerias, enviar notas sindicais ou tirar dúvidas? Mande uma mensagem.</p>
@@ -564,7 +536,6 @@
       <p class="aviso-form">Nota: conecte o atributo <code>action</code> do formulário ao seu endpoint do Formspree ou link do Google Forms.</p>
     </section>
 
-    <!-- Sobre nós -->
     <section id="view-sobre" class="secao-info hidden">
       <h2>Sobre nós</h2>
       <p>O <strong>Sementes da Luta Sindical</strong> é um coletivo independente voltado à informação, análise crítica e mobilização de trabalhadoras e trabalhadores.</p>
