@@ -1,4 +1,349 @@
-<input type="text" id="lf-nome" name="nome" placeholder="Deixe em branco para envio anônimo" />
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sementes da Luta Sindical</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #991b1b;
+      --accent-hover: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #e2e8f0;
+      font-size: 0.78rem;
+      padding: 0.32rem 1rem;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .topbar a { color: #e2e8f0; text-decoration: none; opacity: 0.85; }
+    .topbar a:hover { opacity: 1; text-decoration: underline; }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-link { display: inline-flex; line-height: 0; text-decoration: none; flex-shrink: 0; }
+
+    .title-banner {
+      position: relative;
+      flex: 1;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .card-stack-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-card {
+      position: absolute;
+      width: 240px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+      filter: grayscale(35%) contrast(1.05);
+    }
+    .deck-card.c2 { left: 8%; transform: rotate(-5deg) translateY(2px); z-index: 1; }
+    .deck-card.c4 { right: 8%; transform: rotate(5deg) translateY(-2px); z-index: 2; }
+    .title-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.58); z-index: 5; }
+    .site-title {
+      position: relative;
+      z-index: 6;
+      margin: 0;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .tema-nav {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .tema-nav-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.15rem;
+      white-space: nowrap;
+    }
+    .tema-nav button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tema-nav button:hover { color: var(--primary); }
+    .tema-nav button.ativo { color: var(--accent); border-bottom-color: var(--accent); }
+
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1.25rem; }
+
+    .radar-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
+    }
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .radar-header h3 { margin: 0; font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary); }
+    .radar-badge { font-size: 0.74rem; color: var(--muted); background: #f1f5f9; padding: 0.15rem 0.55rem; border-radius: 999px; }
+    .radar-body { display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; align-items: center; }
+    .radar-arc-wrap { width: 100%; max-width: 280px; display: flex; justify-content: center; }
+    .radar-node { cursor: pointer; }
+    .radar-node circle { transition: fill 0.15s ease, stroke 0.15s ease; }
+    .radar-info { width: 100%; border-left: 2px solid var(--border); padding-left: 1.25rem; }
+    .radar-fonte { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+    .radar-titulo { margin: 0 0 0.45rem 0; font-size: 1.05rem; line-height: 1.35; color: var(--primary); }
+    .radar-resumo { margin: 0 0 0.7rem 0; font-size: 0.88rem; color: var(--muted); }
+    .radar-link { font-size: 0.84rem; font-weight: 600; color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 1px; }
+    .radar-link:hover { color: var(--accent); }
+
+    .feed-header { margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; }
+    .feed-header h2 { margin: 0; font-size: 1.25rem; color: var(--primary); }
+    .feed-header span { font-size: 0.85rem; color: var(--muted); }
+
+    .grid-artigos { display: flex; flex-direction: column; gap: 1.15rem; }
+    .card-artigo {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 3.2rem 1.25rem 1.4rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease;
+    }
+    .card-artigo:hover { border-color: #cbd5e1; }
+
+    .btn-share {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .btn-share:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .chapeu { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 0.35rem; }
+    .card-artigo h3 { margin: 0 0 0.45rem 0; font-size: 1.2rem; line-height: 1.3; }
+    .card-artigo h3 a { color: var(--primary); text-decoration: none; }
+    .card-artigo h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .card-artigo p {
+      margin: 0 0 0.65rem 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: #64748b; }
+    .tag { background: #f1f5f9; color: #334155; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.74rem; }
+
+    .paginacao { margin-top: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 1rem; }
+    .btn-pag { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--primary); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-pag:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-pag:disabled { opacity: 0.4; cursor: not-allowed; }
+    .pag-info { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+
+    .vazio { background: var(--surface); border: 1px dashed var(--border); border-radius: 10px; padding: 2rem; text-align: center; color: var(--muted); }
+
+    .secao-info { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); }
+    .secao-info h2 { margin: 0 0 0.75rem 0; font-size: 1.45rem; color: var(--primary); }
+    .secao-info p.sub { margin: 0 0 1.5rem 0; color: var(--muted); font-size: 0.98rem; }
+    .form-grid { display: flex; flex-direction: column; gap: 0.9rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.94rem; font-family: inherit; background: #fff; }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .btn-enviar { align-self: flex-start; background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 0.65rem 1.35rem; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+    .btn-enviar:hover { background: var(--accent-hover); }
+    .aviso-form { margin-top: 0.75rem; font-size: 0.8rem; color: #64748b; }
+
+    .toast-share { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--primary); color: #fff; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 999; }
+    .toast-share.show { opacity: 1; }
+    .hidden { display: none !important; }
+
+    footer { max-width: 1024px; margin: 2.5rem auto 1.5rem auto; padding: 1rem 1.25rem; text-align: center; font-size: 0.82rem; color: #64748b; border-top: 1px solid var(--border); }
+
+    @media (max-width: 720px) {
+      .radar-body { grid-template-columns: 1fr; justify-items: center; }
+      .radar-info { border-left: none; border-top: 2px solid var(--border); padding-left: 0; padding-top: 1rem; }
+    }
+    @media (max-width: 640px) {
+      .title-banner { min-height: 110px; padding: 0.75rem 1rem; }
+      .deck-card { width: 140px; height: 92px; }
+      .deck-card.c2 { left: 2%; }
+      .deck-card.c4 { right: 2%; }
+      .site-title { font-size: 1.25rem; }
+      .secao-info { padding: 1.35rem; }
+      .card-artigo { padding: 1.1rem 2.9rem 1.1rem 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="https://www.instagram.com/sementesindical/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+    <a href="https://www.youtube.com/@SementeSindical" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+    <a href="https://x.com/sementesindical" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
+    <a href="https://www.facebook.com/me/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+    <a href="mailto:sementesindical@gmail.com" aria-label="E-mail">E-mail</a>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-link" aria-label="Voltar para a página inicial - Sementes da Luta Sindical">
+        <svg width="46" height="46" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="60" height="60" rx="12" fill="#991b1b"/>
+          <text x="32" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff" letter-spacing="-1">SL</text>
+          <circle cx="50" cy="14" r="5" fill="#22c55e"/>
+        </svg>
+      </a>
+
+      <div class="title-banner">
+        <div class="card-stack-bg" aria-hidden="true">
+          <img src="img/ft_tit_2.jfif" alt="" class="deck-card c2">
+          <img src="img/ft_tit_4.jfif" alt="" class="deck-card c4">
+        </div>
+        <div class="title-overlay"></div>
+        <h1 class="site-title">Sementes da Luta Sindical</h1>
+      </div>
+    </div>
+
+    <nav class="tema-nav" aria-label="Menu principal">
+      <div class="tema-nav-inner">
+        <button type="button" class="ativo" data-aba="principal">Principal</button>
+        <button type="button" data-aba="greves">Greves &amp; Mobilização</button>
+        <button type="button" data-aba="cultura">Cultura e Movimentos Populares</button>
+        <button type="button" data-aba="analise">Análise &amp; Política</button>
+        <button type="button" data-aba="lugar-de-fala">Lugar de Fala</button>
+        <button type="button" data-aba="fale-conosco">Fale Conosco</button>
+        <button type="button" data-aba="sobre">Sobre nós</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-feed">
+      <section id="radar-container" class="radar-widget" aria-label="Radar de Notícias Sindicais">
+        <div class="radar-header">
+          <h3>Radar Sindical — Destaques Selecionados</h3>
+          <span class="radar-badge" id="radar-count">0/5 selecionadas no radar</span>
+        </div>
+        <div class="radar-body">
+          <div class="radar-arc-wrap">
+            <svg id="radar-svg" viewBox="0 0 260 155" width="260" height="155" role="img" aria-label="Arco seletor de até 5 notícias do radar"></svg>
+          </div>
+          <div class="radar-info" id="radar-info">
+            <div class="radar-fonte" id="radar-fonte">Radar</div>
+            <h4 class="radar-titulo" id="radar-titulo">Nenhuma notícia selecionada</h4>
+            <p class="radar-resumo" id="radar-resumo">As matérias marcadas na aba do Radar aparecerão aqui (até 5 destaques).</p>
+            <a class="radar-link hidden" id="radar-link" href="#" target="_blank" rel="noopener noreferrer">Ler matéria na fonte →</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="feed-header">
+        <h2 id="feed-titulo">Publicações Recentes</h2>
+        <span id="feed-contagem"></span>
+      </div>
+
+      <div id="lista-artigos" class="grid-artigos"></div>
+
+      <div id="feed-vazio" class="vazio hidden">
+        Ainda não há publicações cadastradas nesta seção. Em breve, novos textos por aqui.
+      </div>
+
+      <div id="paginacao" class="paginacao hidden">
+        <button type="button" id="btn-prev" class="btn-pag" aria-label="5 publicações anteriores">← 5 anteriores</button>
+        <span id="pag-info" class="pag-info"></span>
+        <button type="button" id="btn-next" class="btn-pag" aria-label="Próximas 5 publicações">Próximas 5 →</button>
+      </div>
+    </section>
+
+    <section id="view-lugar-de-fala" class="secao-info hidden">
+      <h2>Lugar de Fala</h2>
+      <p class="sub">Espaço aberto para trabalhadoras e trabalhadores enviarem mensagens, relatos, denúncias e sugestões de pautas ou temas.</p>
+      <form class="form-grid" action="#" method="POST">
+        <div class="field">
+          <label for="lf-tipo">Tipo de envio</label>
+          <select id="lf-tipo" name="tipo">
+            <option>Denúncia</option>
+            <option>Relato / Depoimento</option>
+            <option>Sugestão de tema / pauta</option>
+            <option>Mensagem de apoio</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="lf-nome">Nome ou pseudônimo (opcional para preservar sua identidade)</label>
+          <input type="text" id="lf-nome" name="nome" placeholder="Deixe em branco para envio anônimo" />
         </div>
         <div class="field">
           <label for="lf-msg">Mensagem</label>
@@ -92,7 +437,7 @@
         const res = await fetch(RADAR_CSV_URL + (RADAR_CSV_URL.includes('?') ? '&' : '?') + 'v=' + Date.now());
         if (!res.ok) throw new Error('Falha ao carregar CSV do Radar');
         const texto = await res.text();
-        const linhas = parseCSV(texto).slice(1); // ignora cabeçalho
+        const linhas = parseCSV(texto).slice(1);
 
         const selecionadas = linhas
           .filter(cols => String(cols[0] || '').trim().toUpperCase() === 'TRUE')
