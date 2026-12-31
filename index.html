@@ -360,11 +360,21 @@
       <form class="form-grid" action="#" method="POST">
         <div class="field"><label for="fc-nome">Seu nome</label><input type="text" id="fc-nome" name="nome" required /></div>
         <div class="field"><label for="fc-email">Seu e-mail</label><input type="email" id="fc-email" name="email" required /></div>
-        <div class="field"><label for="fc-assunto">Assunto</label><input type="text" id="fc-assunto" name="assunto" required /></div>
+        <div class="field">
+  <label for="fc-assunto">Assunto</label>
+  <select id="fc-assunto" name="assunto" required>
+    <option>Dúvida ou informação geral</option>
+    <option>Envio de nota sindical / pauta</option>
+    <option>Parceria ou apoio ao coletivo</option>
+    <option>Denúncia ou relato (sigiloso)</option>
+    <option>Imprensa / Entrevista</option>
+    <option>Erro técnico no site</option>
+  </select>
+</div>
         <div class="field"><label for="fc-msg">Mensagem</label><textarea id="fc-msg" name="mensagem" required></textarea></div>
         <button type="submit" class="btn-enviar">Enviar contato</button>
       </form>
-      <p class="aviso-form">Nota: conecte o atributo <code>action</code> do formulário ao seu endpoint do Formspree ou link do Google Forms.</p>
+      
     </section>
 
     <section id="view-sobre" class="secao-info hidden">
@@ -378,6 +388,7 @@
 
   <footer>
     Sementes da Luta Sindical • sementesindical.com.br
+    <a href="admin.html" style="color:inherit;margin-left:0.5rem;">• Área Admin</a>
   </footer>
 
   <script>
@@ -625,6 +636,43 @@
 
     renderizarArcoRadar();
     carregarArtigos();
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw4iN5zYCsuDJ-fiW91-1Jt0VxSB5nUGAbH2TRnLFX-jx-1KxXZx1zrUHQ4Y9KUeOAXjA/exec';
+
+// Envio do Lugar de Fala
+document.querySelector('#view-lugar-de-fala form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      acao: 'enviar_lugar_de_fala',
+      tipo: document.getElementById('lf-tipo').value,
+      autor: document.getElementById('lf-nome').value,
+      texto: document.getElementById('lf-msg').value,
+      link: ''
+    })
+  }).then(r => r.json());
+  alert(res.ok ? res.msg : res.erro);
+  if (res.ok) e.target.reset();
+});
+
+// Envio do Fale Conosco
+document.querySelector('#view-fale-conosco form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await fetch(WEB_APP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      acao: 'enviar_fale_conosco',
+      nome: document.getElementById('fc-nome').value,
+      email: document.getElementById('fc-email').value,
+      assunto: document.getElementById('fc-assunto').value,
+      mensagem: document.getElementById('fc-msg').value
+    })
+  }).then(r => r.json());
+  alert(res.ok ? 'Mensagem enviada com sucesso!' : res.erro);
+  if (res.ok) e.target.reset();
+});
   </script>
 </body>
 </html>
